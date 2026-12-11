@@ -1094,3 +1094,17 @@ row per other measurement file (`positions.csv`, `portfolio_returns.csv`, and
 and hashes LF-only bytes. `measurement_type` is `QUARTERLY` for a real
 quarterly measurement or `DRY_RUN_NOT_A_QUARTERLY_MEASUREMENT` for a dry-run;
 dry-run rows are not part of the quarterly track record.
+
+## Sprint 8D F-Score Output Schema Additions (`data/screener/sprint6_fscore.csv`)
+
+Per owner-approved `docs/SPEC_SPRINT_8D.md` §7, `data/screener/sprint6_fscore.csv` retains all existing columns and appends:
+- `non_positive_revenue_n`: boolean, mirrors `non_positive_revenue_n_minus_1` for year N.
+- `common_shares_growth_pct`: float, `(common_shares_N - common_shares_N_minus_1) / common_shares_N_minus_1`.
+- `criterion_7_materiality_applied`: boolean, `True` when `CRITERION_7_MATERIALITY_PCT` changed the row's Criterion 7 branch vs `0.0`.
+- `criterion_7_branch_before_materiality`: pre-8D Criterion 7 branch label for direct auditability.
+- `criterion_9_flag` may now carry `REVENUE_N_NON_POSITIVE` or `REVENUE_N_MINUS_1_NON_POSITIVE`.
+- `issue_proceeds_to_common_shares_ratio` is now populated for every valid row (whenever `common_shares_N > 0` and `proceeds_from_issue_of_shares_N` is present).
+
+## Forward-Test Measurement Schema Addition (`portfolio_returns.csv`)
+
+- `portfolio_return_cash_drag_pct`: unredistributed portfolio return `(weights[filled] * returns).sum()` treating `excluded_weight` as 0% cash drag, reported alongside `portfolio_return_pct` (`(weights[filled] * returns).sum() / included_weight`) for explicit `FT11` transparency.

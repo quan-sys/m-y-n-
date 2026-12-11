@@ -1,10 +1,18 @@
-# sector-cycle-monitor
+# sector-cycle-monitor (`Bùm Bùm Kiss Kiss`)
 
-Python data pipeline for monitoring Vietnam equity sector cycles. M0 builds the
-stock universe and reject log. Sprint 2 adds an indicator-only weekly sector
-report. Sprint 3 adds the financial-statement data foundation and forward-only
-point-in-time snapshots; it still does not compute screener formulas,
-portfolios, backtests, price targets, or transaction advice.
+Python Quantitative Investing & sector-cycle research pipeline for Vietnamese equities (research and education only — no live trading, no shorting, no investment advice).
+
+## Implemented Architecture (`main`)
+
+- **Master Plan & Rules:** `PLAN_quant_screener_myn.md` (reconstructed from canonical GitHub specs), `AGENTS.md`, `data_contract.md`, `config/screener.yaml`, `docs/KNOWN_LIMITS_AND_DEFERRED_DEFECTS.md`.
+- **M0 & Sprint 2.x:** Universe builder (`src/universe.py`) and weekly ICB2 sector-cycle report + AI research handoff (`src/weekly.py`).
+- **Sprint 3:** Point-in-time financial statement client (`src/data/finance_client.py`) with 30/60/90-day legal lags, duplicate `item_id` resolution, and immutable snapshots.
+- **Sprint 4 (Step 1 Cleaning):** Accruals (`STA`/`SNOA` UNION), Beneish M-Score, 3-signal Simple Distress + PIT HoSE/HNX warning gate (`src/screener/`).
+- **Sprint 5 (Step 2 Value):** Independent `EBIT_PROXY_VAS / TEV` and parent-attributable `E/P` yield rankings with calibrated KBS market cap and verified `interest_sign_overrides.csv` (`scripts/build_sprint5_valuation.py`).
+- **Sprint 6 & 8D (Step 3 Quality):** Piotroski F-Score (9 criteria, `UNSCORED` discipline, `CRITERION_7_MATERIALITY_PCT = 0.01`, Criterion 9 non-positive revenue guard) and Franchise Power (`ROC` + margin stability) (`scripts/build_sprint6_*.py`).
+- **Sprint 7 (Step 4 Portfolio):** Separate equal-weight `EBIT/TEV` and `E/P` paper portfolios with 25% sector cap (`scripts/build_sprint7_portfolio.py`).
+- **Sprint 8 & 9 (Historical PIT, Walk-Forward, Ablation & Forward Test):** De-adjusted prices, historical market cap, quasi-PIT quarterly/annual fundamentals, as-of gates, mechanical backtest engine (`src/backtest/`), diagnostic walk-forward (`9-5B`), Step 1 + F-Score ablation (`9-6`), VN-Index benchmark comparison, and immutable Forward Test log (`data/forward_test/`).
+- **CI/CD:** GitHub Actions workflow `.github/workflows/ci.yml` runs `py_compile`, decision guards, and the full offline fixture-only `pytest` suite on every push and PR.
 
 ## Setup
 

@@ -67,7 +67,9 @@ The catch-all label `VALID_INPUT_COMBINATION_NOT_SETTLED` is removed. `MISSING_I
 
 The reason for the third branch is settled: an increase in common-share par capital with no cash proceeds is consistent with a stock dividend, bonus issue, or split, which raises no external capital and must not be penalised as an issuance; no corporate-action source is assumed or asserted. `common_shares` is balance-sheet common-share par capital denominated in VND, not a share count. Its year-over-year comparison remains valid because par capital changes only when the share count changes, and it must never be used as a share count anywhere.
 
-For every ticker scored 0 by the fourth branch, write the diagnostic-only column `issue_proceeds_to_common_shares_ratio = proceeds_from_issue_of_shares_N / common_shares_N`. This column must NEVER gate, threshold, or alter any score.
+For every ticker scored 0 by the fourth branch, write the diagnostic-only column `issue_proceeds_to_common_shares_ratio = proceeds_from_issue_of_shares_N / common_shares_N`. ~~This column must NEVER gate, threshold, or alter any score.~~
+
+> **AMENDED BY OWNER DECISION (2026-08-01, `docs/SPEC_SPRINT_8D.md` §4.1–§4.3):** The sentence above is superseded. `issue_proceeds_to_common_shares_ratio` is now computed for **every** row (whenever `common_shares_N > 0` and `proceeds_from_issue_of_shares_N` is present) and serves as the cash-proceeds materiality test (`> CRITERION_7_MATERIALITY_PCT`, set to `0.01` in `config/screener.yaml`) alongside the par-capital increase materiality test `(common_shares_N - common_shares_N_minus_1) / common_shares_N_minus_1 > CRITERION_7_MATERIALITY_PCT`. Owner reason: an increase that is too small is not material on either side of the criterion — a par-capital figure that only nudges is not real dilution, and cash proceeds that only trickle are not a real capital raise.
 
 The audit also records the N-1 signal using N-1 and N-2 so the two-year input history is explicit; criterion 7 itself is evaluated only for year N. Paid-in capital, charter capital, market-cap shares, and a fabricated zero are forbidden substitutes.
 

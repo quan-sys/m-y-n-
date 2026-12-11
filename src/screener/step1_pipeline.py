@@ -57,21 +57,10 @@ class PipelineResult:
 
 
 def load_simple_config(path: str | Path) -> dict[str, Any]:
-    """Read the flat reviewed YAML config without adding a YAML dependency."""
+    """Read the reviewed YAML config via canonical yaml.safe_load."""
+    from src.common.config import load_screener_config
 
-    values: dict[str, Any] = {}
-    for raw_line in Path(path).read_text(encoding="utf-8").splitlines():
-        line = raw_line.split("#", 1)[0].strip()
-        if not line:
-            continue
-        key, raw_value = line.split(":", 1)
-        value = raw_value.strip()
-        try:
-            parsed: Any = float(value)
-        except ValueError:
-            parsed = value
-        values[key.strip()] = parsed
-    return values
+    return load_screener_config(path)
 
 
 def finite_number(value: Any) -> bool:
@@ -253,7 +242,18 @@ def calculate_filter_stats(full_universe: pd.DataFrame, rejects: pd.DataFrame) -
     return pd.DataFrame(rows)
 
 
-def build_sector_a(evaluated: pd.DataFrame, rejects: pd.DataFrame) -> pd.DataFrame:
+def build_sector_a(
+    evaluated: pd.DataFrame,
+    rejects: pd.DataFrame,
+    *,
+    review_threshold: float | None = None,
+) -> pd.DataFrame:
+    if review_threshold is None:
+        from src.common.config import DEFAULT_CONFIG_PATH, load_screener_config
+
+        review_threshold = float(
+            load_screener_config(DEFAULT_CONFIG_PATH)["SECTOR_REJECT_RATIO_REVIEW_THRESHOLD"]
+        )
     operative = rejects[rejects["reason_label"].isin(("HIGH_ACCRUAL", "M_SCORE_FLAG"))]
     total = len(evaluated)
     reject_total = len(operative)
@@ -270,7 +270,7 @@ def build_sector_a(evaluated: pd.DataFrame, rejects: pd.DataFrame) -> pd.DataFra
             "m_score_flag_reject_count": int((affected["reason_label"] == "M_SCORE_FLAG").sum()),
             "reject_count": len(affected), "reject_set_weight": reject_weight,
             "reject_weight_divided_by_universe_weight": ratio,
-            "review_flag": ratio > 2.0,
+            "review_flag": ratio > review_threshold,
         })
     return pd.DataFrame(rows)
 

@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
 
 from src.screener.artifact_archive import archive_artifact
 from src.screener.step1_pipeline import load_simple_config
-from scripts.audit_sprint6_readiness import load_survivors_checked
+from src.screener.survivors import load_survivors_checked
 
 
 EVALUATION_DATE = "2026-07-20"
@@ -28,6 +28,7 @@ SURVIVORS_PATH = ROOT / "data" / "screener" / "step1_survivors.csv"
 MARKET_CAP_PATH = ROOT / "data" / "market_cap" / "2026-07-19" / "universe_market_cap.csv"
 QUARTERLY_CACHE_ROOT = ROOT / "data" / "fundamentals" / "run_state" / "2026-07-17" / "normalized"
 CONFIG_PATH = ROOT / "config" / "screener.yaml"
+OVERRIDES_PATH = ROOT / "manual_inputs" / "interest_sign_overrides.csv"
 ALL_OUTPUT_PATH = ROOT / "data" / "screener" / "step2_valuation_all.csv"
 EBIT_TEV_OUTPUT_PATH = ROOT / "data" / "screener" / "step2_candidates_ebit_tev.csv"
 EP_OUTPUT_PATH = ROOT / "data" / "screener" / "step2_candidates_ep.csv"
@@ -273,9 +274,30 @@ def calculate_tev(
     return TevResult(value, "OK", minority_treatment)
 
 
+def load_interest_sign_overrides(
+    path: Path | None = OVERRIDES_PATH,
+) -> set[tuple[str, str]]:
+    """Return verified (ticker, quarter) pairs where positive interest_expenses is income (SUBTRACT)."""
+    if path is None or not path.is_file():
+        return set()
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    verified: set[tuple[str, str]] = set()
+    for row in frame.to_dict("records"):
+        action = str(row.get("override_action", "")).strip().upper()
+        status = str(row.get("status", "")).strip().upper()
+        if action == "SUBTRACT" and status == "VERIFIED_INCOME":
+            ticker = str(row.get("ticker", "")).strip().upper()
+            quarter = str(row.get("quarter", "")).strip().upper()
+            if ticker and quarter:
+                verified.add((ticker, quarter))
+    return verified
+
+
 def calculate_ebit_proxy_vas(
     pbt_values: Iterable[int | None],
     raw_interest_expense_values: Iterable[int | None],
+    *,
+    subtract_mask: Iterable[bool] | None = None,
 ) -> tuple[int | None, int | None, int | None]:
     pbt = tuple(pbt_values)
     interest = tuple(raw_interest_expense_values)
@@ -283,9 +305,16 @@ def calculate_ebit_proxy_vas(
         raise ValueError("EBIT_PROXY_VAS requires exactly four quarterly values")
     if any(value is None for value in pbt) or any(value is None for value in interest):
         return None, None, None
+    mask = (False, False, False, False) if subtract_mask is None else tuple(bool(x) for x in subtract_mask)
+    if len(mask) != 4:
+        raise ValueError("subtract_mask requires exactly four booleans")
     ttm_pbt = sum(value for value in pbt if value is not None)
-    ttm_interest_magnitude = sum(abs(value) for value in interest if value is not None)
-    return ttm_pbt, ttm_interest_magnitude, ttm_pbt + ttm_interest_magnitude
+    ttm_interest_term = sum(
+        -abs(value) if is_subtract else abs(value)
+        for value, is_subtract in zip(interest, mask, strict=True)
+        if value is not None
+    )
+    return ttm_pbt, ttm_interest_term, ttm_pbt + ttm_interest_term
 
 
 def ebit_tev_exclusion_reason(ebit_vnd: int | None, tev_vnd: int | None) -> str:
@@ -379,13 +408,18 @@ def _spearman(left: pd.Series, right: pd.Series) -> tuple[float | None, int]:
     return float(left_rank.corr(right_rank)), len(frame)
 
 
-def build_valuation() -> BuildResult:
+def build_valuation(
+    *,
+    evaluation_date: str = EVALUATION_DATE,
+    overrides_path: Path | None = OVERRIDES_PATH,
+) -> BuildResult:
     config = load_simple_config(CONFIG_PATH)
     cheapest_pct = float(config.get("VALUE_CHEAPEST_PCT", -1))
     if cheapest_pct != 0.30:
         raise ValueError(f"VALUE_CHEAPEST_PCT must equal 0.30; found {cheapest_pct}")
 
     survivors = load_survivors_checked(SURVIVORS_PATH)
+    subtract_overrides = load_interest_sign_overrides(overrides_path)
 
     market = pd.read_csv(MARKET_CAP_PATH)
     if market["ticker"].astype(str).str.upper().duplicated().any():
@@ -399,11 +433,11 @@ def build_valuation() -> BuildResult:
         ticker = survivor["ticker"]
         income, income_path = _read_statement(ticker, "income_statement")
         balance, balance_path = _read_statement(ticker, "balance_sheet")
-        income_eligible, _ = _eligible_quarter_rows(income, EVALUATION_DATE)
-        balance_eligible, _ = _eligible_quarter_rows(balance, EVALUATION_DATE)
+        income_eligible, _ = _eligible_quarter_rows(income, evaluation_date)
+        balance_eligible, _ = _eligible_quarter_rows(balance, evaluation_date)
         window = select_ttm_window(
             income,
-            EVALUATION_DATE,
+            evaluation_date,
             (PBT_ITEM, INTEREST_ITEM, FINANCIAL_EXPENSES_ITEM, EARNINGS_ITEM),
         )
         pbt = item_series(income_eligible, PBT_ITEM, window.periods)
@@ -411,10 +445,19 @@ def build_valuation() -> BuildResult:
         financial_expenses = item_series(income_eligible, FINANCIAL_EXPENSES_ITEM, window.periods)
         earnings = item_series(income_eligible, EARNINGS_ITEM, window.periods)
 
-        interest_magnitudes = tuple(abs(value) if value is not None else None for value in interest_raw.values)
+        subtract_mask = tuple(
+            (str(ticker).upper(), str(period).upper()) in subtract_overrides
+            and value is not None
+            and value > 0
+            for period, value in zip(window.periods, interest_raw.values, strict=True)
+        )
+        interest_magnitudes = tuple(
+            (-abs(value) if is_sub else abs(value)) if value is not None else None
+            for value, is_sub in zip(interest_raw.values, subtract_mask, strict=True)
+        )
         if window.complete and pbt.complete and interest_raw.complete:
             ttm_pbt, ttm_interest, ebit = calculate_ebit_proxy_vas(
-                pbt.values, interest_raw.values
+                pbt.values, interest_raw.values, subtract_mask=subtract_mask
             )
         else:
             ttm_pbt, ttm_interest, ebit = None, None, None
@@ -445,7 +488,7 @@ def build_valuation() -> BuildResult:
         price_as_of = "" if market_row is None or pd.isna(market_row.get("price_as_of")) else str(market_row.get("price_as_of"))
         shares_as_of = "" if market_row is None or pd.isna(market_row.get("shares_as_of")) else str(market_row.get("shares_as_of"))
 
-        balance_period = latest_eligible_quarter(balance, EVALUATION_DATE)
+        balance_period = latest_eligible_quarter(balance, evaluation_date)
         short_debt, short_debt_status = component_value(balance_eligible, SHORT_DEBT_ITEM, balance_period)
         long_debt, long_debt_status = component_value(balance_eligible, LONG_DEBT_ITEM, balance_period)
         cash, cash_status = component_value(balance_eligible, CASH_ITEM, balance_period)
@@ -460,7 +503,7 @@ def build_valuation() -> BuildResult:
             "ticker": ticker,
             "exchange": survivor.get("exchange", ""),
             "icb2": survivor.get("icb2", ""),
-            "evaluation_date": EVALUATION_DATE,
+            "evaluation_date": evaluation_date,
             "market_cap_vnd": market_cap,
             "market_cap_status": market_status,
             "price_as_of": price_as_of,
@@ -606,7 +649,7 @@ def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
-    result = build_valuation()
+    result = build_valuation(evaluation_date=args.as_of)
     ALL_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     csv_options = {
         "index": False,
