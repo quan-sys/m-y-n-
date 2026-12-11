@@ -415,27 +415,28 @@ class FinanceClient:
             get_all=True,
             show_log=False,
         )
-        if period == "year":
+        method_name = _STATEMENT_METHODS[statement_type]
+        history_limit = ANNUAL_HISTORY_LIMIT if period == "year" else QUARTER_HISTORY_LIMIT
+        provider_obj = getattr(finance, "provider", None)
+        low_level_gateway = getattr(provider_obj, "_get_financial_report", None)
+        if callable(low_level_gateway):
             raw = _quiet_call(
-                finance.provider._get_financial_report,
-                _STATEMENT_METHODS[statement_type],
+                low_level_gateway,
+                method_name,
                 period=period,
                 lang="en",
                 get_all=True,
                 dropna=False,
                 show_log=False,
-                limit=ANNUAL_HISTORY_LIMIT,
+                limit=history_limit,
             )
         else:
+            public_method = getattr(finance, method_name)
             raw = _quiet_call(
-                finance.provider._get_financial_report,
-                _STATEMENT_METHODS[statement_type],
+                public_method,
                 period=period,
                 lang="en",
-                get_all=True,
                 dropna=False,
-                show_log=False,
-                limit=QUARTER_HISTORY_LIMIT,
             )
         return _to_frame(raw)
 
@@ -446,7 +447,10 @@ class FinanceClient:
         candidates = list(base.rglob("normalized.parquet")) + list(base.rglob("normalized.csv"))
         if not candidates:
             return None
-        latest = max(candidates, key=lambda item: item.stat().st_mtime)
+        latest = max(
+            candidates,
+            key=lambda item: (item.parent.parent.name, item.stat().st_mtime, str(item)),
+        )
         data = _read_frame(latest)
         if data is None:
             return None

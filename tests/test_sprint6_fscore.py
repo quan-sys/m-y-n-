@@ -21,9 +21,9 @@ from scripts.build_sprint6_fscore import (
 @pytest.mark.parametrize(
     ("common_n", "common_n1", "proceeds_n", "branch", "result", "ratio"),
     (
-        (110.0, 100.0, 5.0, CRITERION7_SCORE_0, 0, None),
-        (100.0, 100.0, 0.0, CRITERION7_SCORE_1, 1, None),
-        (110.0, 100.0, 0.0, CRITERION7_SHARE_INCREASE_NO_CASH, None, None),
+        (110.0, 100.0, 5.0, CRITERION7_SCORE_0, 0, 5.0 / 110.0),
+        (100.0, 100.0, 0.0, CRITERION7_SCORE_1, 1, 0.0),
+        (110.0, 100.0, 0.0, CRITERION7_SHARE_INCREASE_NO_CASH, None, 0.0),
         (100.0, 100.0, 5.0, CRITERION7_SCORE_0, 0, 0.05),
     ),
 )
@@ -181,12 +181,14 @@ def test_nonpositive_prior_revenue_is_diagnostic_and_only_blocks_margin(
     assert row["non_positive_revenue_n_minus_1"] is True
     assert results[8].result is None
     assert "NET_SALES_N_minus_1_NON_POSITIVE" in results[8].flag
+    assert results[9].result is None
+    assert "REVENUE_N_MINUS_1_NON_POSITIVE" in results[9].flag
     assert {
-        number: result.result for number, result in results.items() if number != 8
+        number: result.result for number, result in results.items() if number not in {8, 9}
     } == {
         number: result.result
         for number, result in baseline_results.items()
-        if number != 8
+        if number not in {8, 9}
     }
 
 

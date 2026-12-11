@@ -71,6 +71,7 @@ PORTFOLIO_RETURN_COLUMNS = (
     "measurement_type",
     "portfolio_id",
     "portfolio_return_pct",
+    "portfolio_return_cash_drag_pct",
     "included_weight",
     "excluded_weight",
     "position_count",
@@ -358,11 +359,13 @@ def _portfolio_return_rows(
         excluded_weight = float(weights.loc[~filled].sum())
         if included_weight == 0:
             portfolio_return: float | str = ""
+            portfolio_return_cash_drag: float | str = ""
             status = NO_FILLED_POSITIONS
             data_status = "MISSING_DATA"
         else:
             returns = pd.to_numeric(frame.loc[filled, "ticker_return_pct"], errors="raise")
             portfolio_return = float((weights.loc[filled] * returns).sum() / included_weight)
+            portfolio_return_cash_drag = float((weights.loc[filled] * returns).sum())
             status = FILLED
             data_status = "OK"
         rows.append(
@@ -370,6 +373,7 @@ def _portfolio_return_rows(
                 "measurement_type": measurement_type,
                 "portfolio_id": portfolio_id,
                 "portfolio_return_pct": portfolio_return,
+                "portfolio_return_cash_drag_pct": portfolio_return_cash_drag,
                 "included_weight": included_weight,
                 "excluded_weight": excluded_weight,
                 "position_count": len(frame),

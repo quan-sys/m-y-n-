@@ -143,6 +143,12 @@ def item_value_status(
     return (int(value), "OK") if value.is_integer() else (value, "OK")
 
 
+def _criterion7_materiality_pct() -> float:
+    from src.common.config import DEFAULT_CONFIG_PATH, load_screener_config
+
+    return float(load_screener_config(DEFAULT_CONFIG_PATH)["CRITERION_7_MATERIALITY_PCT"])
+
+
 def classify_criterion7_branch(
     common_shares_n: int | float | None,
     common_shares_n_minus_1: int | float | None,
@@ -151,6 +157,7 @@ def classify_criterion7_branch(
     common_shares_n_status: str = "OK",
     common_shares_n_minus_1_status: str = "OK",
     issue_proceeds_n_status: str = "OK",
+    materiality_pct: float | None = None,
 ) -> tuple[str, str, str]:
     inputs = (
         ("COMMON_SHARES_N", common_shares_n, common_shares_n_status),
@@ -167,17 +174,24 @@ def classify_criterion7_branch(
             flags.append(f"{name}_{status if status != 'OK' else 'MISSING'}")
         elif value < 0:
             flags.append(f"{name}_NEGATIVE")
+        elif name in {"COMMON_SHARES_N", "COMMON_SHARES_N_MINUS_1"} and value == 0:
+            flags.append(f"{name}_ZERO")
     if flags:
         return CRITERION7_MISSING_INPUT, "UNSCORED", "|".join(flags)
 
     assert common_shares_n is not None
     assert common_shares_n_minus_1 is not None
     assert issue_proceeds_n is not None
-    if common_shares_n > common_shares_n_minus_1 and issue_proceeds_n > 0:
+    threshold = _criterion7_materiality_pct() if materiality_pct is None else float(materiality_pct)
+    material_share_increase = (
+        (common_shares_n - common_shares_n_minus_1) / common_shares_n_minus_1 > threshold
+    )
+    material_issue_proceeds = issue_proceeds_n / common_shares_n > threshold
+    if material_share_increase and material_issue_proceeds:
         return CRITERION7_SCORE_0, "SCORES_0", ""
-    if common_shares_n <= common_shares_n_minus_1 and issue_proceeds_n == 0:
+    if not material_share_increase and not material_issue_proceeds:
         return CRITERION7_SCORE_1, "SCORES_1", ""
-    if common_shares_n > common_shares_n_minus_1 and issue_proceeds_n == 0:
+    if material_share_increase and not material_issue_proceeds:
         return (
             CRITERION7_SHARE_INCREASE_NO_CASH,
             "UNSCORED",
@@ -492,61 +506,15 @@ def audit_survivor(
     )
 
 
+from src.screener.survivors import (
+    assert_matches_survivors,
+    load_survivors_checked as _load_survivors_checked,
+)
+
+
 def load_survivors_checked(path: Path = SURVIVORS_PATH) -> pd.DataFrame:
-    """Read step1_survivors.csv without asserting any expected population size.
-
-    The population is whatever Step 1 produced for the current rebalance.
-    Only internal consistency is checked, so a rebalance that legitimately
-    changes the survivor count cannot break a downstream script, and a
-    corrupted survivor file cannot silently pass one.
-    """
-    try:
-        frame = pd.read_csv(path, skip_blank_lines=False)
-    except pd.errors.EmptyDataError as exc:
-        raise ValueError("survivor input is empty") from exc
-    if "ticker" not in frame.columns:
-        raise ValueError("survivor input is missing ticker")
-    if frame.empty:
-        raise ValueError("survivor input is empty")
-    frame = frame.copy()
-    frame["ticker"] = frame["ticker"].fillna("").astype(str).str.strip().str.upper()
-    empty_indexes = frame.index[frame["ticker"].eq("")].tolist()
-    if empty_indexes:
-        raise ValueError(f"survivor input has empty ticker at row index {empty_indexes[0]}")
-    duplicates = sorted(frame.loc[frame["ticker"].duplicated(), "ticker"].unique())
-    if duplicates:
-        raise ValueError(f"survivor input has duplicate tickers: {duplicates}")
-    return frame
-
-
-def assert_matches_survivors(
-    frame: pd.DataFrame, survivors: pd.DataFrame, label: str
-) -> None:
-    """Raise AssertionError unless frame's ticker set equals survivors'.
-
-    Checks, in this order: frame has a ticker column; no frame ticker is
-    duplicated; the frame ticker set equals the survivor ticker set. The
-    message names `label`, the sorted missing tickers and the sorted extra
-    tickers.
-    """
-    survivor_tickers = frozenset(
-        survivors["ticker"].astype(str).str.strip().str.upper()
-    )
-    if "ticker" not in frame.columns:
-        raise AssertionError(
-            f"{label}: missing={sorted(survivor_tickers)}; extra=[]; output has no ticker column"
-        )
-    tickers = frame["ticker"].astype(str).str.strip().str.upper()
-    output_tickers = frozenset(tickers)
-    missing = sorted(survivor_tickers - output_tickers)
-    extra = sorted(output_tickers - survivor_tickers)
-    duplicates = sorted(tickers[tickers.duplicated()].unique())
-    if duplicates:
-        raise AssertionError(
-            f"{label}: missing={missing}; extra={extra}; duplicated={duplicates}"
-        )
-    if output_tickers != survivor_tickers:
-        raise AssertionError(f"{label}: missing={missing}; extra={extra}")
+    """Read step1_survivors.csv without asserting any expected population size."""
+    return _load_survivors_checked(path)
 
 
 def run_audit(

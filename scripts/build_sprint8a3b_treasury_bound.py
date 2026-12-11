@@ -143,9 +143,10 @@ def build_treasury_bounds(capital: pd.DataFrame, prices: pd.DataFrame) -> pd.Dat
     price_data = prices.copy()
     price_data["_date"] = pd.to_datetime(price_data["date"], errors="coerce")
     price_data["_year"] = price_data["_date"].dt.year.astype("Int64").astype(str)
+    price_col = "raw_close" if "raw_close" in price_data.columns else "close_adjusted"
     price_frames = {
-        (ticker, year): group[["close_adjusted", "volume"]].rename(
-            columns={"close_adjusted": "close"}
+        (ticker, year): group[[price_col, "volume"]].rename(
+            columns={price_col: "close"}
         )
         for (ticker, year), group in price_data.groupby(["ticker", "_year"], sort=False)
     }
@@ -293,6 +294,13 @@ def main() -> int:
     )
     if units != ["THOUSAND_VND"]:
         raise ValueError(f"expected THOUSAND_VND adjusted closes, found {units}")
+    deadjusted_path = repo_root / "data" / "price_history" / "2026-07-24" / "deadjusted_close.csv.gz"
+    if deadjusted_path.is_file():
+        deadjusted = pd.read_csv(
+            deadjusted_path,
+            usecols=["ticker", "date", "raw_close"],
+        )
+        prices = prices.merge(deadjusted, on=["ticker", "date"], how="left")
 
     bounds = build_treasury_bounds(capital, prices)
     output_path = share_dir / "treasury_upper_bound.csv"

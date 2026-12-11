@@ -97,7 +97,7 @@ def test_nonempty_cache_passes_guard(
 
         monkeypatch.setattr(module, "run_cleaning_pipeline", stop_after_guard)
     else:
-        def stop_after_guard() -> None:
+        def stop_after_guard(*args: object, **kwargs: object) -> None:
             raise ReachedAfterCacheGuard
 
         monkeypatch.setattr(module, "build_valuation", stop_after_guard)

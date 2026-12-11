@@ -1,0 +1,42 @@
+name: CI — Offline Quant Pipeline Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-verify:
+    name: Syntax, Decision Guards & Offline Pytest (Python 3.12)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install offline test dependencies (no live vnstock calls in CI)
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas==2.3.3 pyarrow==19.0.0 pytest==8.3.4 tenacity==9.0.0 pydantic==2.13.4 PyYAML==6.0.2
+
+      - name: Syntax check (py_compile) across src/ and scripts/
+        run: |
+          python -m py_compile $(find src scripts -name '*.py' | sort)
+
+      - name: Run repository decision guards
+        run: |
+          pytest -v tests/test_repo_decision_guards.py tests/test_sprint8d_and_audit_fixes.py
+
+      - name: Run full offline fixture test suite
+        run: |
+          pytest -q

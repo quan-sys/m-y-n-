@@ -106,6 +106,7 @@ def criterion7_score(
     common_n_status: str = "OK",
     common_n1_status: str = "OK",
     proceeds_n_status: str = "OK",
+    materiality_pct: float | None = None,
 ) -> tuple[CriterionResult, str, float | None]:
     branch, outcome, flag = classify_criterion7_branch(
         common_n,
@@ -114,10 +115,11 @@ def criterion7_score(
         common_shares_n_status=common_n_status,
         common_shares_n_minus_1_status=common_n1_status,
         issue_proceeds_n_status=proceeds_n_status,
+        materiality_pct=materiality_pct,
     )
     ratio = (
         proceeds_n / common_n
-        if outcome == CRITERION7_NO_SHARE_INCREASE_CASH
+        if branch != CRITERION7_MISSING_INPUT
         and common_n not in (None, 0)
         and proceeds_n is not None
         else None
@@ -158,14 +160,16 @@ def compute_ticker(
     income: pd.DataFrame,
     balance: pd.DataFrame,
     cash_flow: pd.DataFrame,
+    *,
+    evaluation_date: str = EVALUATION_DATE,
 ) -> tuple[dict[str, Any], dict[int, CriterionResult], bool]:
     ticker = str(survivor["ticker"]).strip().upper()
     year_n = int(survivor["annual_n"])
     year_n1 = int(survivor["annual_n_minus_1"])
     year_n2 = year_n1 - 1
-    income = eligible_annual_rows(income, EVALUATION_DATE)
-    balance = eligible_annual_rows(balance, EVALUATION_DATE)
-    cash_flow = eligible_annual_rows(cash_flow, EVALUATION_DATE)
+    income = eligible_annual_rows(income, evaluation_date)
+    balance = eligible_annual_rows(balance, evaluation_date)
+    cash_flow = eligible_annual_rows(cash_flow, evaluation_date)
 
     net_n, net_n_flag = _number(income, NET_INCOME, year_n, "NET_INCOME_N")
     net_n1, net_n1_flag = _number(income, NET_INCOME, year_n1, "NET_INCOME_N_MINUS_1")
@@ -414,14 +418,22 @@ def compute_ticker(
 
     revenue_n, revenue_n_flag = _number(income, REVENUE, year_n, "REVENUE_N")
     revenue_n1, revenue_n1_flag = _number(income, REVENUE, year_n1, "REVENUE_N_MINUS_1")
+    revenue_n_non_positive = (
+        "REVENUE_N_NON_POSITIVE" if revenue_n is not None and revenue_n <= 0 else ""
+    )
+    revenue_n1_non_positive = (
+        "REVENUE_N_MINUS_1_NON_POSITIVE"
+        if revenue_n1 is not None and revenue_n1 <= 0
+        else ""
+    )
     turnover_n = (
         revenue_n / assets_n1
-        if revenue_n is not None and assets_n1 and assets_n1 > 0
+        if revenue_n is not None and revenue_n > 0 and assets_n1 and assets_n1 > 0
         else None
     )
     turnover_n1 = (
         revenue_n1 / assets_n2
-        if revenue_n1 is not None and assets_n2 and assets_n2 > 0
+        if revenue_n1 is not None and revenue_n1 > 0 and assets_n2 and assets_n2 > 0
         else None
     )
     terms_9 = {
@@ -435,6 +447,8 @@ def compute_ticker(
     flags_9 = [
         revenue_n_flag,
         revenue_n1_flag,
+        revenue_n_non_positive,
+        revenue_n1_non_positive,
         assets_n1_flag,
         assets_n2_flag,
         assets_n1_invalid,
@@ -444,6 +458,31 @@ def compute_ticker(
         _unscored(flags_9, **terms_9)
         if any(flags_9)
         else _scored(turnover_n > turnover_n1, **terms_9)
+    )
+
+    _, criterion7_settled_case, _ = classify_criterion7_branch(
+        common_n,
+        common_n1,
+        proceeds_n,
+        common_shares_n_status=common_n_status,
+        common_shares_n_minus_1_status=common_n1_status,
+        issue_proceeds_n_status=proceeds_n_status,
+    )
+    branch_before_materiality, _, _ = classify_criterion7_branch(
+        common_n,
+        common_n1,
+        proceeds_n,
+        common_shares_n_status=common_n_status,
+        common_shares_n_minus_1_status=common_n1_status,
+        issue_proceeds_n_status=proceeds_n_status,
+        materiality_pct=0.0,
+    )
+    common_shares_growth_pct = (
+        (common_n - common_n1) / common_n1
+        if criterion7_branch != CRITERION7_MISSING_INPUT
+        and common_n is not None
+        and common_n1 not in (None, 0)
+        else None
     )
 
     results = {
@@ -464,8 +503,9 @@ def compute_ticker(
         "annual_n": year_n,
         "annual_n_minus_1": year_n1,
         "annual_n_minus_2": year_n2,
-        "evaluation_date": EVALUATION_DATE,
+        "evaluation_date": evaluation_date,
         "criterion_7_branch": criterion7_branch,
+        "criterion_7_settled_case": criterion7_settled_case,
         "roa_parent_only": parent_roa,
         "issue_proceeds_to_common_shares_ratio": issue_ratio,
         "non_positive_revenue_n_minus_1": bool(
@@ -483,10 +523,18 @@ def compute_ticker(
         row[f"criterion_{number}_result"] = result.result
         row[f"criterion_{number}_flag"] = result.flag
     row.update(finalize_scores(list(results.values())))
+    row["non_positive_revenue_n"] = bool(revenue_n is not None and revenue_n <= 0)
+    row["common_shares_growth_pct"] = common_shares_growth_pct
+    row["criterion_7_materiality_applied"] = bool(
+        criterion7_branch != branch_before_materiality
+    )
+    row["criterion_7_branch_before_materiality"] = branch_before_materiality
     return row, results, fallback_used
 
 
-def build() -> tuple[pd.DataFrame, dict[str, dict[int, CriterionResult]], list[str]]:
+def build(
+    *, evaluation_date: str = EVALUATION_DATE
+) -> tuple[pd.DataFrame, dict[str, dict[int, CriterionResult]], list[str]]:
     survivors = load_survivors_checked(SURVIVORS_PATH)
     rows: list[dict[str, Any]] = []
     handchecks: dict[str, dict[int, CriterionResult]] = {}
@@ -504,9 +552,10 @@ def build() -> tuple[pd.DataFrame, dict[str, dict[int, CriterionResult]], list[s
             frames["income_statement"],
             frames["balance_sheet"],
             frames["cash_flow"],
+            evaluation_date=evaluation_date,
         )
         rows.append(row)
-        if ticker in {"VNM", "DBC", "MSN"}:
+        if ticker in {"VNM", "DBC", "MSN", "HPG", "HQC"}:
             handchecks[ticker] = evidence
         if fallback:
             fallback_tickers.append(ticker)
@@ -531,6 +580,8 @@ def render_report(
     output: pd.DataFrame,
     handchecks: dict[str, dict[int, CriterionResult]],
     fallback_tickers: list[str],
+    *,
+    evaluation_date: str = EVALUATION_DATE,
 ) -> str:
     points = Counter(int(value) for value in output["F_SCORE_POINTS"])
     scored = Counter(int(value) for value in output["F_SCORE_CRITERIA_SCORED"])
@@ -538,7 +589,7 @@ def render_report(
     lines = [
         "# Sprint 6 production F-Score report",
         "",
-        f"- Evaluation date: `{EVALUATION_DATE}`.",
+        f"- Evaluation date: `{evaluation_date}`.",
         f"- `data/screener/sprint6_fscore.csv` data rows: `{len(output)}`; unique tickers: `{output['ticker'].nunique()}`.",
         "- These annual figures are restated data usable for ranking today, not point-in-time evidence of what was published then.",
         "- Franchise Power, ROC, margin stability, percentiles, composite quality, and candidate-list quality ranking computed: `0`.",
@@ -619,11 +670,13 @@ def render_report(
             )
             + ".",
             "- Criterion 8 is UNSCORED for these tickers because the gross-margin denominator is invalid.",
-            "- Criterion 9 still scored for these tickers. A non-positive numerator makes its \"turnover increased\" comparison economically unreliable; this is flagged for Sprint 8 and deliberately not changed here.",
-            "- When the Sprint 6 Franchise Power margin-stability computation is built later, it must DROP such a year rather than treat its gross margin as zero.",
+            "- Criterion 9 is UNSCORED (`REVENUE_N_NON_POSITIVE` / `REVENUE_N_MINUS_1_NON_POSITIVE`) per `docs/SPEC_SPRINT_8D.md` section 3.",
+            "- When the Sprint 6 Franchise Power margin-stability computation is built, it DROPS such a year rather than treating its gross margin as zero.",
         ]
     )
-    for ticker in ("VNM", "DBC", "MSN"):
+    for ticker in ("VNM", "DBC", "MSN", "HPG", "HQC"):
+        if ticker not in handchecks:
+            continue
         lines.extend(
             [
                 "",
@@ -645,16 +698,19 @@ def render_report(
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--as-of", default="2026-07-20", metavar="YYYY-MM-DD")
+    parser.add_argument("--as-of", default=EVALUATION_DATE, metavar="YYYY-MM-DD")
     args = parser.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    output, handchecks, fallback_tickers = build()
+    output, handchecks, fallback_tickers = build(evaluation_date=args.as_of)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     output.to_csv(OUTPUT_PATH, index=False, lineterminator="\n")
     archive_artifact(OUTPUT_PATH, args.as_of, repo_root=ROOT)
     REPORT_PATH.write_text(
-        render_report(output, handchecks, fallback_tickers), encoding="utf-8"
+        render_report(
+            output, handchecks, fallback_tickers, evaluation_date=args.as_of
+        ),
+        encoding="utf-8",
     )
     print(f"rows={len(output)}; unique={output['ticker'].nunique()}")
     print(

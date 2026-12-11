@@ -1,6 +1,25 @@
 # Changelog
 
 
+## 2026-12-11
+
+- Reconstruct `PLAN_quant_screener_myn.md` at repository root strictly from verified GitHub artifacts (`AGENTS.md`, `CHANGELOG.md`, `data_contract.md`, `config/screener.yaml`, `docs/SPEC_SPRINT_*.md`, `docs/KNOWN_LIMITS_AND_DEFERRED_DEFECTS.md`) after the original file was lost; every claim carries explicit `✅ verified` / `⚠️ estimate` / `❓ unverified` labels.
+- Implement owner-approved `docs/SPEC_SPRINT_8D.md` (`DEF-3`, `DEF-5`, `8D-3`):
+  - Add `CRITERION_7_MATERIALITY_PCT: 0.01` and `SECTOR_REJECT_RATIO_REVIEW_THRESHOLD: 2.0` to `config/screener.yaml` (Reason: owner-approved 2026-08-01 economic materiality rule on both Criterion 7 tests under one key, and externalizing the hard-coded `2.0` sector review literal per `AGENTS.md` §5).
+  - Update `scripts/audit_sprint6_readiness.py` and `scripts/build_sprint6_fscore.py` so Criterion 9 returns `UNSCORED` (`REVENUE_N_NON_POSITIVE` / `REVENUE_N_MINUS_1_NON_POSITIVE`) on non-positive revenue, Criterion 7 applies `CRITERION_7_MATERIALITY_PCT`, `issue_proceeds_to_common_shares_ratio` is computed for every valid row, `criterion_7_settled_case` is written directly, and the four Sprint 8D audit columns are appended.
+  - Amend `docs/SPEC_SPRINT_6.md` §2.2 openly with dated owner decision superseding the diagnostic-only restriction on `issue_proceeds_to_common_shares_ratio`.
+  - Update `docs/KNOWN_LIMITS_AND_DEFERRED_DEFECTS.md` to mark `DEF-3`, `DEF-5`, and `DEF-6` as `CLOSED` while keeping `LIM-1`, `DEF-1`, `DEF-2`, and `DEF-4` intact.
+- Post-audit hardening & bug fixes (owner-approved 2026-12-11):
+  - Wire `--as-of` properly into computation in `scripts/build_sprint5_valuation.py` and `scripts/build_sprint6_fscore.py` (previously only used for archive folder naming).
+  - Wire `manual_inputs/interest_sign_overrides.csv` (`SUBTRACT` for `VERIFIED_INCOME` rows) into `scripts/build_sprint5_valuation.py` so production `EBIT_PROXY_VAS` matches Sprint 9-3 on verified interest waivers (e.g., `HAG`).
+  - Remove runtime `git show` subprocess dependencies from `scripts/build_sprint6_franchise.py` (`add_fscore_settled_case`) and `scripts/build_sprint9_4c_gates_as_of.py` (`validate_config_diff`).
+  - Add `portfolio_return_cash_drag_pct` alongside `portfolio_return_pct` in `scripts/build_forward_test_measurement.py` for explicit FT11 non-redistribution transparency.
+  - Fix `scripts/build_sprint8a3b_treasury_bound.py` to test the 10,000 VND par floor against `raw_close` (`deadjusted_close.csv.gz`) rather than retroactively adjusted `close_adjusted`.
+  - Extract shared modules `src/common/config.py` (canonical `yaml.safe_load`, adding `PyYAML==6.0.2` to `requirements.txt`), `src/common/io.py`, and `src/screener/survivors.py`.
+  - Optimize `src/backtest/engine.py` with an `O(1)` pre-indexed `(ticker, date) -> close` lookup dict, and harden `src/data/finance_client.py` with a public-API fallback wrapper around `_get_financial_report` and deterministic cache ordering.
+  - Add diagnostic walk-forward ablation `scripts/build_walk_forward_ablation.py` (`docs/SPEC_SPRINT_9_6_ABLATION.md`, `VALUE_PLUS_STEP1_AND_FSCORE` excluding the 5-year Franchise bottleneck) and unit tests.
+  - Add GitHub Actions CI workflow `.github/workflows/ci.yml` running `py_compile`, decision guards, and the full offline fixture `pytest` suite on `push` and `pull_request`; update `README.md` and `data_contract.md`.
+
 ## 2026-08-01
 
 - Regenerate the Sprint 5-6 outputs at `--as-of 2026-07-20` on the 153-ticker survivor

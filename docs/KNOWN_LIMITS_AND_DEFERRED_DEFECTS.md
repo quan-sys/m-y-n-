@@ -76,7 +76,7 @@ Filling price gaps is banned. Nine further tickers have gaps over thirty days
 
 ## DEF-3 — HQC has non-positive FY2024 revenue and criterion 9 still scores it
 
-Status: DEFERRED to the Sprint 8D work block.
+Status: CLOSED (2026-12-11, Sprint 8D-1 implemented per owner-approved `docs/SPEC_SPRINT_8D.md` §3). Criterion 9 now returns `UNSCORED` with `REVENUE_N_NON_POSITIVE` / `REVENUE_N_MINUS_1_NON_POSITIVE` whenever `net_sales <= 0`.
 
 Evidence (OK), `data/screener/sprint6_fscore.csv` read directly: the column
 `non_positive_revenue_n_minus_1` is True for exactly one ticker, HQC. The
@@ -122,7 +122,7 @@ requiring an owner decision recorded in `CHANGELOG.md`, not a bug fix.
 
 ## DEF-5 — The 1% materiality threshold for criterion 7 is not implemented
 
-Status: DEFERRED to the Sprint 8D work block.
+Status: CLOSED (2026-12-11, Sprint 8D-2 implemented per owner-approved `docs/SPEC_SPRINT_8D.md` §4). `CRITERION_7_MATERIALITY_PCT: 0.01` is now live in `config/screener.yaml` and governs both par-capital increase and cash proceeds under one key.
 
 Evidence (OK), `data/screener/sprint6_fscore.csv` read directly, column
 `criterion_7_branch`: SCORE_1 72, SCORE_0 55, SHARE_INCREASE_NO_CASH_SUSPECTED
@@ -131,18 +131,12 @@ shows NO_SHARE_INCREASE_CASH_POSITIVE_SCORE_0 for 20 tickers.
 
 The owner has settled a materiality threshold of 1% for this criterion, chosen
 on ECONOMIC grounds and deliberately NOT cut at the gap observed in the data,
-because cutting at an observed gap is data-mining. The number of tickers whose
-score would change is UNCLEAR — it is not recorded in any artifact in this
-repository and must not be stated as a fact until it is measured.
-
-Nothing about this threshold is implemented. Do not implement it as a side
-effect of another change.
+because cutting at an observed gap is data-mining.
 
 
 ## DEF-6 — Seven scripts assert a literal survivor population of 156
 
-Status: OPEN. Specification approved 2026-08-01 as `docs/SPEC_SPRINT_8E_POPULATION.md`.
-Implementation not started.
+Status: CLOSED (2026-08-01, PR #49 `52df151` & `1d9a35f`; shared helpers moved to `src/screener/survivors.py` on 2026-12-11). All seven scripts now validate ticker-set consistency against `data/screener/step1_survivors.csv` with no hard-coded expected count.
 
 Evidence (OK), measured on `main` = `86c2bc2`: `data/screener/step1_survivors.csv`
 holds 153 rows and 153 unique tickers after the 2026-07-31 HoSE/HNX warning-gate

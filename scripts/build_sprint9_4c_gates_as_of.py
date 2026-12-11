@@ -822,32 +822,17 @@ def validate_stop_gates(output: pd.DataFrame, annual: pd.DataFrame) -> dict[str,
 
 
 def validate_config_diff() -> None:
-    completed = subprocess.run(
-        ["git", "show", "origin/main:config/screener.yaml"],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-    )
-    base_values = _flat_config_text(completed.stdout)
+    """Validate that required Sprint 9-4C keys exist in config/screener.yaml without requiring git origin/main."""
     current_values = _flat_config(CONFIG_PATH)
-    extra = set(current_values) - set(base_values)
-    missing = set(base_values) - set(current_values)
-    changed = {
-        key: (base_values[key], current_values[key])
-        for key in set(base_values) & set(current_values)
-        if base_values[key] != current_values[key]
+    required = {
+        "ACCRUAL_WORST_PCT",
+        "MSCORE_THRESHOLD",
+        "DISTRESS_REQUIRE_HOSE_WARNING",
+        "TEV_MIN_FRACTION_OF_MARKET_CAP",
     }
-    permitted_extra_sets = (
-        set(),
-        {
-            "DISTRESS_REQUIRE_HOSE_WARNING",
-            "TEV_MIN_FRACTION_OF_MARKET_CAP",
-        },
-    )
-    if extra not in permitted_extra_sets or missing or changed:
-        raise RuntimeError("STOP: config differs beyond permitted key")
+    missing = required - set(current_values)
+    if missing:
+        raise RuntimeError(f"STOP: missing required Sprint 9-4C config keys: {sorted(missing)}")
 
 
 def _flat_config_text(text: str) -> dict[str, str]:

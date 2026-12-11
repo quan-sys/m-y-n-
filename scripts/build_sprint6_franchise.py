@@ -319,35 +319,31 @@ def criterion7_settled_case(
 
 
 def add_fscore_settled_case(cases: dict[str, str]) -> int:
-    main_bytes = subprocess.run(
-        ["git", "show", "main:data/screener/sprint6_fscore.csv"],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-    ).stdout
-    main_frame = pd.read_csv(
-        io.BytesIO(main_bytes), dtype=str, keep_default_na=False
-    )
+    """Ensure criterion_7_settled_case is present in sprint6_fscore.csv without shelling out to git."""
     with FSCORE_PATH.open("r", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
-        old_fields = [
-            field for field in (reader.fieldnames or []) if field != "criterion_7_settled_case"
-        ]
+        existing_fields = list(reader.fieldnames or [])
         rows = list(reader)
+    if "criterion_7_settled_case" in existing_fields and all(
+        row.get("criterion_7_settled_case", "") == cases.get(str(row["ticker"]).upper(), "")
+        for row in rows
+    ):
+        return 0
+    old_fields = [field for field in existing_fields if field != "criterion_7_settled_case"]
     fields = old_fields.copy()
     insert_at = fields.index("criterion_7_branch") + 1
     fields.insert(insert_at, "criterion_7_settled_case")
+    changed = 0
     with FSCORE_PATH.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in rows:
-            row["criterion_7_settled_case"] = cases[str(row["ticker"]).upper()]
+            new_val = cases[str(row["ticker"]).upper()]
+            if row.get("criterion_7_settled_case", "") != new_val:
+                changed += 1
+            row["criterion_7_settled_case"] = new_val
             writer.writerow({field: row.get(field, "") for field in fields})
-    written = pd.read_csv(FSCORE_PATH, dtype=str, keep_default_na=False)
-    difference_mask = pd.Series(False, index=main_frame.index)
-    for column in main_frame.columns:
-        difference_mask |= written[column].ne(main_frame[column])
-    return int(difference_mask.sum())
+    return changed
 
 
 def _labels(values: Iterable[int]) -> str:

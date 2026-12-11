@@ -148,6 +148,18 @@ def run_engine(
     prices["_date"] = pd.to_datetime(prices["date"], errors="raise").dt.normalize()
     prices["_close"] = pd.to_numeric(prices["close_adjusted"], errors="coerce")
     prices["_volume"] = pd.to_numeric(prices["volume"], errors="coerce")
+    valid_prices = prices[
+        prices["_close"].notna() & prices["_volume"].notna() & (prices["_volume"] > 0)
+    ]
+    price_lookup: dict[tuple[str, pd.Timestamp], float] = {
+        (ticker, day): float(close)
+        for ticker, day, close in zip(
+            valid_prices["ticker"],
+            valid_prices["_date"],
+            valid_prices["_close"],
+            strict=True,
+        )
+    }
 
     eligibility_lookup = {
         pd.Timestamp(day).normalize(): frame.copy() for day, frame in eligibility_by_rebalance.items()
@@ -224,7 +236,7 @@ def run_engine(
         price_map: dict[str, float] = {}
         unavailable: list[str] = []
         for ticker in sorted(set(holdings).union(eligible_weights)):
-            price = _exact_price(prices, ticker, rebalance_day)
+            price = price_lookup.get((ticker, rebalance_day))
             if price is None:
                 unavailable.append(ticker)
                 excluded.append(f"{ticker}:{PRICE_UNAVAILABLE}")
@@ -357,7 +369,7 @@ def run_engine(
         missing_final: list[str] = []
         final_prices: dict[str, float] = {}
         for ticker in holdings:
-            price = _exact_price(prices, ticker, final_day)
+            price = price_lookup.get((ticker, final_day))
             if price is None:
                 missing_final.append(ticker)
             else:
