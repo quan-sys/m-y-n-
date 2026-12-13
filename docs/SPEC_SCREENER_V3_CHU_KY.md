@@ -1,6 +1,6 @@
 # SPEC SCREENER V3: Tránh bẫy chu kỳ và so sánh ngành
 
-Trạng thái: **BẢN NHÁP, CHỜ CHỦ DỰ ÁN DUYỆT**. Chưa có dòng code nào.
+Trạng thái: **ĐÃ DUYỆT 13/12/2026** (chủ dự án duyệt với giá trị mặc định, kèm yêu cầu: không loại và không trừ điểm mã nào chỉ vì nó là mã chu kỳ). Ghi chú triển khai ở mục 7.
 Ngày: 13/12/2026. Gốc: `main` @ `ead2591` (bộ lọc V2, `docs/SPEC_SCREENER_V2_LEAN.md`).
 
 ## 0. Giải thích ngắn bằng tiếng Việt đời thường
@@ -112,3 +112,12 @@ Như mục 1F. Cập nhật `data_contract.md` cho `suyt_lot.csv`, `nganh.csv`, 
    cho khoảng 520 mã. Lần đầu mất thêm khoảng 2–3 giờ, các lần sau gần như không mất gì nhờ bộ nhớ đệm. Có làm không? (đề xuất: có)
 4. Sàn P/E chuẩn hoá 15 có hợp ý không?
 5. Danh sách ngành chu kỳ ở mục 1D có cần thêm hoặc bớt ngành nào không (ví dụ điện, dệt may)?
+
+## 7. Ghi chú triển khai (13/12/2026)
+- Câu hỏi mục 6 dùng giá trị mặc định: 3 mã/ngành, 25 mã, 15 mã "suýt lọt", sàn P/E 15, mã dưới 3 năm không xếp hạng, bảng ngành lấy toàn thị trường, danh sách ngành chu kỳ như mục 1D.
+- Theo yêu cầu của chủ dự án, nhãn ngành chu kỳ **không** được dùng trong xếp hạng (có test chứng minh). Các cờ liên quan chu kỳ được ghi vào cột riêng `boi_canh_chu_ky`, tách khỏi cột cờ đỏ `co_do`. Giới hạn số mã mỗi ngành áp dụng như nhau cho mọi ngành; đặt `RANK_MAX_PER_INDUSTRY: 0` để bỏ giới hạn.
+- `PHAT_HANH_NHIEU` thêm điều kiện: tổng tiền thu từ phát hành trong 5 năm ≥ 10% vốn chủ năm gần nhất. Lý do: thử trên dữ liệu 29/10, điều kiện "tiền thu > 0" bắt cả những công ty tăng vốn chủ yếu bằng cổ phiếu thưởng và ESOP nhỏ (như FPT, REE).
+- Điểm rẻ (phần trăm thứ hạng) tính trên mọi mã đủ thanh khoản có số liệu chuẩn hoá, kể cả mã trượt cổng, để việc một mã trượt cổng không làm thay đổi điểm của mã khác. Mã trượt **đúng 1** cổng có thể vào "suýt lọt", kèm tên cổng bị trượt.
+- `--replay` luôn dùng `TTM_V2`, nên lần chạy 29/10 vẫn ra đúng 28 mã (test cũ vẫn đạt).
+- Thử đầu-cuối trên dữ liệu đã lưu 29/10 (BCTC năm lấy từ bảng lưu trữ, chưa có "lợi nhuận khác" nên tạm coi bằng 0): ra 25 mã. Ví dụ DGC, VHC, HDG, TCM, VNM, SAB vào danh sách; POW, NVL, TV2, PVS rớt vì P/E bình quân 5 năm cao. ⚠️ Đây chỉ là kiểm tra cách chạy, không phải kết quả thật; kết quả thật cần lần chạy trên máy chủ dự án.
+

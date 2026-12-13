@@ -19,7 +19,16 @@ FLAG_LABELS_VI = {
     "QUY_CU": "Đang dùng quý cũ",
     "GIA_LECH_DON_VI": "Giá ngoài khoảng hợp lý, nghi lỗi đơn vị",
     "THIEU_LICH_SU": "Thiếu lịch sử để chấm đủ cổng chất lượng",
+    "DINH_CHU_KY": "Biên lợi nhuận cao hơn nhiều so với bình quân 5 năm, có thể đang ở đỉnh chu kỳ",
+    "LN_HIEN_TAI_GAP_BINH_QUAN": "Lợi nhuận 4 quý gấp nhiều lần bình quân 5 năm",
+    "DAY_CHU_KY": "Biên lợi nhuận thấp hơn nhiều so với bình quân 5 năm, có thể đang ở đáy chu kỳ",
+    "PHAT_HANH_NHIEU": "Phát hành thêm nhiều cổ phiếu trong 5 năm",
+    "LICH_SU_NGAN": "Chỉ có 3–4 năm dữ liệu để tính bình quân",
+    "NGANH_CHU_KY": "Thuộc ngành chu kỳ (chỉ là nhãn, không trừ điểm)",
 }
+
+# Cycle-related flags (V3). Informational: they never change a number, a score or the shortlist.
+CYCLE_FLAGS = ("DINH_CHU_KY", "LN_HIEN_TAI_GAP_BINH_QUAN", "DAY_CHU_KY", "PHAT_HANH_NHIEU", "LICH_SU_NGAN", "NGANH_CHU_KY")
 
 
 def _num(value: Any) -> float | None:
@@ -89,4 +98,36 @@ def compute_flags(row: dict[str, Any], config: dict[str, Any]) -> tuple[list[str
     statuses = [str(row.get(key, "")) for key in ("m_score_status", "franchise_status", "fscore_status")]
     if any(status.startswith("UNSCORED") for status in statuses):
         raised.append("THIEU_LICH_SU")
+    if "norm_status" in row:
+        _cycle_flags(row, config, check, raised)
     return raised, unchecked
+
+
+def _cycle_flags(row: dict[str, Any], config: dict[str, Any], check, raised: list[str]) -> None:
+    multiple = float(config["FLAG_PEAK_MARGIN_MULTIPLE"])
+    points = float(config["FLAG_PEAK_MARGIN_MIN_POINTS"]) / 100
+    check(
+        "DINH_CHU_KY",
+        [row.get("ttm_gross_margin"), row.get("norm_gross_margin_avg")],
+        lambda now, avg: avg > 0 and now > avg * multiple and now - avg >= points,
+    )
+    check(
+        "LN_HIEN_TAI_GAP_BINH_QUAN",
+        [row.get("ttm_earnings_parent"), row.get("norm_earnings_avg")],
+        lambda now, avg: avg > 0 and now > avg * float(config["FLAG_TTM_VS_NORM_MULTIPLE"]),
+    )
+    check(
+        "DAY_CHU_KY",
+        [row.get("ttm_gross_margin"), row.get("norm_gross_margin_avg")],
+        lambda now, avg: avg > 0 and now < avg / multiple,
+    )
+    check(
+        "PHAT_HANH_NHIEU",
+        [row.get("paid_in_growth_window"), row.get("share_issue_proceeds_to_equity")],
+        lambda growth, proceeds: growth > float(config["FLAG_DILUTION_5Y"])
+        and proceeds >= float(config["FLAG_DILUTION_MIN_PROCEEDS_TO_EQUITY"]),
+    )
+    if row.get("norm_status") == "LICH_SU_NGAN":
+        raised.append("LICH_SU_NGAN")
+    if row.get("cyclical_industry"):
+        raised.append("NGANH_CHU_KY")

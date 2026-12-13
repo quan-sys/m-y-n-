@@ -1123,3 +1123,33 @@ CSV files are UTF-8 with BOM so Excel shows Vietnamese correctly.
 
 Cache: `data/cache/screen/raw/<TICKER>/<op>.csv` + `<op>.meta.json` (`fetched_on`, `latest_quarter`),
 and `data/cache/screen/annual/` (FinanceClient layout). Both are git-ignored machine-local data.
+
+## Screener v3 additions (`RANK_MODE: NORMALIZED_V3`, docs/SPEC_SCREENER_V3_CHU_KY.md)
+
+- `tom_tat.csv` (V3 layout): `ma`, `san`, `nganh` (ICB3), `pe_ln_binh_quan_5n`, `pe_4_quy`, `ebit_tev_binh_quan_%`,
+  `ebit_tev_4_quy_%`, `ln_4_quy_gap_binh_quan`, `re_hon_trung_vi_nganh_%` (vs median normalized P/E of liquid names
+  in the same industry group; blank with fewer than 2 peers), `so_nam_binh_quan`, `gia_vnd`, `quy_du_lieu`, `f_score`,
+  `gtgd_trung_vi_20p_ty`, `cfo_tren_lnst_nam`, `co_do` (red flags only), `boi_canh_chu_ky` (cycle flags, information
+  only), `so_voi_lan_truoc`. Rows are in score order. `RANK_MODE: TTM_V2` keeps the V2 layout above.
+- `suyt_lot.csv`: same columns without `so_voi_lan_truoc`, plus `ly_do_chua_lot`.
+- `nganh.csv`: one row per industry group (ICB3; groups with fewer than `INDUSTRY_MIN_NAMES` names merged into ICB2,
+  shown as "<ICB2> (gộp)"): `nhom_nganh`, `cap_nganh`, `nganh_chu_ky`, `so_ma_co_bctc_nam`, `so_ma_thanh_khoan`,
+  `so_ma_qua_6_cong`, `so_ma_trong_danh_sach`, `pe_4_quy_trung_vi`, `pe_chuan_hoa_trung_vi` (liquid names),
+  `bien_gop_nam_gan_nhat_trung_vi_%`, `bien_gop_binh_quan_trung_vi_%`, `ln_nam_gan_nhat_tren_binh_quan_trung_vi`,
+  `roe_nam_gan_nhat_trung_vi_%`, `no_vay_tren_von_chu_trung_vi`, `nhan_xet`.
+- `lich_su_ngan.csv`: liquid valued names with fewer than `NORM_MIN_YEARS` years: `ticker`, `nhom_nganh`,
+  `so_nam_du_lieu`, `norm_status`, `pe_4_quy`, `bien_rong_binh_quan_nganh`, `uoc_ln_theo_nganh`, `uoc_pe_theo_nganh`,
+  `data_status` (`ESTIMATED_FROM_INDUSTRY` or `MISSING_DATA`), `source`, `as_of`, `reject_reason`. Never ranked.
+- New columns in `chi_tiet.csv` / `dinh_gia_tat_ca.csv`: `ttm_net_sales`, `ttm_gross_profit`, `ttm_gross_margin`,
+  `norm_status`, `norm_years_used`, `norm_years`, `norm_earnings_avg`, `norm_ebit_avg`, `norm_gross_margin_avg`,
+  `norm_net_margin_avg`, `norm_detail` (per-year core earnings / EBIT, bn VND), `norm_e_p`, `norm_pe`, `norm_ebit_tev`,
+  `ttm_to_norm_earnings`, `latest_fy_roe`, `latest_fy_debt_to_equity`, `paid_in_growth_window`,
+  `share_issue_proceeds_window`, `share_issue_proceeds_to_equity`, `icb2_code`…`icb4_name`, `cyclical_industry`,
+  `nhom_nganh`, `norm_pe_industry_median`, `industry_peer_count`, `cheaper_than_industry_pct`; shortlist also has
+  `pct_norm_e_p`, `pct_norm_ebit_tev`, `cheap_score`, `score_rank`, `failed_gates`.
+- New `coverage.csv` reasons: `THIEU_DU_LIEU_NAM`, `THIEU_LICH_SU_CHUAN_HOA`, `LN_BINH_QUAN_AM`,
+  `INVALID_NORMALIZED_VALUATION`, `TRUOT_CONG:<gates>`, `VUOT_SAN_PE_CHUAN_HOA`, `GIOI_HAN_SO_MA_MOI_NGANH`,
+  `NGOAI_TOP_DANH_SACH`.
+- `run_summary.json` adds `rank_mode`, `near_miss_tickers`, `industry_table_status` (`ALL_IN_SCOPE`,
+  `ALL_IN_SCOPE_WITH_<n>_ERRORS`, `PARTIAL_SOURCE_STOPPED`, `LIQUID_ONLY`), `industry_groups`, `short_history_tickers`.
+

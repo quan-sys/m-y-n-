@@ -39,6 +39,7 @@ class LiveSource:
         self.config = config
         self.pacing = float(config["FETCH_PACING_SECONDS"])
         self.max_age = int(config["FETCH_STATEMENT_MAX_AGE_DAYS"])
+        self.annual_max_age = int(config.get("FETCH_ANNUAL_MAX_AGE_DAYS", config["FETCH_STATEMENT_MAX_AGE_DAYS"]))
         self._last_call = 0.0
         self.stopped: str | None = None
         self.log: list[dict[str, Any]] = []
@@ -154,7 +155,7 @@ class LiveSource:
             cached_fetched_on=meta.get("fetched_on"),
             expected_period=expected,
             as_of=self.as_of,
-            max_age_days=self.max_age,
+            max_age_days=self.max_age if period == "quarter" else self.annual_max_age,
         )
         if not refetch and cached is not None:
             self._record(ticker, key, "CACHED", reason)
