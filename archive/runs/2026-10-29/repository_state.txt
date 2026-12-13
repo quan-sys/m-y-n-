@@ -1,0 +1,15 @@
+HEAD 1d9a35fabbd72e17a54039e7f0e45aa64617a1f4
+origin/main 1d9a35fabbd72e17a54039e7f0e45aa64617a1f4
+
+Working state (pre-existing report/output changes):
+ M docs/REPORT_SPRINT_9_3_HISTORICAL_VALUATION.md
+ M docs/REPORT_SPRINT_9_4A_VALUE_CANDIDATES.md
+?? data/screener/candidates_pit/2026-10-29/
+?? data/valuation/2026-10-29/
+
+Diff scope:
+ docs/REPORT_SPRINT_9_3_HISTORICAL_VALUATION.md | 14 +++++++-------
+ docs/REPORT_SPRINT_9_4A_VALUE_CANDIDATES.md    |  6 +++---
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+
+Core model diff (must be empty):

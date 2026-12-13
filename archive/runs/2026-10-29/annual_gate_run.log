@@ -1,0 +1,13 @@
+/workspace/scratch/eefbe86efa68/full_market_2026-10-29/compute_annual_gates.py:35: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  stocks.loc[stocks.reject_reason.eq('')&~stocks.annual_gates_pass.fillna(False),'reject_reason']='ANNUAL_GATES_NOT_PASSED'
+LISTED_STOCKS 1518 CURRENT_SCOPE 638 ANNUAL_REVIEWED 241 ANNUAL_PASS 144 LIQUID_CANDIDATES 128
+CANDIDATES HPG,VGC,HT1,DGW,HHS,VTO,NTP,FPT,BCM,CTD,GEX,NT2,VSC,CII,CTF,MZG,VPI,VRE,KSF,DIG,DXP,DGC,VJC,APH,FCN,PNJ,C69,PPT,PVP,NKG,GMD,TCH,TAL,PVT,DPR,DPM,ASP,SHI,TDP,GEE,VHC,DCM,NLG,PLX,PET,HDG,VTZ,PVB,KDH,DHC,VNM,DPG,VOS,PDR,MWG,KOS,PHR,CDC,PVS,SBT,CTI,KHG,DBC,LAS,VGS,HSG,HUT,AAA,HAH,KDC,SAB,TV2,SCS,NVL,BFC,CEO,VIC,MSH,TCM,MST,ANV,NAF,FRT,PSD,CSV,DXG,REE,VTP,TNG,BSR,VPL,YEG,PC1,HHP,MCH,HHV,VHM,GAS,KSB,VCG,PVD,DXS,HDC,KBC,VC7,CMG,VVS,SIP,DCL,CTR,POW,TLG,HAG,PVC,TIG,FIT,PLC,HVN,BAF,MSN,SZC,PAN,IJC,ELC,VC3,GVR,PAC,GIL
+reject_reason
+UPCOM_EXCLUDED_V1                  812
+MISSING_REVIEWED_ANNUAL_HISTORY    397
+ANNUAL_GATES_NOT_PASSED             97
+                                    79
+FINANCIAL_SECTOR_EXCLUDED           67
+LOW_CURRENT_SESSION_LIQUIDITY       65
+IDC_EXCLUDED_BY_USER                 1
+LIQUID_NO_HISTORY ['HPA', 'GEL', 'DMX']

@@ -1,0 +1,123 @@
+item,item_en,item_id,2026-Q2,2026-Q1,2025-Q4,2025-Q3
+TÀI SẢN NGẮN HẠN,CURRENT ASSETS,current_assets,23685999014075.0,24796523665678.0,22289777120987.0,20777848951623.0
+Tiền và tương đương tiền,Cash and cash equivalents,cash_and_cash_equivalents,2003139601237.0,3603709628343.0,3051415611597.0,3700343431138.0
+Tiền,Cash,cash,1160285886603.0,1227575191710.0,834747017027.0,597691385133.0
+Các khoản tương đương tiền,Cash equivalents,cash_equivalents,842853714634.0,2376134436633.0,2216668594570.0,3102652046005.0
+Đầu tư ngắn hạn,Short-term investments,short_term_investments,7066186869114.0,5429261999894.0,5232187978854.0,3648790512156.0
+Đầu tư ngắn hạn,Short-term investments,short_term_investments,778179921714.0,799162093469.0,778141003340.0,778141003340.0
+Dự phòng giảm giá,Provision for diminution,provision_for_diminution,-15095111322.0,-15271561322.0,-16904011322.0,-15751361322.0
+Các khoản phải thu,Accounts receivable,accounts_receivable,10203101604021.0,11296837144449.0,10816931239165.0,10150547558870.0
+Phải thu khách hàng,Trade accounts receivable,trade_accounts_receivable,2502895403905.0,3674633883721.0,2861506252167.0,2570201703111.0
+Trả trước người bán,Prepayments to suppliers,prepayments_to_suppliers,6459001064755.0,6105997778182.0,6573609148499.0,6182838507017.0
+Phải thu nội bộ,Intercompany receivables,intercompany_receivables,0.0,0.0,0.0,0.0
+Phải thu hợp đồng xây dựng đang thực hiện,Construction contract in progress receivables,construction_contract_in_progress_receivables,0.0,0.0,0.0,0.0
+Phải thu khác,Other receivables,other_receivables,1376062952433.0,1427766776523.0,1283440015336.0,1202800342795.0
+Dự phòng nợ khó đòi,Provision for doubtful debts,provision_for_doubtful_debts,-134857817072.0,-140635293977.0,-130407741494.0,-131175326890.0
+"Hàng tồn kho, ròng","Inventories, Net",inventories_net,4179360341406.0,4275560087297.0,3025096165802.0,3116511234055.0
+Hàng tồn kho,Inventories,inventories,4208176081638.0,4302357084539.0,3057240196039.0,3152974482720.0
+Dự phòng giảm giá hàng tồn kho,Provision for decline in inventories,provision_for_decline_in_inventories,-28815740232.0,-26796997242.0,-32144030237.0,-36463248665.0
+Tài sản lưu động khác,Other current assets,other_current_assets,234210598297.0,191154805695.0,164146125569.0,161656215404.0
+Chi phí trả trước ngắn hạn,Short-term prepayments,short_term_prepayments,46033615504.0,40458683250.0,46883570623.0,40753492614.0
+Thuế GTGT được khấu trừ,VAT to be claimed,vat_to_be_claimed,178047276961.0,139613215661.0,106864144688.0,106976206275.0
+Phải thu thuế khác,Other taxes receivable,other_taxes_receivable,10129705832.0,11082906784.0,10398410258.0,13926516515.0
+Tài sản lưu động khác,Other current assets,other_current_assets,0.0,0.0,0.0,0.0
+TÀI SẢN DÀI HẠN,LONG-TERM ASSETS,long_term_assets,14112595022487.0,13875906844383.0,13608882380123.0,13410168418612.0
+Phải thu dài hạn,Long-term trade receivables,long_term_trade_receivables,2138386567599.0,1911032953454.0,1924801909066.0,1910700248183.0
+Phải thu khách hàng dài hạn,Long-term trade receivables from customers,long_term_trade_receivables_from_customers,796496058.0,1592992117.0,1592992117.0,1592992117.0
+Phải thu nội bộ dài hạn,Long-term intercompany receivables,long_term_intercompany_receivables,0.0,0.0,0.0,0.0
+Phải thu dài hạn khác,Other long-term receivables,other_long_term_receivables,1731882093314.0,1552737097239.0,1536394147659.0,1534141418913.0
+Dự phòng phải thu dài hạn,Provision for doubtful LT receivable,provision_for_doubtful_lt_receivable,-8999795908.0,-7372939342.0,-8105326256.0,-35316341075.0
+Tài sản cố định,Fixed assets,fixed_assets,3493387420393.0,3416810232005.0,3423973969505.0,3515506763827.0
+GTCL TSCĐ hữu hình,Tangible fixed assets,tangible_fixed_assets,2595062308471.0,2507580099821.0,2499332630266.0,2556181034711.0
+Nguyên giá TSCĐ hữu hình,Cost,cost,9121664673495.0,8947037356267.0,8956122781691.0,8998089410878.0
+Khấu hao lũy kế TSCĐ hữu hình,Accumulated depreciation,accumulated_depreciation,-6526602365024.0,-6439457256446.0,-6456790151425.0,-6441908376167.0
+GTCL tài sản thuê tài chính,Finance lease assets,finance_lease_assets,333531073902.0,342522579716.0,340465160120.0,362899677327.0
+Nguyên giá tài sản thuê tài chính,Cost,cost,390161530038.0,390161530038.0,379263339587.0,426377889445.0
+Khấu hao lũy kế tài sản thuê tài chính,Accumulated depreciation,accumulated_depreciation,-56630456136.0,-47638950322.0,-38798179467.0,-63478212118.0
+GTCL tài sản cố định vô hình,Intangible fixed assets,intangible_fixed_assets,564794038020.0,566707552468.0,584176179119.0,596426051789.0
+Nguyên giá TSCĐ vô hình,Cost,cost,957233476911.0,958105378051.0,958420858901.0,958440400995.0
+Khấu hao lũy kế TSCĐ vô hình,Accumulated depreciation,accumulated_depreciation,-392439438891.0,-391397825583.0,-374244679782.0,-362014349206.0
+Xây dựng cơ bản đang dang dở (trước 2015),Construction in progress (before 2015),construction_in_progress_before_2015,0.0,0.0,0.0,0.0
+Giá trị ròng tài sản đầu tư,Investment properties,investment_properties,313937157797.0,315043282809.0,316162450069.0,330658810516.0
+Nguyên giá tài sản đầu tư,Cost,cost,370492121879.0,370544835532.0,370544835532.0,394916859713.0
+Khấu hao lũy kế tài sản đầu tư,Accumulated depreciation,accumulated_depreciation,-56554964082.0,-55501552723.0,-54382385463.0,-64258049197.0
+Đầu tư dài hạn,Long-term investments,long_term_investments,6044991985602.0,6135250875828.0,5947774549436.0,5815499749775.0
+Đầu tư vào các công ty con,Investments in subsidiaries,investments_in_subsidiaries,0.0,0.0,0.0,0.0
+Đầu tư vào các công ty liên kết,Investments in associates,investments_in_associates,5741650130772.0,5624779208454.0,5447289178974.0,5366028082401.0
+Đầu tư dài hạn khác,Other long-term investments,other_long_term_investments,81076271275.0,282206083819.0,282206083819.0,318662361319.0
+Dự phòng giảm giá đầu tư dài hạn,Provision for long-term investments,provision_for_long_term_investments,-734416445.0,-734416445.0,-720713357.0,-37190693945.0
+Lợi thế thương mại (trước 2015),Goodwill (before 2015),goodwill_before_2015,0.0,0.0,0.0,0.0
+Tài sản dài hạn khác,Other long-term assets,other_long_term_assets,1241156570011.0,1260238514649.0,1245590962996.0,1257256249828.0
+Trả trước dài hạn,Long-term prepayments,long_term_prepayments,1189935073082.0,1207602075424.0,1197626126561.0,1199891294212.0
+Thuế thu nhập hoãn lại,Deferred income tax assets,deferred_income_tax_assets,24106896585.0,21639686153.0,12679895902.0,17673957803.0
+Các tài sản dài hạn khác,Other long-term assets,other_long_term_assets,27114600344.0,0.0,0.0,0.0
+TỔNG CỘNG TÀI SẢN,Total Assets,total_assets,37798594036562.0,38672430510061.0,35898659501110.0,34188017370235.0
+NỢ PHẢI TRẢ,Liabilities,liabilities,25338172126135.0,26263482194031.0,23688173000743.0,22510809525921.0
+Nợ ngắn hạn,Current liabilities,current_liabilities,19236085801379.0,19648434896958.0,18193742950827.0,15993060638170.0
+Vay ngắn hạn,Short-term borrowings,short_term_borrowings,11925181412584.0,12876513566362.0,13198528935378.0,11002801534933.0
+Phải trả người bán,Trade accounts payable,trade_accounts_payable,1164418691785.0,1601934762675.0,640100225609.0,1161874572823.0
+Người mua trả tiền trước,Advances from customers,advances_from_customers,1162646322497.0,905947370366.0,624232389739.0,584664130658.0
+Thuế và các khoản phải trả Nhà nước,Taxes and other payable to State Budget,taxes_and_other_payable_to_state_budget,141431926306.0,117134954679.0,87834463887.0,123024190600.0
+Phải trả người lao động,Payable to employees,payable_to_employees,36628218362.0,14933080792.0,12385962195.0,10678997251.0
+Chi phí phải trả,Accrued expenses,accrued_expenses,582048037308.0,633542907296.0,446067982278.0,461864542289.0
+Phải trả nội bộ,Intercompany payables,intercompany_payables,0.0,0.0,0.0,0.0
+Phải trả về xây dựng cơ bản,Construction contract in progress payables,construction_contract_in_progress_payables,0.0,0.0,0.0,0.0
+Phải trả khác,Other payables,other_payables,4143946708150.0,3467561210053.0,3154760255778.0,2616138160339.0
+Dự phòng các khoản phải trả ngắn hạn,Provision for ST liabilities,provision_for_st_liabilities,80661588.0,80661588.0,80661588.0,80661588.0
+"Quỹ khen thưởng, phúc lợi",Bonus and welfare funds,bonus_and_welfare_funds,79022422098.0,29880113145.0,12248828912.0,13749756599.0
+Nợ dài hạn,Long-term liabilities,long_term_liabilities,6102086324756.0,6615047297073.0,5494430049916.0,6517748887751.0
+Phải trả nhà cung cấp dài hạn,Long-term trade payables,long_term_trade_payables,0.0,0.0,0.0,0.0
+Phải trả nội bộ dài hạn,Long-term intercompany payables,long_term_intercompany_payables,0.0,0.0,0.0,0.0
+Phải trả dài hạn khác,Other long-term payables,other_long_term_payables,6543874760.0,37560100163.0,34900710743.0,38765088764.0
+Vay dài hạn,Long-term borrowings,long_term_borrowings,4937569238066.0,6405942654429.0,5282623023100.0,6300073428811.0
+Thuế thu nhập hoãn lại,Deferred income tax liabilities,deferred_income_tax_liabilities,155325140637.0,156577659444.0,161498836988.0,162145298713.0
+Dự phòng trợ cấp thôi việc,Provision for severance allowances,provision_for_severance_allowances,0.0,0.0,0.0,0.0
+Dự phòng các khoản nợ dài hạn,Provision for long-term liabilities,provision_for_long_term_liabilities,13995271293.0,14967627456.0,15406731606.0,16762086137.0
+Doanh thu chưa thực hiện,Deferred revenue,deferred_revenue,0.0,-744419.0,747479.0,2985326.0
+Quỹ phát triển khoa học công nghệ,Technology-science development fund,technology_science_development_fund,0.0,0.0,0.0,0.0
+Vốn chủ sở hữu,Owner's Equity,owners_equity,12460421910427.0,12408948316030.0,12210486500367.0,11677207844314.0
+Vốn và các quỹ,Capital and reserves,capital_and_reserves,12460421910427.0,12408948316030.0,12210486500367.0,11677207844314.0
+Vốn góp,Paid-in capital,paid_in_capital,9280263750000.0,8767239220000.0,8767239220000.0,8361563710000.0
+Thặng dư vốn cổ phần,Share premium,share_premium,6770104566476.0,6770104566476.0,6770104566476.0,6770104566476.0
+Vốn khác,Owner's other capital,owners_other_capital,-5472074089358.0,-5502116030924.0,-5502116030924.0,-5502116030924.0
+Cổ phiếu quỹ,Treasury shares,treasury_shares,0.0,0.0,0.0,0.0
+Chênh lệch đánh giá lại tài sản,Differences upon asset revaluation,differences_upon_asset_revaluation,0.0,0.0,0.0,0.0
+Chênh lệch tỷ giá,Foreign exchange differences,foreign_exchange_differences,26697360508.0,5812194790.0,-31013245612.0,-32266952258.0
+Quỹ đầu tư và phát triển,Investment and development funds,investment_and_development_funds,67054931893.0,67054931893.0,67054931893.0,67054931893.0
+Quỹ dự phòng tài chính,Financial reserve funds,financial_reserve_funds,0.0,0.0,0.0,0.0
+Quỹ khác,Other funds,other_funds,0.0,0.0,0.0,0.0
+Lãi chưa phân phối,Undistributed earnings,undistributed_earnings,1133684992666.0,1498012428310.0,1320480832626.0,1201853414858.0
+Quỹ hỗ trợ sắp xếp doanh nghiệp,Enterprise arrangement fund,enterprise_arrangement_fund,0.0,0.0,0.0,0.0
+Vốn Ngân sách nhà nước và quỹ khác,Budget sources and other funds,budget_sources_and_other_funds,0.0,0.0,0.0,0.0
+"Quỹ khen thưởng, phúc lợi (trước 2010)",Bonus and welfare funds (Before 2010),bonus_and_welfare_funds_before_2010,0.0,0.0,0.0,0.0
+Vốn ngân sách nhà nước và quỹ khác,Budget sources and other funds,budget_sources_and_other_funds,0.0,0.0,0.0,0.0
+Lợi ích của cổ đông thiểu số,Minority interests (Before 2015),minority_interests_before_2015,0.0,0.0,0.0,0.0
+Tổng cộng nguồn vốn,Total resource,total_resource,37798594036562.0,38672430510061.0,35898659501110.0,34188017370235.0
+Cổ phiếu ưu đãi,Preferred shares,preferred_shares,,,,
+Đầu tư nắm giữ đến ngày đáo hạn,Held-to-maturity investment,held_to_maturity_investment,6303102058722.0,4645371467747.0,4470950986836.0,2886400870138.0
+Vốn kinh doanh ở các đơn vị trực thuộc,Paid-in capital in wholly-owned subsidiaries,paid_in_capital_in_wholly_owned_subsidiaries,0.0,0.0,0.0,0.0
+Tài sản thiếu cần xử lý,Shortage of current assets waiting for solution,shortage_of_current_assets_waiting_for_solution,0.0,0.0,0.0,0.0
+Phải thu cho vay ngắn hạn,Short-term loans receivables,short_term_loans_receivables,0.0,229074000000.0,228783564657.0,325882332837.0
+Giao dịch mua bán lại trái phiếu Chính phủ,Government bonds purchased for resale,government_bonds_purchased_for_resale,0.0,0.0,0.0,0.0
+Trả trước người bán dài hạn,Long-term prepayments to suppliers,long_term_prepayments_to_suppliers,414707774135.0,364075803440.0,394920095546.0,410282178228.0
+Phải thu cho vay dài hạn,Long-term loans receivables,long_term_loans_receivables,0.0,0.0,0.0,0.0
+Tài sản dở dang dài hạn,Long-term incomplete assets,long_term_incomplete_assets,880735321085.0,837530985638.0,750578539051.0,580546596483.0
+"Chi phí sản xuất, kinh doanh dở dang dài hạn",Long-term cost of work in progress,long_term_cost_of_work_in_progress,0.0,0.0,0.0,0.0
+Đầu tư nắm giữ đến ngày đáo hạn,Held-to-maturity investment,held_to_maturity_investment,223000000000.0,229000000000.0,219000000000.0,168000000000.0
+"Thiết bị, vật tư, phụ tùng thay thế dài hạn","Long-term equipment, material and spare parts",long_term_equipment_material_and_spare_parts,0.0,0.0,0.0,0.0
+Doanh thu chưa thực hiện ngắn hạn,Short-term unrealized revenue,short_term_unrealized_revenue,681400701.0,906270002.0,17503245463.0,18184091090.0
+Quỹ bình ổn giá,Price stabilization fund,price_stabilization_fund,0.0,0.0,0.0,0.0
+Giao dịch mua bán lại trái phiếu chính phủ,Government bonds purchased for resale,government_bonds_purchased_for_resale,0.0,0.0,0.0,0.0
+Người mua trả tiền trước dài hạn,Long-term advances from customers,long_term_advances_from_customers,0.0,0.0,0.0,0.0
+Chi phí phải trả dài hạn,Long-term accrued expenses,long_term_accrued_expenses,0.0,0.0,0.0,0.0
+Phải trả nội bộ về vốn kinh doanh,Intra-company payables for operating capital received,intra_company_payables_for_operating_capital_received,0.0,0.0,0.0,0.0
+Trái phiếu chuyển đổi,Convertible bonds,convertible_bonds,988652800000.0,0.0,0.0,0.0
+Cổ phiếu ưu đãi,Preferred shares,preferred_shares,0.0,0.0,0.0,0.0
+Cổ phiếu phổ thông,Common shares,common_shares,9064150420000.0,8551125890000.0,8551125890000.0,8145450380000.0
+Quyền chọn chuyển đổi trái phiếu,Conversion options on convertible bonds,conversion_options_on_convertible_bonds,0.0,0.0,0.0,0.0
+LNST chưa phân phối lũy kế đến cuối kỳ trước,Beginning accumulated undistributed earnings,beginning_accumulated_undistributed_earnings,350010817654.0,936319656398.0,997749656398.0,1020383789037.0
+LNST chưa phân phối kỳ này,Current period undistributed earnings,current_period_undistributed_earnings,783674175012.0,561692771912.0,322731176228.0,181469625821.0
+Xây dựng cơ bản đang dở dang,Construction in progress,construction_in_progress,880735321085.0,837530985638.0,750578539051.0,580546596483.0
+Lợi thế thương mại,Goodwill,goodwill,0.0,30996753072.0,35284940533.0,39690997813.0
+Lợi ích cổ đông không kiểm soát,Minority interests,minority_interests,654690398242.0,802841005485.0,818736225908.0,811014204269.0
+Nguồn kinh phí đã hình thành TSCĐ,Funds used for fixed asset acquisitions,funds_used_for_fixed_asset_acquisitions,0.0,0.0,0.0,0.0

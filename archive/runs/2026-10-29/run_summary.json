@@ -1,0 +1,83 @@
+{
+  "as_of": "2026-10-29",
+  "fetch_complete": true,
+  "pending_operations": 0,
+  "listed_stocks": 1518,
+  "quote_scope": 706,
+  "current_input_pool": 128,
+  "current_tickers_with_all_fetches_OK": 128,
+  "valuations_OK": 119,
+  "liquid_valuations": 109,
+  "shortlist_count": 28,
+  "shortlist_tickers": [
+    "VTO",
+    "PNJ",
+    "PAN",
+    "TV2",
+    "PVS",
+    "PVP",
+    "DXP",
+    "VGS",
+    "AAA",
+    "TNG",
+    "HAG",
+    "DGC",
+    "HAH",
+    "ANV",
+    "NVL",
+    "VHM",
+    "POW",
+    "DPR",
+    "MSH",
+    "DHC",
+    "HDG",
+    "PC1",
+    "CSV",
+    "DBC",
+    "VHC",
+    "PVT",
+    "TCM",
+    "PHR"
+  ],
+  "final_outcomes": {
+    "EXCLUDED": 1478,
+    "SELECTED": 28,
+    "STALE_DATA": 9,
+    "MISSING_DATA": 3
+  },
+  "reject_reason_counts": {
+    "UPCOM_EXCLUDED_V1": 812,
+    "LOW_CURRENT_SESSION_LIQUIDITY": 507,
+    "FINANCIAL_SECTOR_EXCLUDED": 67,
+    "OUTSIDE_CHEAP_30_PERCENT_OR_INVALID_VALUATION": 66,
+    "": 28,
+    "ANNUAL_GATES_NOT_PASSED": 11,
+    "LOW_20D_LIQUIDITY_OR_STALE_QUOTE": 10,
+    "Q3_PUBLISHED_BUT_REQUIRED_CURRENT_STATEMENT_ITEMS_UNAVAILABLE": 9,
+    "BELOW_TOP_20_PER_METRIC": 4,
+    "MISSING_REVIEWED_ANNUAL_HISTORY": 3,
+    "IDC_EXCLUDED_BY_USER": 1
+  },
+  "research_priority_counts": {
+    "Q3_READY_FOR_MAIN_ANALYSIS": 11,
+    "WAIT_FOR_VERIFIED_Q3_UPDATE": 11,
+    "REVIEW_NOTES_BEFORE_MAIN_ANALYSIS": 6
+  },
+  "main_analysis_tickers": [
+    "VTO",
+    "PAN",
+    "TV2",
+    "PVP",
+    "AAA",
+    "TNG",
+    "HAH",
+    "ANV",
+    "CSV",
+    "DBC",
+    "PVT"
+  ],
+  "latest_quarter_counts": {
+    "2026Q2": 16,
+    "2026Q3": 12
+  }
+}

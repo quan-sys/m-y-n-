@@ -1,0 +1,3 @@
+ticker,observation,report_period,pbt_vnd,net_other_income_vnd,source,as_of,data_status
+DPR,"Net other income is material relative to the current source quarter PBT; inspect notes, do not assume recurrence.",2026-Q3,270095879820,130791562381,raw/DPR/income_statement.csv,2026-10-29,OK
+PHR,"Net other income is material relative to the current source quarter PBT; inspect notes, do not assume recurrence.",2026-Q2,452874211470,263954990828,raw/PHR/income_statement.csv,2026-10-29,OK

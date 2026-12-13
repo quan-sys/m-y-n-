@@ -1,0 +1,12 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "vnstock": "4.0.9",
+    "vnai": "2.6.4",
+    "pandas": "2.2.3",
+    "requests": "2.34.2"
+  },
+  "official_vnstock_commit": "71b853f0db18c0d783c2b9eeafaedbcbf4d05fba",
+  "canonical_model_commit": "1d9a35fabbd72e17a54039e7f0e45aa64617a1f4",
+  "source_policy": "Unmodified public library; four-period guest history restriction retained; pacing six seconds; no ratio endpoint; no source authentication bypass."
+}

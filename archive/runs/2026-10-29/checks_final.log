@@ -1,0 +1,15 @@
+test_board_price_already_vnd_dedicated_capitalization_units (__main__.RunChecks.test_board_price_already_vnd_dedicated_capitalization_units) ... ok
+test_committed_interest_income_override (__main__.RunChecks.test_committed_interest_income_override) ... ok
+test_current_public_response_shapes (__main__.RunChecks.test_current_public_response_shapes) ... ok
+test_final_shortlist_only_when_complete (__main__.RunChecks.test_final_shortlist_only_when_complete) ... ok
+test_listing_shape_and_counts_reconcile (__main__.RunChecks.test_listing_shape_and_counts_reconcile) ... ok
+test_price_unit_bridge_on_saved_real_history (__main__.RunChecks.test_price_unit_bridge_on_saved_real_history) ... ok
+test_primary_pdf_supplement_consistency (__main__.RunChecks.test_primary_pdf_supplement_consistency) ... ok
+test_q3_publication_date_not_in_future (__main__.RunChecks.test_q3_publication_date_not_in_future) ... ok
+test_real_dbc_required_items_without_unrelated_ambiguous_identifiers (__main__.RunChecks.test_real_dbc_required_items_without_unrelated_ambiguous_identifiers) ... ok
+test_verified_fpt_share_count_replaces_lagging_profile (__main__.RunChecks.test_verified_fpt_share_count_replaces_lagging_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.141s
+
+OK

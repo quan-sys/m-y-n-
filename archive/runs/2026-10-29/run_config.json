@@ -1,0 +1,15 @@
+{
+  "evaluation_date": "2026-10-29",
+  "initial_session_min_volume": 100000,
+  "initial_session_min_actual_value_vnd": 3000000000,
+  "min_recent_sessions": 20,
+  "min_average_volume_20d": 100000,
+  "min_adtv20_close_proxy_vnd": 3000000000,
+  "very_low_volume_below": 10000,
+  "exchanges_in_model": ["HOSE", "HNX"],
+  "excluded_by_user": ["IDC"],
+  "liquidity_reason": "Owner requested reasonably high trading volume and exclusion of low/very-low liquidity from main research.",
+  "core_model_parameters": "Unchanged; imported from screener_repo/config/screener.yaml",
+  "source_pacing_seconds": 6,
+  "max_workers": 6
+}

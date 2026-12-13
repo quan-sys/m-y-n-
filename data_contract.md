@@ -1094,3 +1094,32 @@ row per other measurement file (`positions.csv`, `portfolio_returns.csv`, and
 and hashes LF-only bytes. `measurement_type` is `QUARTERLY` for a real
 quarterly measurement or `DRY_RUN_NOT_A_QUARTERLY_MEASUREMENT` for a dry-run;
 dry-run rows are not part of the quarterly track record.
+
+
+## Screener v2 run folder (`runs/<YYYY-MM-DD>[_N]/`)
+
+Written by `scripts/screen.py`; never overwrites an earlier run (a suffix `_2`, `_3`… is added).
+CSV files are UTF-8 with BOM so Excel shows Vietnamese correctly.
+
+- `tom_tat.csv` — one row per shortlisted ticker: `ma`, `san`, `nganh`, `gia_vnd`, `pe` (1 / E/P),
+  `ebit_tev_%`, `lot_theo`, `quy_du_lieu`, `f_score`, `gtgd_trung_vi_20p_ty` (median 20-session
+  close × volume × 1000, bn VND), `cfo_tren_lnst_nam` (latest public fiscal year), `co_do` (Vietnamese
+  flag labels), `so_voi_lan_truoc` (`MỚI`, `GIỮ`, or `LẦN ĐẦU`).
+- `rot_ra.csv` — `ma`, `ly_do`: tickers in the previous run's `tom_tat.csv` but not in this one.
+- `chi_tiet.csv` — shortlist with every valuation, liquidity, gate and flag column
+  (same valuation columns as the 2026-10-29 `shortlist.csv`, plus `median_value_20d_vnd`,
+  `active_sessions_20d`, `price_change_12m`, `latest_quarter_earnings_parent`,
+  `prior_ttm_earnings_parent`, `ttm_financial_income`, `ttm_net_other_income`, `paid_in_capital_vnd`,
+  `annual_cfo`, `annual_npat`, `annual_cash_year`, `expected_quarter`, `flags`, `flags_unchecked`).
+- `dinh_gia_tat_ca.csv` — the same columns for every valued ticker. Every row has `source`, `as_of`,
+  `data_status`, and a non-empty `reject_reason` when `data_status` is not `OK`.
+- `coverage.csv` — every listed stock exactly once with `reject_reason` (`SELECTED` for shortlisted).
+  New values: `EXCHANGE_NOT_IN_SCOPE`, `EXCLUDED_BY_USER`, `FEWER_THAN_WINDOW_SESSIONS`, `STALE_QUOTE`,
+  `TOO_FEW_ACTIVE_SESSIONS_20D`, `LOW_MEDIAN_VALUE_20D`, `PRICE_HISTORY_ERROR: …`,
+  `NOT_ELIGIBLE_<reason>`, `<period>_PUBLISHED_BUT_REQUIRED_CURRENT_STATEMENT_ITEMS_UNAVAILABLE`.
+- `flags` lists raised flags separated by `|`; `flags_unchecked` lists flags whose inputs were missing.
+  A missing input is never read as "no problem".
+- `annual_gates.csv`, `restatements.csv`, `fetch_log.csv`, `run_summary.json` — evidence.
+
+Cache: `data/cache/screen/raw/<TICKER>/<op>.csv` + `<op>.meta.json` (`fetched_on`, `latest_quarter`),
+and `data/cache/screen/annual/` (FinanceClient layout). Both are git-ignored machine-local data.

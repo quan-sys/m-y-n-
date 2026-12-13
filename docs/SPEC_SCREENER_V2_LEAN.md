@@ -1,6 +1,6 @@
 # SPEC SCREENER V2 — Bộ lọc gọn, chạy một lệnh (bước 1–4)
 
-Trạng thái: **BẢN NHÁP, CHỜ CHỦ DỰ ÁN DUYỆT**. Chưa có dòng code nào được viết theo spec này.
+Trạng thái: **ĐÃ DUYỆT 13/12/2026** (chủ dự án chọn "Duyệt cả spec, kể cả dọn repo"). Ghi chú triển khai ở mục 7.
 Ngày: 13/12/2026. Gốc so sánh: `main` @ `1d9a35f` (cùng commit với lần chạy 29/10/2026).
 
 ## 0. Giải thích ngắn bằng tiếng Việt đời thường
@@ -110,3 +110,11 @@ Như mục 1F. `data_contract.md` được cập nhật cho 4 file mới. Không
 1. Duyệt việc di chuyển phần không dùng sang `archive/` (mục 1A)? Nếu không, bộ lọc mới vẫn làm được, chỉ là repo vẫn rối.
 2. Ngưỡng thanh khoản trung vị 20 phiên 3 tỷ đồng/ngày có đúng ý không?
 3. ❓ Nguồn vnstock miễn phí chỉ trả 4 kỳ gần nhất. Cổng Franchise cần khoảng 7 năm; spec này ghép với lịch sử đã lưu. Muốn có lịch sử dài hơn về lâu dài thì cần xem gói trả phí của vnstock hoặc nguồn khác (chưa kiểm tra).
+
+## 7. Ghi chú triển khai (13/12/2026)
+- Lưu trữ dùng **nhánh** `archive/quant-full-2026-12` thay cho tag, vì môi trường đẩy code không cho tạo tag. Nội dung như nhau.
+- Một số script Sprint 6/7/9 vẫn nằm trong `scripts/` vì công thức cổng và xếp hạng được import từ đó (không viết lại công thức).
+- `DONG_TIEN_YEU` dùng CFO và LNST của **năm tài chính gần nhất đã công bố** thay vì TTM: nguồn miễn phí chỉ trả 4 quý và LCTT quý là lũy kế, nên TTM chính xác cần nhiều kỳ hơn.
+- `GIA_LECH_DON_VI` kiểm tra giá có nằm trong khoảng hợp lý (1.000 – 2.000.000 đ) thay vì so với bảng điện, vì bộ lọc mới không gọi bảng điện.
+- Chế độ `--replay` tính lại một lần chạy đã lưu; mặc định dùng đúng quy tắc thanh khoản 1 phiên cũ để đối chiếu. Kết quả 29/10: 28/28 mã, cùng thứ tự, cùng E/P và EBIT/TEV.
+- ❓ `vnstock`/`vnai` không có trên PyPI tại thời điểm triển khai; chưa chạy được smoke test trên API thật từ môi trường triển khai. Lần chạy thật đầu tiên phải trên máy chủ dự án.
