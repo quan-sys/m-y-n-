@@ -1,0 +1,31 @@
+# Cấu hình bộ lọc gọn (docs/SPEC_SCREENER_V2_LEAN.md).
+# Dạng phẳng "khoá: giá trị" để đọc được mà không cần thêm thư viện YAML.
+# Danh sách viết cách nhau bằng dấu phẩy.
+# Tham số công thức model (M-Score, accruals, 30% rẻ nhất...) KHÔNG nằm ở đây; chúng vẫn ở config/screener.yaml.
+# Đổi bất kỳ ngưỡng nào ở đây cần ghi lý do vào CHANGELOG.md.
+
+EXCHANGES: HOSE,HNX
+FINANCIAL_ICB2_EXCLUDED: NGÂN HÀNG,BẢO HIỂM,DỊCH VỤ TÀI CHÍNH
+EXCLUDED_BY_USER: IDC
+
+# Thanh khoản: trung vị (close × volume × 1000) của 20 phiên gần nhất
+LIQ_WINDOW_SESSIONS: 20
+LIQ_MIN_MEDIAN_VALUE_VND: 3000000000
+LIQ_MIN_ACTIVE_SESSIONS: 15
+LIQ_MAX_QUOTE_STALENESS_DAYS: 7
+
+# Tải dữ liệu
+FETCH_PACING_SECONDS: 6
+FETCH_STATEMENT_MAX_AGE_DAYS: 30
+FETCH_PRICE_HISTORY_DAYS: 380
+
+# Cờ đỏ (chỉ cảnh báo, không loại mã)
+FLAG_PE_TOO_LOW_EP: 0.25
+FLAG_SHARE_VS_PAID_IN_TOLERANCE: 0.10
+FLAG_PAR_VALUE_VND: 10000
+FLAG_EARNINGS_SPIKE_MULTIPLE: 2.0
+FLAG_NON_CORE_SHARE_OF_PBT: 0.50
+FLAG_WEAK_CFO_TO_NPAT: 0.50
+FLAG_PRICE_DROP_12M: 0.50
+FLAG_PRICE_MIN_VND: 1000
+FLAG_PRICE_MAX_VND: 2000000

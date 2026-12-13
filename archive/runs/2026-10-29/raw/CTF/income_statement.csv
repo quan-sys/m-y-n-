@@ -1,0 +1,26 @@
+item,item_en,item_id,2026-Q2,2026-Q1,2025-Q4,2025-Q3
+Doanh thu bán hàng và cung cấp dịch vụ,Sales,sales,1560101107216.0,1964324980365.0,2507055988238.0,2070492950491.0
+Các khoản giảm trừ doanh thu,Sales deductions,sales_deductions,-73474067499.0,-49770650672.0,-100075174265.0,-130586015161.0
+Doanh thu thuần,Net sales,net_sales,1486627039717.0,1914554329693.0,2406980813973.0,1939906935330.0
+Giá vốn hàng bán,Cost of sales,cost_of_sales,-1363278807970.0,-1804688969619.0,-2300276782702.0,-1813759795704.0
+Lợi nhuận gộp,Gross Profit,gross_profit,123348231747.0,109865360074.0,106704031271.0,126147139626.0
+Doanh thu hoạt động tài chính,Financial income,financial_income,31843540174.0,28883473466.0,107832771823.0,37288888426.0
+Chi phí tài chính,Financial expenses,financial_expenses,-51270404306.0,-45943710090.0,-44519158825.0,-46044622443.0
+Chi phí lãi vay,Interest expenses,interest_expenses,-48478725798.0,-42117207828.0,-57778515544.0,-40208212657.0
+Chi phí bán hàng,Selling expenses,selling_expenses,-70151151575.0,-64877162428.0,-86900527718.0,-83313477820.0
+Chi phí quản lý doanh nghiệp,General and admin expenses,general_and_admin_expenses,-35920330373.0,-34209069610.0,-54515957567.0,-32920862369.0
+Lãi/(lỗ) từ hoạt động kinh doanh,Operating profit/(loss),operating_profit_loss,-2673245648.0,-5676656417.0,28337262005.0,1105920652.0
+Thu nhập khác,Other incomes,other_incomes,8731563736.0,10763425366.0,-4710993157.0,2812103414.0
+Chi phí khác,Other expenses,other_expenses,-1506698808.0,-362225186.0,-3339868690.0,-2896557123.0
+"Thu nhập khác, ròng",Net other income/(expenses),net_other_income_expenses,7224864928.0,10401200180.0,-8050861847.0,-84453709.0
+Lãi/(lỗ) từ công ty liên doanh,Income from investments in other entities,income_from_investments_in_other_entities,0.0,0.0,0.0,0.0
+Lãi/(lỗ) trước thuế,Net accounting profit/(loss) before tax,net_accounting_profit_loss_before_tax,4551619280.0,4724543763.0,20286400158.0,1021466943.0
+Thuế thu nhập doanh nghiệp - hiện thời,Business income tax - current,business_income_tax_current,-3112314673.0,-584053262.0,-13171629483.0,0.0
+Thuế thu nhập doanh nghiệp - hoãn lại,Business income tax - deferred,business_income_tax_deferred,0.0,0.0,0.0,0.0
+Chi phí thuế thu nhập doanh nghiệp,Corporate income tax expenses,corporate_income_tax_expenses,-3112314673.0,-584053262.0,-13171629483.0,0.0
+Lãi/(lỗ) thuần sau thuế,Net profit/(loss) after tax,net_profit_loss_after_tax,1439304607.0,4140490501.0,7114770675.0,1021466943.0
+Lợi ích của cổ đông thiểu số,Minority interests,minority_interests,259864303.0,1195832666.0,145691351.0,777010633.0
+Lợi nhuận của Cổ đông của Công ty mẹ,Attributable to parent company,attributable_to_parent_company,1179440304.0,2944657835.0,6969079324.0,244456310.0
+Lãi cơ bản trên cổ phiếu (VND),EPS basic (VND),eps_basic_vnd,12.0,31.0,73.0,3.0
+Lãi trên cổ phiếu pha loãng (VND),EPS diluted (VND),eps_diluted_vnd,12.0,31.0,73.0,3.0
+Lãi/(lỗ) từ công ty liên doanh (từ năm 2015),Gain/(loss) from joint ventures (from 2015),gain_loss_from_joint_ventures_from_2015,-523131315.0,604452171.0,-263896979.0,-51144768.0

@@ -1,0 +1,10 @@
+compute_annual_gates.py EXIT 0
+audit_share_counts.py EXIT 0
+build_current_shortlist.py EXIT 0
+finalize_outputs.py EXIT 0
+check_run.py EXIT 0
+OFFLINE_REPLAY_IDENTICAL annual_gates.csv True
+OFFLINE_REPLAY_IDENTICAL current_valuations.csv True
+OFFLINE_REPLAY_IDENTICAL shortlist.csv True
+OFFLINE_REPLAY_IDENTICAL main_analysis_shortlist.csv True
+OFFLINE_REPLAY_IDENTICAL coverage_all_market.csv True

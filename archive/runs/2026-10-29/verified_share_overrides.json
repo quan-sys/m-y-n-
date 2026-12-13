@@ -1,0 +1,12 @@
+[
+  {
+    "ticker": "FPT",
+    "outstanding_shares": 1885727648,
+    "provider_outstanding_shares": 1714326422,
+    "source": "https://fpt.com/api/media/20260925_FPT_TB_thay_doi_SLCP_dang_luu_hanh_sau_phat_hanh_CP_de_tang_von_51d7ab9f5c.pdf",
+    "available_from": "2026-09-25",
+    "as_of": "2026-10-29",
+    "data_status": "OK",
+    "verification": "Both pages visually checked: total shares 1885727648; treasury shares 0; independently matches 30Sep financial equity and board listed count"
+  }
+]

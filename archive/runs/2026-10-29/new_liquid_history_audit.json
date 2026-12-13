@@ -1,0 +1,46 @@
+[
+  {
+    "ticker": "HPA",
+    "source": "vnstock_VCI_live_annual_history_probe",
+    "as_of": "2026-10-29",
+    "data_status": "OK",
+    "annual_years_returned": [
+      "2025",
+      "2024",
+      "2023",
+      "2022"
+    ],
+    "annual_periods": 4,
+    "rows": 25,
+    "warnings": []
+  },
+  {
+    "ticker": "GEL",
+    "source": "vnstock_VCI_live_annual_history_probe",
+    "as_of": "2026-10-29",
+    "data_status": "OK",
+    "annual_years_returned": [
+      "2025",
+      "2024",
+      "2023",
+      "2022"
+    ],
+    "annual_periods": 4,
+    "rows": 25,
+    "warnings": []
+  },
+  {
+    "ticker": "DMX",
+    "source": "vnstock_VCI_live_annual_history_probe",
+    "as_of": "2026-10-29",
+    "data_status": "OK",
+    "annual_years_returned": [
+      "2025",
+      "2024",
+      "2023"
+    ],
+    "annual_periods": 3,
+    "rows": 25,
+    "warnings": []
+  }
+]

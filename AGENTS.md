@@ -6,6 +6,11 @@ conflict with your own defaults, these rules win.
 
 ## 1. What this project is
 
+> **Update 2026-12-13 (owner-approved, `docs/SPEC_SCREENER_V2_LEAN.md`):** the project is now a
+> research *screener* only. The entry point is `scripts/screen.py` (`src/screen/`, `config/screen.yaml`).
+> Portfolio, backtest, weekly sector and forward-test code moved to `archive/` (full original on branch
+> `archive/quant-full-2026-12`). The rules below still apply to everything that remains.
+
 A Python data pipeline for Vietnamese equities. Today: universe builder (M0)
 + weekly sector-cycle indicator reports (Sprint 2.x), data from `vnstock`.
 Target: a full Quantitative Value stock screener (clean → value → quality →

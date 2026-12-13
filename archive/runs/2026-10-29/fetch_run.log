@@ -1,0 +1,180 @@
+FETCH_SCOPE 128 WORKERS 3 MIN_PUBLIC_CALL_START_INTERVAL_SECONDS 6
+Đăng ký khoá API Bản Cộng đồng: vnstocks.com/login → vnai.setup_api_key('key') | 📚 Tài liệu: vnstocks.com/docs | Chương trình Vnstock Sponsor: vnstocks.com/insiders-program
+
+Bản Cộng đồng: Thư viện hiển thị tối đa 4 kỳ báo cáo tài chính (chế độ khách) để làm quen và kiểm thử. Để truy xuất theo độ dài lịch sử nguồn cung cấp (không bị rút gọn số kỳ từ thư viện) và nhận hạn mức điều tiết tải cao hơn, tham gia chương trình Vnstock Sponsor: https://vnstocks.com/insiders-program
+Community edition: Financial statements limited to 4 periods for testing. To access the full range provided by data sources (without library period truncation) and higher pacing limits, sponsor Vnstock: https://vnstocks.com/insiders-program
+
+
+Bản Cộng đồng: Thư viện hiển thị tối đa 4 kỳ báo cáo tài chính (chế độ khách) để làm quen và kiểm thử. Để truy xuất theo độ dài lịch sử nguồn cung cấp (không bị rút gọn số kỳ từ thư viện) và nhận hạn mức điều tiết tải cao hơn, tham gia chương trình Vnstock Sponsor: https://vnstocks.com/insiders-program
+Community edition: Financial statements limited to 4 periods for testing. To access the full range provided by data sources (without library period truncation) and higher pacing limits, sponsor Vnstock: https://vnstocks.com/insiders-program
+
+VGC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 1 OK_CALLS 9
+HPG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 2 OK_CALLS 11
+HT1 income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 3 OK_CALLS 12
+DGW income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 4 OK_CALLS 17
+HHS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 5 OK_CALLS 23
+VTO income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 6 OK_CALLS 24
+NTP income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 7 OK_CALLS 28
+BCM income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 8 OK_CALLS 33
+FPT income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 9 OK_CALLS 38
+CTD income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 10 OK_CALLS 40
+GEX income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 11 OK_CALLS 47
+NT2 income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 12 OK_CALLS 51
+VSC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 13 OK_CALLS 53
+LS 41
+HT1 income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 10 OK_CALLS 41
+DGW income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 10 OK_CALLS 41
+HHS income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 10 OK_CALLS 41
+NTP income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 10 OK_CALLS 41
+VTO income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 10 OK_CALLS 41
+FPT income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 10 OK_CALLS 41
+BCM income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 10 OK_CALLS 41
+CTD income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 10 OK_CALLS 41
+Đăng ký khoá API Bản Cộng đồng: vnstocks.com/login → vnai.setup_api_key('key') | 📚 Tài liệu: vnstocks.com/docs | Chương trình Vnstock Sponsor: vnstocks.com/insiders-program
+
+Bản Cộng đồng: Thư viện hiển thị tối đa 4 kỳ báo cáo tài chính (chế độ khách) để làm quen và kiểm thử. Để truy xuất theo độ dài lịch sử nguồn cung cấp (không bị rút gọn số kỳ từ thư viện) và nhận hạn mức điều tiết tải cao hơn, tham gia chương trình Vnstock Sponsor: https://vnstocks.com/insiders-program
+Community edition: Financial statements limited to 4 periods for testing. To access the full range provided by data sources (without library period truncation) and higher pacing limits, sponsor Vnstock: https://vnstocks.com/insiders-program
+
+
+Bản Cộng đồng: Thư viện hiển thị tối đa 4 kỳ báo cáo tài chính (chế độ khách) để làm quen và kiểm thử. Để truy xuất theo độ dài lịch sử nguồn cung cấp (không bị rút gọn số kỳ từ thư viện) và nhận hạn mức điều tiết tải cao hơn, tham gia chương trình Vnstock Sponsor: https://vnstocks.com/insiders-program
+Community edition: Financial statements limited to 4 periods for testing. To access the full range provided by data sources (without library period truncation) and higher pacing limits, sponsor Vnstock: https://vnstocks.com/insiders-program
+
+FETCH_SCOPE 128 WORKERS 6 MIN_PUBLIC_CALL_START_INTERVAL_SECONDS 6
+HPG income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+VGC income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+DGW income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+HT1 income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+HHS income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+VTO income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+NTP income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+FPT income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+BCM income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+CTD income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+GEX income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+NT2 income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+VSC income_statement:CACHED balance_sheet:CACHED company:CACHED ohlcv:CACHED COMPLETE_TICKERS 13 OK_CALLS 53
+Đăng ký khoá API Bản Cộng đồng: vnstocks.com/login → vnai.setup_api_key('key') | 📚 Tài liệu: vnstocks.com/docs | Chương trình Vnstock Sponsor: vnstocks.com/insiders-program
+
+Bản Cộng đồng: Thư viện hiển thị tối đa 4 kỳ báo cáo tài chính (chế độ khách) để làm quen và kiểm thử. Để truy xuất theo độ dài lịch sử nguồn cung cấp (không bị rút gọn số kỳ từ thư viện) và nhận hạn mức điều tiết tải cao hơn, tham gia chương trình Vnstock Sponsor: https://vnstocks.com/insiders-program
+Community edition: Financial statements limited to 4 periods for testing. To access the full range provided by data sources (without library period truncation) and higher pacing limits, sponsor Vnstock: https://vnstocks.com/insiders-program
+
+
+Bản Cộng đồng: Thư viện hiển thị tối đa 4 kỳ báo cáo tài chính (chế độ khách) để làm quen và kiểm thử. Để truy xuất theo độ dài lịch sử nguồn cung cấp (không bị rút gọn số kỳ từ thư viện) và nhận hạn mức điều tiết tải cao hơn, tham gia chương trình Vnstock Sponsor: https://vnstocks.com/insiders-program
+Community edition: Financial statements limited to 4 periods for testing. To access the full range provided by data sources (without library period truncation) and higher pacing limits, sponsor Vnstock: https://vnstocks.com/insiders-program
+
+CII income_statement:CACHED balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 14 OK_CALLS 66
+CTF income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 15 OK_CALLS 67
+VPI income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 16 OK_CALLS 72
+MZG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 17 OK_CALLS 74
+VRE income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 18 OK_CALLS 76
+KSF income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 19 OK_CALLS 77
+DIG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 20 OK_CALLS 84
+DXP income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 21 OK_CALLS 89
+DGC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 22 OK_CALLS 95
+VJC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 23 OK_CALLS 101
+FCN income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 24 OK_CALLS 102
+APH income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 25 OK_CALLS 103
+PNJ income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 26 OK_CALLS 107
+C69 income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 27 OK_CALLS 117
+PPT income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 28 OK_CALLS 123
+NKG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 29 OK_CALLS 124
+PVP income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 30 OK_CALLS 127
+GMD income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 31 OK_CALLS 128
+TCH income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 32 OK_CALLS 132
+TAL income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 33 OK_CALLS 135
+DPM income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 34 OK_CALLS 148
+PVT income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 35 OK_CALLS 149
+DPR income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 36 OK_CALLS 150
+ASP income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 37 OK_CALLS 152
+SHI income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 38 OK_CALLS 154
+TDP income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 39 OK_CALLS 159
+VHC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 40 OK_CALLS 169
+GEE income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 41 OK_CALLS 173
+DCM income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 42 OK_CALLS 176
+NLG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 43 OK_CALLS 177
+PLX income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 44 OK_CALLS 179
+PET income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 45 OK_CALLS 183
+HDG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 46 OK_CALLS 189
+VTZ income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 47 OK_CALLS 195
+PVB income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 48 OK_CALLS 200
+KDH income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 49 OK_CALLS 201
+DHC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 50 OK_CALLS 204
+VNM income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 51 OK_CALLS 208
+DPG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 52 OK_CALLS 213
+VOS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 53 OK_CALLS 219
+PDR income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 54 OK_CALLS 224
+MWG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 55 OK_CALLS 226
+KOS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 56 OK_CALLS 230
+PHR income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 57 OK_CALLS 232
+CDC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 58 OK_CALLS 236
+PVS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 59 OK_CALLS 246
+SBT income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 60 OK_CALLS 248
+CTI income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 61 OK_CALLS 252
+KHG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 62 OK_CALLS 253
+DBC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 63 OK_CALLS 255
+LAS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 64 OK_CALLS 260
+VGS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 65 OK_CALLS 272
+HUT income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 66 OK_CALLS 273
+HSG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 67 OK_CALLS 276
+AAA income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 68 OK_CALLS 277
+HAH income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 69 OK_CALLS 279
+KDC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 70 OK_CALLS 281
+SAB income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 71 OK_CALLS 296
+SCS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 72 OK_CALLS 297
+NVL income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 73 OK_CALLS 300
+BFC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 74 OK_CALLS 301
+TV2 income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 75 OK_CALLS 302
+CEO income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 76 OK_CALLS 306
+MSH income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 77 OK_CALLS 320
+VIC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 78 OK_CALLS 322
+MST income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 79 OK_CALLS 324
+ANV income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 80 OK_CALLS 325
+TCM income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 81 OK_CALLS 326
+NAF income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 82 OK_CALLS 331
+FRT income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 83 OK_CALLS 335
+PSD income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 84 OK_CALLS 347
+CSV income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 85 OK_CALLS 349
+DXG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 86 OK_CALLS 351
+VTP income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 87 OK_CALLS 355
+REE income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 88 OK_CALLS 356
+TNG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 89 OK_CALLS 359
+BSR income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 90 OK_CALLS 370
+VPL income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 91 OK_CALLS 372
+YEG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 92 OK_CALLS 375
+PC1 income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 93 OK_CALLS 377
+HHP income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 94 OK_CALLS 380
+MCH income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 95 OK_CALLS 382
+HHV income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 96 OK_CALLS 395
+VHM income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 97 OK_CALLS 396
+GAS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 98 OK_CALLS 400
+KSB income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 99 OK_CALLS 402
+VCG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 100 OK_CALLS 403
+PVD income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 101 OK_CALLS 406
+DXS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 102 OK_CALLS 419
+HDC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 103 OK_CALLS 423
+KBC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 104 OK_CALLS 424
+VC7 income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 105 OK_CALLS 425
+CMG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 106 OK_CALLS 426
+VVS income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 107 OK_CALLS 430
+SIP income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 108 OK_CALLS 444
+DCL income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 109 OK_CALLS 445
+TLG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 110 OK_CALLS 446
+CTR income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 111 OK_CALLS 449
+POW income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 112 OK_CALLS 451
+HAG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 113 OK_CALLS 454
+PVC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 114 OK_CALLS 466
+FIT income_statement:API_ERROR balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 115 OK_CALLS 468
+PLC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 116 OK_CALLS 469
+TIG income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 117 OK_CALLS 471
+HVN income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 118 OK_CALLS 478
+BAF income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 119 OK_CALLS 479
+SZC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 120 OK_CALLS 489
+MSN income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 121 OK_CALLS 491
+PAN income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 122 OK_CALLS 494
+IJC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 123 OK_CALLS 495
+VC3 income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 124 OK_CALLS 499
+ELC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 125 OK_CALLS 500
+GVR income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 126 OK_CALLS 509
+GIL income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 127 OK_CALLS 510
+PAC income_statement:OK balance_sheet:OK company:OK ohlcv:OK COMPLETE_TICKERS 128 OK_CALLS 511
+FETCH_FINISHED ALL_SCHEDULED_COMPLETED

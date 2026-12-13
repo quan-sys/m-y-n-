@@ -1,0 +1,8 @@
+WAIT_FOR_FULL_SCOPE pending_operations 0
+compute_annual_gates.py EXIT 0
+audit_share_counts.py EXIT 0
+build_current_shortlist.py EXIT 0
+finalize_outputs.py EXIT 0
+check_run.py EXIT 0
+write_report.py EXIT 0
+FULL_RUN_BUILT_AND_CHECKED

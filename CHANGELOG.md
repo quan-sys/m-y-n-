@@ -1,6 +1,45 @@
 # Changelog
 
 
+## 2026-12-13 — Bộ lọc gọn (SPEC_SCREENER_V2_LEAN, bước 1–4)
+
+- Owner approved `docs/SPEC_SCREENER_V2_LEAN.md` on 2026-12-13, including the repository clean-up. REASON:
+  the project is now used only to screen tickers for manual research; the automated portfolio/backtest
+  path is no longer used and made the pipeline hard to run.
+- Full previous system preserved on branch `archive/quant-full-2026-12` (= `1d9a35f`). A tag was not
+  possible from the publishing environment, so a branch is used instead.
+- 73 code and test files not used by screening moved (not deleted) to `archive/` with `git mv`.
+  `docs/` and `data/` are unchanged.
+- New one-command screener `scripts/screen.py` (`src/screen/`), thresholds in new `config/screen.yaml`.
+  Formulas, `config/screener.yaml` and the 30%-cheapest / top-20 ranking are unchanged and imported from
+  the existing modules.
+- Liquidity: REASON for change — the 2026-10-29 overlay cut on one session, so a normally liquid stock
+  with one quiet day was excluded. New rule: median 20-session traded value ≥ 3 bn VND (same level as the
+  overlay) and ≥ 15 active sessions of 20; applied before statements are fetched.
+- Statements: quarterly income/balance, annual income/balance/cash flow are fetched with a disk cache and
+  refetched only when a newer period is due (LAG_QUARTER/LAG_ANNUAL) or the cache is older than 30 days.
+  Fresh annual statements are merged over the archived annual PIT table; changed values are logged in
+  `restatements.csv`.
+- Red flags (warnings only, never change a number or remove a ticker): PE_RAT_THAP, QUY_GAN_NHAT_LO,
+  GIA_GIAM_MANH_12T, SO_CP_LECH_VON_DIEU_LE, LOI_NHUAN_DOT_BIEN, LAI_NGOAI_CORE_CAO, DONG_TIEN_YEU,
+  QUY_CU, GIA_LECH_DON_VI, THIEU_LICH_SU. Thresholds are ⚠️ starting estimates in `config/screen.yaml`.
+- 2026-10-29 run scripts, raw inputs and outputs copied to `archive/runs/2026-10-29/` (PDFs excluded);
+  its verified manual inputs copied to `manual_inputs/screen/`. Offline replay with the old liquidity
+  overlay reproduces the 28-name shortlist with identical order, E/P, EBIT/TEV, TEV and market cap
+  (`tests/test_screen.py`).
+- Data source change (owner decision 2026-12-13). REASON: vnstock and vnai were removed from PyPI
+  (from about 2026-09-25), vnstock releases before generation 6 stopped working on 2026-11-10, and
+  vnstock 6 needs a broker API key (FHSC for statements) the owner does not have. The screener now reads
+  the same public Vietcap (statements, ICB industries) and KBS (listing, daily prices, outstanding
+  shares) web data that vnstock 4.x read, through `src/screen/direct_client.py` (standard library only,
+  no new dependency). item_id is the snake_case English title, reproducing every saved vnstock item_id
+  (tested on all 2026-10-29 raw statements). ⚠️ These are website data endpoints, not an official open
+  API: they can change without notice and may not be covered by the sites' terms of use. Live check:
+  `scripts/smoke_direct_sources.py`.
+- OPEN QUESTION: `requirements.txt` pins `vnstock==4.0.3`, the 2026-10-29 run used 4.0.9, and on
+  2026-12-13 neither `vnstock` nor `vnai` was available on PyPI from the build environment. No dependency
+  was changed; the live run must use the owner's existing installation.
+
 ## 2026-08-01
 
 - Regenerate the Sprint 5-6 outputs at `--as-of 2026-07-20` on the 153-ticker survivor
