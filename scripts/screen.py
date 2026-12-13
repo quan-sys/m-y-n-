@@ -61,6 +61,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"XONG. Ngày {s['as_of']}: {s['listed_stocks']} mã niêm yết -> {s['in_scope']} trong phạm vi -> "
           f"{s['liquid']} qua thanh khoản -> {s['valuations_ok']} định giá được -> {s['shortlist_count']} mã trong danh sách.")
     print("Danh sách:", ", ".join(s["shortlist_tickers"]))
+    if s.get("rank_mode") == "NORMALIZED_V3":
+        print("Suýt lọt:", ", ".join(s.get("near_miss_tickers", [])))
+        print(f"Bảng ngành: {s.get('industry_groups', 0)} nhóm ngành ({s.get('industry_table_status')}). Mở nganh.csv để xem.")
     print(f"Mở {folder / 'tom_tat.csv'} để xem.")
     return 0
 

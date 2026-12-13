@@ -261,6 +261,8 @@ def value_ticker(
         prior_ttm_earnings_parent=_sum_items(flag_inc, prior_periods, v.EARNINGS_ITEM),
         ttm_financial_income=_sum_items(flag_inc, window.periods, "financial_income"),
         ttm_net_other_income=_sum_items(flag_inc, window.periods, "net_other_income_expenses"),
+        ttm_net_sales=_sum_items(flag_inc, window.periods, "net_sales"),
+        ttm_gross_profit=_sum_items(flag_inc, window.periods, "gross_profit"),
         paid_in_capital_vnd=float(paid_in.iloc[0]) if len(paid_in) == 1 and pd.notna(paid_in.iloc[0]) else None,
     )
     return ValuationOutcome(row=row, restatements=restatements)
