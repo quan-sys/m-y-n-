@@ -7,8 +7,6 @@ on these inputs; they do not prove the real-world financial numbers are correct.
 from __future__ import annotations
 
 import json
-import sys
-import types
 from pathlib import Path
 
 import pandas as pd
@@ -96,71 +94,56 @@ def test_needs_refetch(cached, fetched_on, expected, as_of, refetch, reason):
     ) == (refetch, reason)
 
 
-def _fake_vnstock(calls: list[str]) -> types.ModuleType:
-    """Fake vnstock that returns SAVED REAL responses from the 2026-10-29 run and counts calls."""
-    raw = RUN_2026_10_29 / "raw"
+class _FakeClient:
+    """Stands in for DirectClient and returns SAVED REAL responses from the 2026-10-29 run."""
 
-    class Finance:
-        def __init__(self, source, symbol, period):
-            self.symbol = symbol
+    def __init__(self, calls: list[str]):
+        self.calls = calls
+        self.raw = RUN_2026_10_29 / "raw"
 
-        def income_statement(self, **kwargs):
-            calls.append(f"{self.symbol}:income_statement")
-            return pd.read_csv(raw / self.symbol / "income_statement.csv")
+    def statement(self, ticker, op, period):
+        self.calls.append(f"{ticker}:{op}")
+        return pd.read_csv(self.raw / ticker / f"{op}.csv")
 
-        def balance_sheet(self, **kwargs):
-            calls.append(f"{self.symbol}:balance_sheet")
-            return pd.read_csv(raw / self.symbol / "balance_sheet.csv")
+    def price_history(self, ticker, start, end):
+        self.calls.append(f"{ticker}:ohlcv")
+        return pd.read_csv(self.raw / ticker / "ohlcv.csv")
 
-    class Quote:
-        def __init__(self, source, symbol):
-            self.symbol = symbol
-
-        def history(self, start, end):
-            calls.append(f"{self.symbol}:ohlcv")
-            return pd.read_csv(raw / self.symbol / "ohlcv.csv")
-
-    class Company:
-        def __init__(self, source, symbol):
-            self.symbol = symbol
-
-        def overview(self):
-            calls.append(f"{self.symbol}:company")
-            return pd.read_csv(raw / self.symbol / "company.csv")
-
-    module = types.ModuleType("vnstock")
-    module.Finance, module.Quote, module.Company = Finance, Quote, Company
-    return module
+    def profile_shares(self, ticker):
+        self.calls.append(f"{ticker}:company")
+        return pd.read_csv(self.raw / ticker / "company.csv")
 
 
-def test_live_source_uses_cache_until_a_new_quarter_is_due(tmp_path, monkeypatch):
+def _live(tmp_path, as_of, calls):
+    source = LiveSource(cache_dir=tmp_path, as_of=as_of, config={**CONFIG, "FETCH_PACING_SECONDS": 0})
+    source.client = _FakeClient(calls)
+    return source
+
+
+def test_live_source_uses_cache_until_a_new_quarter_is_due(tmp_path):
     calls: list[str] = []
-    monkeypatch.setitem(sys.modules, "vnstock", _fake_vnstock(calls))
-    config = {**CONFIG, "FETCH_PACING_SECONDS": 0}
-    first = LiveSource(cache_dir=tmp_path, as_of="2026-11-05", config=config)
+    first = _live(tmp_path, "2026-11-05", calls)
     first.quarterly("VTO", "income_statement")
     shares, _ = first.company_shares("VTO")
     assert shares > 0
     assert calls == ["VTO:income_statement", "VTO:company"]
     # The saved VTO response already holds 2026Q3, the expected quarter in November: no new call.
-    later = LiveSource(cache_dir=tmp_path, as_of="2026-11-10", config=config)
+    later = _live(tmp_path, "2026-11-10", calls)
     later.quarterly("VTO", "income_statement")
     later.company_shares("VTO")
     assert calls == ["VTO:income_statement", "VTO:company"]
     # 2026Q4 becomes due on 2027-01-30, so the statement is fetched again.
-    due = LiveSource(cache_dir=tmp_path, as_of="2027-01-30", config=config)
+    due = _live(tmp_path, "2027-01-30", calls)
     due.quarterly("VTO", "income_statement")
     assert calls[-1] == "VTO:income_statement" and len(calls) == 3
 
 
-def test_live_source_refetches_a_provider_that_still_lags_a_quarter(tmp_path, monkeypatch):
+def test_live_source_refetches_a_provider_that_still_lags_a_quarter(tmp_path):
     calls: list[str] = []
-    monkeypatch.setitem(sys.modules, "vnstock", _fake_vnstock(calls))
-    config = {**CONFIG, "FETCH_PACING_SECONDS": 0}
     # The saved PVT response stops at 2026Q2 although 2026Q3 is due in November: ask again next day.
-    LiveSource(cache_dir=tmp_path, as_of="2026-11-05", config=config).quarterly("PVT", "income_statement")
-    LiveSource(cache_dir=tmp_path, as_of="2026-11-05", config=config).quarterly("PVT", "income_statement")
-    LiveSource(cache_dir=tmp_path, as_of="2026-11-06", config=config).quarterly("PVT", "income_statement")
+    _live(tmp_path, "2026-11-05", calls).quarterly("PVT", "income_statement")
+    _live(tmp_path, "2026-11-05", calls).quarterly("PVT", "income_statement")
+    _live(tmp_path, "2026-11-06", calls).quarterly("PVT", "income_statement")
     assert calls == ["PVT:income_statement", "PVT:income_statement"]
 
 

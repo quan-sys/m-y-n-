@@ -8,12 +8,18 @@ Thiết kế: [`docs/SPEC_SCREENER_V2_LEAN.md`](docs/SPEC_SCREENER_V2_LEAN.md).
 Hệ thống định lượng đầy đủ cũ (theo dõi ngành, danh mục, backtest) vẫn nguyên vẹn ở nhánh
 `archive/quant-full-2026-12` và trong thư mục `archive/` (xem [`archive/README.md`](archive/README.md)).
 
+## Nguồn dữ liệu
+
+Dữ liệu công khai trên web của Vietcap (BCTC, ngành ICB) và KBS (danh sách mã, giá ngày, số cổ phiếu).
+Không cần vnstock hay khoá API. Đây không phải API mở chính thức nên có thể đổi bất kỳ lúc nào;
+kiểm tra nhanh bằng `python scripts/smoke_direct_sources.py`.
+
 ## Cài đặt
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows
-pip install -r requirements.txt
+pip install -r requirements.txt   # vnstock trong file này không còn cần cho bộ lọc
 ```
 
 ## Chạy

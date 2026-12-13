@@ -27,6 +27,15 @@
   its verified manual inputs copied to `manual_inputs/screen/`. Offline replay with the old liquidity
   overlay reproduces the 28-name shortlist with identical order, E/P, EBIT/TEV, TEV and market cap
   (`tests/test_screen.py`).
+- Data source change (owner decision 2026-12-13). REASON: vnstock and vnai were removed from PyPI
+  (from about 2026-09-25), vnstock releases before generation 6 stopped working on 2026-11-10, and
+  vnstock 6 needs a broker API key (FHSC for statements) the owner does not have. The screener now reads
+  the same public Vietcap (statements, ICB industries) and KBS (listing, daily prices, outstanding
+  shares) web data that vnstock 4.x read, through `src/screen/direct_client.py` (standard library only,
+  no new dependency). item_id is the snake_case English title, reproducing every saved vnstock item_id
+  (tested on all 2026-10-29 raw statements). ⚠️ These are website data endpoints, not an official open
+  API: they can change without notice and may not be covered by the sites' terms of use. Live check:
+  `scripts/smoke_direct_sources.py`.
 - OPEN QUESTION: `requirements.txt` pins `vnstock==4.0.3`, the 2026-10-29 run used 4.0.9, and on
   2026-12-13 neither `vnstock` nor `vnai` was available on PyPI from the build environment. No dependency
   was changed; the live run must use the owner's existing installation.

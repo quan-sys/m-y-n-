@@ -1,13 +1,14 @@
 """Where the screener gets its data.
 
-``LiveSource`` calls the public vnstock API (VCI statements, KBS listing/quotes/profile) with a fixed
-pause between calls and a disk cache. ``ReplaySource`` reads a saved run folder (for example
+``LiveSource`` reads the public Vietcap (statements, industries) and KBS (listing, prices, share count)
+web data through ``DirectClient`` with a fixed pause between calls and a disk cache. ``ReplaySource`` reads a saved run folder (for example
 archive/runs/2026-10-29) so a past run can be recomputed offline without any network call.
 Both return the provider's raw tables unchanged; normalization happens later.
 """
 from __future__ import annotations
 
 import json
+import re
 import time
 import warnings
 from datetime import date, datetime, timedelta
@@ -16,7 +17,8 @@ from typing import Any
 
 import pandas as pd
 
-from src.data.finance_client import FinanceClient
+from src.data.finance_client import normalize_financial_statement
+from src.screen.direct_client import DirectClient
 from src.screen.freshness import expected_latest_fiscal_year, expected_latest_quarter, needs_refetch
 
 QUARTERLY_OPS = ("income_statement", "balance_sheet")
@@ -40,14 +42,9 @@ class LiveSource:
         self._last_call = 0.0
         self.stopped: str | None = None
         self.log: list[dict[str, Any]] = []
-        self._annual_client: FinanceClient | None = None
+        self.client = DirectClient()
 
     # ---------- plumbing ----------
-    def _vnstock(self):
-        import vnstock  # imported lazily so offline replay and tests never need it
-
-        return vnstock
-
     def _call(self, label: str, func, *args, **kwargs):
         if self.stopped:
             raise SourceStopped(self.stopped)
@@ -61,7 +58,8 @@ class LiveSource:
                 return func(*args, **kwargs)
         except Exception as error:  # reported verbatim, never replaced by invented data
             name = type(error).__name__.lower()
-            if any(marker in name for marker in STOP_ERROR_MARKERS):
+            status = getattr(error, "status", None)
+            if status in (401, 403, 429) or any(marker in name for marker in STOP_ERROR_MARKERS):
                 self.stopped = f"{label}: {type(error).__name__}: {error}"
                 raise SourceStopped(self.stopped) from error
             raise
@@ -99,19 +97,16 @@ class LiveSource:
 
     # ---------- market-wide ----------
     def listing(self) -> pd.DataFrame:
-        vn = self._vnstock()
-        return self._daily("_MARKET", "listing", lambda: vn.Listing(source="KBS").symbols_by_exchange())
+        return self._daily("_MARKET", "listing", self.client.listing)
 
     def industries(self) -> pd.DataFrame:
-        vn = self._vnstock()
-        return self._daily("_MARKET", "industries", lambda: vn.Listing(source="VCI").symbols_by_industries())
+        return self._daily("_MARKET", "industries", self.client.industries)
 
     # ---------- per ticker ----------
     def price_history(self, ticker: str) -> pd.DataFrame:
-        vn = self._vnstock()
         start = (date.fromisoformat(self.as_of) - timedelta(days=int(self.config["FETCH_PRICE_HISTORY_DAYS"]))).isoformat()
         frame = self._daily(
-            ticker, "ohlcv", lambda: vn.Quote(source="KBS", symbol=ticker).history(start=start, end=self.as_of)
+            ticker, "ohlcv", lambda: self.client.price_history(ticker, start, self.as_of)
         )
         if not {"time", "close", "volume"}.issubset(frame.columns):
             raise ValueError("PRICE_SCHEMA_MISMATCH")
@@ -124,7 +119,6 @@ class LiveSource:
         return float(ordered["close"].iloc[-1]) * 1000
 
     def company_shares(self, ticker: str) -> tuple[float, str]:
-        vn = self._vnstock()
         cached, meta = self._read_cache(ticker, "company")
         fresh_enough = cached is not None and meta.get("fetched_on") and (
             date.fromisoformat(self.as_of) - date.fromisoformat(meta["fetched_on"])
@@ -133,7 +127,7 @@ class LiveSource:
             frame = cached
             self._record(ticker, "company", "CACHED")
         else:
-            frame = self._call(f"{ticker}:company", lambda: vn.Company(source="KBS", symbol=ticker).overview())
+            frame = self._call(f"{ticker}:company", lambda: self.client.profile_shares(ticker))
             if not isinstance(frame, pd.DataFrame) or frame.empty:
                 raise ValueError("EMPTY_REAL_RESPONSE")
             self._write_cache(ticker, "company", frame, {"fetched_on": self.as_of})
@@ -149,54 +143,44 @@ class LiveSource:
         return float(shares), str(match.iloc[0].get("as_of_date", ""))
 
     def quarterly(self, ticker: str, op: str) -> pd.DataFrame:
-        vn = self._vnstock()
-        cached, meta = self._read_cache(ticker, op)
+        return self._statement(ticker, op, "quarter")
+
+    def _statement(self, ticker: str, op: str, period: str) -> pd.DataFrame:
+        key = op if period == "quarter" else f"annual_{op}"
+        cached, meta = self._read_cache(ticker, key)
+        expected = expected_latest_quarter(self.as_of) if period == "quarter" else expected_latest_fiscal_year(self.as_of)
         refetch, reason = needs_refetch(
-            cached_latest_period=meta.get("latest_quarter"),
+            cached_latest_period=meta.get("latest_period"),
             cached_fetched_on=meta.get("fetched_on"),
-            expected_period=expected_latest_quarter(self.as_of),
+            expected_period=expected,
             as_of=self.as_of,
             max_age_days=self.max_age,
         )
         if not refetch and cached is not None:
-            self._record(ticker, op, "CACHED", reason)
+            self._record(ticker, key, "CACHED", reason)
             return cached
-        finance = vn.Finance(source="VCI", symbol=ticker, period="quarter")
-        frame = self._call(f"{ticker}:{op}", lambda: getattr(finance, op)(period="quarter", lang="en", dropna=False))
-        if not isinstance(frame, pd.DataFrame) or frame.empty:
-            raise ValueError("EMPTY_REAL_RESPONSE")
-        if "item_id" not in frame:
-            raise ValueError("FINANCIAL_SCHEMA_MISMATCH")
-        periods = [str(c).replace("-", "") for c in frame.columns if str(c)[:2] == "20" and "Q" in str(c)]
+        frame = self._call(f"{ticker}:{key}", lambda: self.client.statement(ticker, op, period))
+        periods = [str(c) for c in frame.columns if re.fullmatch(r"20\d\d(-Q[1-4])?", str(c))]
         if not periods:
-            raise ValueError("NO_QUARTER_COLUMNS")
-        self._write_cache(ticker, op, frame, {"fetched_on": self.as_of, "latest_quarter": max(periods), "reason": reason})
-        self._record(ticker, op, "FETCHED", reason)
+            raise ValueError("NO_PERIOD_COLUMNS")
+        latest = max(periods, key=lambda x: (int(x[:4]), x)).replace("-", "")
+        self._write_cache(ticker, key, frame, {"fetched_on": self.as_of, "latest_period": latest, "reason": reason})
+        self._record(ticker, key, "FETCHED", reason)
         return frame
 
     def annual(self, ticker: str) -> dict[str, pd.DataFrame]:
-        if self.stopped:
-            raise SourceStopped(self.stopped)
-        if self._annual_client is None:
-            self._annual_client = FinanceClient(
-                cache_dir=self.cache_dir / "annual",
-                min_sleep_seconds=self.pacing,
-                max_sleep_seconds=self.pacing + 0.5,
-                use_cache=True,
-                cache_max_age_days=self.max_age,
-            )
+        """Annual income statement, balance sheet and cash flow, normalized like the quarterly ones."""
         frames: dict[str, pd.DataFrame] = {}
         for op in ANNUAL_OPS:
-            result = getattr(self._annual_client, f"get_{op}")(ticker, "year", company_type="NON_FINANCIAL")
-            frame = result.data if isinstance(result.data, pd.DataFrame) else pd.DataFrame()
-            state = str((result.metadata or {}).get("cache_state") or result.status)
-            self._record(ticker, f"annual_{op}", state, str(result.error or ""))
-            if not result.ok:
-                error = str(result.error or "")
-                if any(marker in error.lower().replace("_", "") for marker in STOP_ERROR_MARKERS):
-                    self.stopped = f"{ticker}:annual_{op}: {error}"
-                    raise SourceStopped(self.stopped)
-            frames[op] = frame
+            raw = self._statement(ticker, op, "year")
+            frames[op] = normalize_financial_statement(
+                raw,
+                ticker=ticker,
+                statement_type=op.upper(),
+                company_type="NON_FINANCIAL",
+                source="VCI_public_web_financial_statement",
+                as_of=self.as_of,
+            )
         return frames
 
     def expected_fiscal_year(self) -> str:
