@@ -1,6 +1,6 @@
 # SPEC: Kiểm chứng quá khứ — bộ lọc có lợi thế không, và "tới muộn" đến mức nào
 
-Trạng thái: **BẢN NHÁP, CHỜ CHỦ DỰ ÁN DUYỆT**. Chưa có dòng code nào.
+Trạng thái: **ĐÃ DUYỆT 19/12/2026** (chủ dự án chọn "Duyệt, kiểm cả V2 và V3"). Đang ở bước 1 (thăm dò dữ liệu).
 Ngày: 19/12/2026. Gốc: nhánh `spec/screener-v3-chu-ky` (bộ lọc V3, PR #52). Spec V4 (`SPEC_SCREENER_V4_QUAY_DAU.md`) tạm gác đến khi có kết quả kiểm chứng.
 
 ## 0. Giải thích ngắn bằng tiếng Việt đời thường
