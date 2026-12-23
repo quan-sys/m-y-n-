@@ -1,5 +1,9 @@
 # Báo cáo kiểm chứng quá khứ (SƠ BỘ, 23/12/2026)
 
+> ⚠️ **Đính chính 23/12/2026:** báo cáo này dùng giá gốc dựng lại, bị sai ở nhiều mã. Kết quả chạy lại với giá đóng cửa thật nằm ở
+> `docs/BAO_CAO_HIEU_CHINH.md`: V3 so rổ là +8,8 điểm % trước 2024 (không phải +12,8) và −4,0 từ 2024 (không phải −2,1).
+> Bảng tín hiệu và bảng thời điểm chạm đáy ở dưới **chưa** được chạy lại.
+
 Chạy lại bộ lọc ở cuối 25 quý (31/3/2020 đến 31/3/2026) bằng dữ liệu đã công bố lúc đó, rồi xem giá và lợi nhuận sau đó.
 Nguồn: dữ liệu thật đã lưu trong repo, 243 mã phi tài chính, giá đến 22/7/2026. Lệnh: `python scripts/kiem_chung.py`.
 Đây là lượt sơ bộ. Lượt đầy đủ (khoảng 640 mã, giá mới) cần chạy trên máy chủ dự án.
