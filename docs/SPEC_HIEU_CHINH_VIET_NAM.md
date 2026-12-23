@@ -1,7 +1,7 @@
 # SPEC: Hiệu chỉnh bộ lọc theo bằng chứng ở Việt Nam
 
-Trạng thái: **ĐÃ DUYỆT 23/12/2026** (chủ dự án nhắn "ok chạy đi bro"). Vòng 1 xong cùng ngày: không thay đổi nào đạt,
-giữ thông số cũ, không chạy vòng 2. Kết quả: `docs/BAO_CAO_HIEU_CHINH.md`.
+Trạng thái: **ĐÃ DUYỆT 23/12/2026** (chủ dự án nhắn "ok chạy đi bro"). Vòng 1 chạy lần đầu trên giá gốc bị sai
+(mục 2E); chạy lại với giá đúng thì H1 đạt và đi tiếp vòng 2. Kết quả: `docs/BAO_CAO_HIEU_CHINH.md`.
 Ngày: 23/12/2026. Gốc: nhánh `feat/kiem-chung-qua-khu` (PR #53). Hướng do chủ dự án chọn 23/12: đọc nghiên cứu Việt Nam, chạy lại
 định lượng, kết hợp với thông số của sách *Quantitative Value*.
 
@@ -67,6 +67,14 @@ Quy tắc: tiền mua mỗi mã không quá 10% giá trị giao dịch trung v�
 1. Code vòng 1 (dùng lại `scripts/kiem_chung.py`), chạy trên dữ liệu đã lưu, không cần máy chủ dự án.
 2. Đo sai số giá KBS trên máy DESKTOP-6JLB9EI, rồi tải dữ liệu nhóm khoảng 400 mã.
 3. Chạy vòng 2, viết báo cáo. Thay đổi nào đạt thì mới viết spec sửa bộ lọc.
+
+### 2E. Sửa giá gốc và cách chấm vòng 2, chốt 23/12 trước khi xem kết quả vòng 2
+- **Lỗi dữ liệu.** Giá chưa điều chỉnh dựng lại trong `data/price_history/2026-07-24` lệch trên 20% so với giá đóng cửa thật ở khoảng 15% số điểm
+  (ví dụ PHR ngày 29/9/2023: 82,6 so với giá thật 47,4). Vốn hóa sai làm mã trông đắt hoặc rẻ sai. Từ đây dùng giá đóng cửa của CafeF.
+- **Vòng 1 chạy lại** với đúng bốn thay đổi và điều kiện cũ, chỉ thay giá đầu vào.
+- **Vòng 2** chỉ cho H1, chạy một lần, bộ lọc chỉ được chọn trong nhóm mã tải thêm (`--nhom MOI`). Đạt khi chênh lệch trung bình dương ở cả trước
+  2024 và từ 2024. Nếu giai đoạn nào trung bình dưới 10 mã mỗi lần chọn thì giai đoạn đó ghi "không đủ mẫu".
+- Kết quả trên toàn bộ mã (`TAT_CA`) chỉ để tham khảo, vì phần lớn là 243 mã đã xem.
 
 ## 3. Rủi ro
 - ⚠️ **Vẫn có thể trúng do may.** Nếu cả bốn thay đổi đều vô dụng, khả năng ít nhất một cái qua vòng 1 là khoảng 23%, tính thô với giả định bốn
