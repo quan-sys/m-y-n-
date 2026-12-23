@@ -12,8 +12,9 @@ chạm đáy.
 tiền trước" trong bảng cân đối. Nó tăng mạnh thì doanh thu các quý sau có thể tăng, nó cạn dần thì doanh thu có thể sắp hụt.
 
 **Cách làm.** Trả lời lần lượt hai câu hỏi. Câu 1 không đạt thì dừng, không làm câu 2.
-1. Khoản này có thật sự báo trước doanh thu ở Việt Nam không?
-2. Nếu có, dùng nó có giúp V3 chọn tốt hơn không?
+1. Khoản này có thật sự báo trước **lợi nhuận gộp** ở Việt Nam không? (Chủ dự án góp ý 23/12: doanh thu tăng chưa chắc công ty kiếm được nhiều
+   tiền hơn, nên không dùng doanh thu làm đích.)
+2. Nếu có, dùng nó có giúp V3 **lãi hơn trên giá cổ phiếu** không? Chỉ câu này quyết định có đưa vào bộ lọc hay không.
 
 ## 1. Bằng chứng
 
@@ -36,7 +37,7 @@ tiền trước" trong bảng cân đối. Nó tăng mạnh thì doanh thu các 
 
 - Nguồn: BCTC quý của Vietcap, cùng nguồn bộ lọc đang dùng. Cần bảng cân đối và kết quả kinh doanh, khoảng 486 lượt tải cho 243 mã.
   Lịch sử đang lưu trong repo chưa có mục này, dữ liệu thô chỉ có 4 quý gần nhất.
-- Mục dùng: `advances_from_customers` + `long_term_advances_from_customers`, và `net_sales` theo quý.
+- Mục dùng: `advances_from_customers` + `long_term_advances_from_customers`, và `gross_profit` theo quý.
 - **Không** cộng doanh thu chưa thực hiện. Ở khu công nghiệp, khoản đó thường là tiền thuê đất trả một lần rồi chia ra nhiều năm, không báo trước
   doanh thu quý tới.
 - Quý chỉ được dùng khi đã công bố: `available_from` = cuối quý + 30 ngày. Thiếu số thì ghi `MISSING_DATA`, không thay bằng 0.
@@ -49,9 +50,9 @@ tiền trước" trong bảng cân đối. Nó tăng mạnh thì doanh thu các 
   cách của Cui và cộng sự.
 - **Mã áp dụng được:** khoản trả trước từ 1% vốn hóa trở lên ở quý này hoặc cùng quý năm trước ⚠️.
 
-### 3B. Câu 1: có báo trước doanh thu không?
-- Mỗi quý, trong các mã áp dụng được, đo tương quan thứ hạng giữa `thay_doi_tra_truoc` và tăng trưởng doanh thu 4 quý **sau** so với 4 quý trước đó, sau
-  khi trừ phần đã giải thích được bằng tăng trưởng doanh thu hiện tại.
+### 3B. Câu 1: có báo trước lợi nhuận gộp không?
+- Mỗi quý, trong các mã áp dụng được, đo tương quan thứ hạng giữa `thay_doi_tra_truoc` và mức thay đổi lợi nhuận gộp 4 quý **sau** so với 4 quý trước đó (chia
+  vốn hóa), sau khi trừ phần đã giải thích được bằng mức thay đổi lợi nhuận gộp hiện tại.
 - **Đạt:** trung bình dương ở cả trước 2024 và từ 2024, và dương ở ít nhất 60% số quý. Quý dưới 20 mã thì bỏ qua.
 
 ### 3C. Câu 2: có giúp V3 không?
@@ -61,6 +62,7 @@ tiền trước" trong bảng cân đối. Nó tăng mạnh thì doanh thu các 
 - Đạt thì kiểm tiếp trên khoảng 400 mã chưa xem. Không đạt thì ghi lại và dừng, không sửa công thức rồi thử lại.
 
 ## 4. Rủi ro
+- ⚠️ **Vẫn là số trong BCTC.** Nó đi trước doanh thu và lợi nhuận, nhưng chỉ biết sau khi công ty nộp báo cáo, và giá có thể đã phản ánh trước đó.
 - ⚠️ **Dấu có thể ngược.** Khoản trả trước giảm vì vừa bàn giao nhà thì doanh thu quý đó tăng vọt. Đây có thể là đỉnh lợi nhuận, cũng có thể là
   chuyện bình thường giữa hai dự án.
 - ⚠️ **Dự án treo.** Tiền cọc tăng nhưng dự án kẹt pháp lý thì doanh thu không về.
