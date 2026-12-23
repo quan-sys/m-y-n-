@@ -28,6 +28,7 @@ Mức đọc: **T** = đọc toàn văn hoặc bảng kết quả, **A** = chỉ
 | Rẻ = trung bình thứ hạng E/P và EBIT/TEV | Huang, Liu & Shu 2023 (T): E/P là thước đo giá trị tốt nhất (t = 2,08), B/M và CP không có ý nghĩa. EBIT/TEV chưa được thử | Hai thước đo gần giống nhau | **Thử H2** |
 | Không dùng giá để lọc | Cùng bài: mã gần đỉnh 52 tuần lãi hơn, 0,33%/tuần, t = 2,49; dữ liệu tháng t = 2,39. Yếu đi khi thêm yếu tố khác (t = 1,39). Momentum: Huang không thấy, Võ & Trương 2018 (A) thấy | Chưa xem | **Thử H3** |
 | F-Score chỉ kiểm đủ dữ liệu, không xét điểm | Hồ và cộng sự 2022 (A): mua điểm cao, bán điểm thấp lãi hơn 30%/năm. Phạm và cộng sự 2024 (A): điểm cao thì lãi hơn, HOSE 2008–2022 | Điểm cao **không** hơn điểm thấp | **Thử H4**, dự đoán không đạt |
+| Khối ngoại mua ròng: không dùng (chủ dự án hỏi 23/12) | Võ 2017 (A): khối ngoại mua sau khi giá tăng. Nghiên cứu 27 ngân hàng 2006–2023 (T): giá tăng thêm 1,08% trong ngày, 0,17% hôm sau | Toàn sàn HOSE 2012–7/2026: cùng ngày thì khớp, 250 phiên sau hơn 3,1 điểm % ở 2012–2019 nhưng kém 9,8 điểm % từ 2020. Mẫu 40 mã từ 2020: không báo trước | Không thêm |
 | Tốc độ tăng tài sản: không dùng | Võ & Bùi 2016 (A) và Huang 2023 (T): không có tác dụng | Chưa xem | Không thêm |
 | Cổng kiệt quệ tài chính | Bài PLOS ONE 2023 (T): EBIT ÷ lãi vay dưới 1 là dấu hiệu tốt, 500 mã, 2012–2021. Bài đo kiệt quệ, không đo lợi nhuận cổ phiếu | Quá ít mã bị cổng này loại (107 lượt) | Giữ nguyên |
 | Thanh khoản ≥ 3 tỷ đồng/ngày | Trái chiều: Huang 2023 (T) thấy mã kém thanh khoản lãi hơn; Võ & Bùi 2016 (A) thấy ngược lại | Không đo | Đặt theo **số vốn**, không theo lợi nhuận (mục 2B) |
@@ -96,3 +97,4 @@ Quy tắc: tiền mua mỗi mã không quá 10% giá trị giao dịch trung v�
 - Võ & Trương (2018), momentum: https://ideas.repec.org/a/eee/beexfi/v17y2018icp10-15.html
 - Võ & Bùi (2016), thanh khoản: https://ideas.repec.org/a/ids/ijmefi/v9y2016i1p67-89.html ; tăng tài sản: https://ideas.repec.org/a/ids/afasfa/v6y2016i4p289-304.html
 - Kiệt quệ tài chính, 500 mã, 2012–2021: https://pmc.ncbi.nlm.nih.gov/articles/PMC10204956/
+- Võ (2017), khối ngoại: https://econpapers.repec.org/RePEc:eee:finana:v:52:y:2017:i:c:p:88-93 ; 27 ngân hàng: https://publisher.unimas.my/ojs/index.php/IJBS/article/download/9543/2392
