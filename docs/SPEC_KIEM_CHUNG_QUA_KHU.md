@@ -106,3 +106,39 @@ Với mỗi mã được chọn:
 1. Duyệt kế hoạch này, kể cả việc tải lịch sử giá khoảng 8 năm (lần đầu mất thêm khoảng 1–2 giờ trên máy bạn)?
 2. Kiểm cả V2 (từ 2019) lẫn V3 (từ 2021), hay chỉ V3?
 3. Ranh giới giai đoạn thiết kế và giai đoạn kiểm là 1/1/2024. Có hợp ý không?
+
+## 7. Bổ sung 23/12/2026 (CHỜ CHỦ DỰ ÁN DUYỆT)
+
+Phần này ghi những điều phát hiện khi code bước 2. Phần đã duyệt ở trên giữ nguyên.
+
+**7A. Dữ liệu thật đã có sẵn trong repo, nên chạy được một lượt sơ bộ không cần mạng.** Trả lời các câu thăm dò ở mục 1F:
+- ✅ BCTC quý có từ Q1/2018 và BCTC năm từ 2018 cho 243 mã phi tài chính (`data/fundamentals/`).
+- ✅ VN-Index có từ 2004 đến 24/7/2026 (`data/price_history/2026-07-28/`).
+- ✅ Giá đã điều chỉnh, khối lượng và giá gốc dựng lại có đến 22/7/2026 cho 378 mã.
+- ❓ Giá KBS từ 2018 có lấy được bằng một lần gọi không: vẫn phải thử trên máy chủ dự án.
+
+**7B. Hai cổng không thể đạt ở giai đoạn đầu.** Franchise cần 7 năm BCTC, F-Score cần 3 năm, mà nguồn bắt đầu từ 2018. Vì vậy
+trước 31/3/2024 **không mã nào** qua đủ 6 cổng, và giai đoạn thiết kế sẽ trống. Hai cổng này chỉ kiểm tra có đủ số năm dữ liệu,
+không loại công ty kém. Do đó đo hai bản:
+- `4_CONG`: bỏ F-Score và Franchise. V2 từ Q1/2020 (không phải 2019, vì cổng dồn tích cần 2 năm), V3 từ Q1/2021. Đây là bản chính.
+- `6_CONG`: đúng như bộ lọc thật, chỉ có từ Q1/2024.
+
+**7C. Số cổ phiếu tại ngày chọn** = vốn góp năm gần nhất đã công bố ÷ 10.000, nhân thêm các đợt cổ phiếu thưởng, cổ tức cổ phiếu và
+quyền mua có ngày giao dịch không hưởng quyền nằm giữa cuối năm đó và ngày chọn. Lý do: nếu không nhân thêm, mã vừa chia tách sẽ có
+giá mới đi với số cổ phiếu cũ và trông rẻ giả.
+
+**7D. Lợi nhuận khác** (V3 cần, bảng năm đã lưu không có) = lợi nhuận trước thuế − lợi nhuận thuần từ hoạt động kinh doanh. Đây là đẳng
+thức của mẫu báo cáo VAS, khớp 512/512 cột quý đã lưu.
+
+**7E. So thêm với "rổ thanh khoản"**: trung bình mọi mã đủ thanh khoản và định giá được cùng ngày, là nơi danh sách được chọn ra.
+243 mã này là các mã **còn niêm yết và đủ thanh khoản tháng 7/2026**, nên cả rổ đã đẹp hơn thực tế. So với rổ mới tách được phần do
+bộ lọc và phần do dữ liệu chỉ còn mã sống sót.
+
+**7F. Đo "tới muộn"**: `quy_den_day_ln` tìm đáy LN 4 quý trong đúng 4 quý sau quý gần nhất đã công bố, để mọi lần chọn được đo như nhau.
+
+**7G. Tín hiệu A chỉ đo được nửa lợi nhuận.** Dữ liệu quý đã lưu không có lợi nhuận gộp, nên phần biên gộp chưa đo.
+
+**7H. Ước giá gốc từ giá KBS** (`src/kiem_chung/market_cap.py`, chủ dự án chọn 19/12: "ước tính, đo sai số trước") chỉ cần cho lượt chạy
+đầy đủ khoảng 640 mã. Lượt sơ bộ không dùng nó. Việc nối nguồn KBS/Vietcap vào `scripts/kiem_chung.py` chưa làm, chờ kết quả đo sai số.
+
+**Bảng kết quả** ghi thêm `bang_1_loi_the.csv`, `bang_2_toi_muon.csv`, `bang_3_tin_hieu.csv` cạnh `lan_chon.csv`, `tung_ma.csv`.

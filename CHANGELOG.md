@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-23 — Kiểm chứng quá khứ, lượt sơ bộ (SPEC_KIEM_CHUNG_QUA_KHU, bước 2)
+
+- New `scripts/kiem_chung.py` and `src/kiem_chung/{archive_source,replay,timing,tables}.py`: re-run the unchanged screener
+  at 25 quarter-ends (2020-03-31 to 2026-03-31) on the real data already saved in the repository, then measure returns, trough
+  timing and signals. No screener code, formula or threshold changed.
+- REASON for the `4_CONG` variant: Franchise needs 7 fiscal years and the source starts in 2018, so no ticker can pass all
+  six gates before 2024-03-31. F-Score and Franchise only check that enough history exists (spec section 7B).
+- Spec section 7 records the deviations and is WAITING FOR OWNER APPROVAL. Preliminary results: `docs/BAO_CAO_KIEM_CHUNG.md`.
+- Also covers the 2026-12-19 additions that had no entry: `src/kiem_chung/{returns,market_cap}.py`, `scripts/kiem_chung_hieu_chinh.py`.
+
 
 ## 2026-12-13 — Bộ lọc V3: lợi nhuận bình quân 5 năm, so sánh ngành (SPEC_SCREENER_V3_CHU_KY)
 
