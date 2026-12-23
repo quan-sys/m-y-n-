@@ -9,7 +9,7 @@ from typing import Any, Iterable
 
 import pandas as pd
 
-from src.kiem_chung.replay import gate_sets
+from src.kiem_chung.replay import BASKET, gate_sets
 from src.kiem_chung.tables import period
 from src.screen import pipeline
 
@@ -78,7 +78,7 @@ def compare(rows: pd.DataFrame, universe: list[str]) -> pd.DataFrame:
     half = {t: i % 2 for i, t in enumerate(sorted(universe))}
     rows = rows.assign(half=rows.ticker.map(half))
     out = []
-    for (variant, day), g in rows[rows.phien_ban.ne(BASE)].groupby(["phien_ban", "evaluation_date"]):
+    for (variant, day), g in rows[~rows.phien_ban.isin([BASE, BASKET])].groupby(["phien_ban", "evaluation_date"]):
         base = rows[rows.phien_ban.eq(BASE) & rows.evaluation_date.eq(day)]
         for label, pick in (("ca_hai", lambda d: d), ("nua_1", lambda d: d[d.half.eq(0)]), ("nua_2", lambda d: d[d.half.eq(1)])):
             a, b = pick(g), pick(base)

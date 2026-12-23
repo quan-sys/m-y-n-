@@ -1,6 +1,7 @@
 # SPEC: Hiệu chỉnh bộ lọc theo bằng chứng ở Việt Nam
 
-Trạng thái: **ĐÃ DUYỆT 23/12/2026** (chủ dự án nhắn "ok chạy đi bro"). Đang làm vòng 1.
+Trạng thái: **ĐÃ DUYỆT 23/12/2026** (chủ dự án nhắn "ok chạy đi bro"). Vòng 1 xong cùng ngày: không thay đổi nào đạt,
+giữ thông số cũ, không chạy vòng 2. Kết quả: `docs/BAO_CAO_HIEU_CHINH.md`.
 Ngày: 23/12/2026. Gốc: nhánh `feat/kiem-chung-qua-khu` (PR #53). Hướng do chủ dự án chọn 23/12: đọc nghiên cứu Việt Nam, chạy lại
 định lượng, kết hợp với thông số của sách *Quantitative Value*.
 

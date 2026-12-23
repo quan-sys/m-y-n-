@@ -7,7 +7,7 @@ import pytest
 
 from src.kiem_chung import adjustments as adj
 from src.kiem_chung.archive_source import FILES, ROOT, RepoArchive
-from src.kiem_chung.replay import lists_on, run_on
+from src.kiem_chung.replay import BASKET, lists_on, run_on
 from src.screen.config import load_screen_config
 
 DAY = "2024-06-28"
@@ -104,6 +104,7 @@ def test_pass_rule_needs_all_four_cells_and_drops_the_best_name():
         rows += _rows(day, adj.BASE, old, [0.0] * 6) + _rows(day, "H1", new, [0.1] * 6)
         # One star in each half: without it H2 is worse than the original.
         rows += _rows(day, "H2", new, [9.0, 9.0, -0.1, -0.1, -0.1, -0.1])
+    rows += _rows("2022-03-31", BASKET, names, [0.5] * 12)  # the basket is a yardstick, never judged as a change
     rows += _rows("2022-06-30", adj.BASE, old, [0.0] * 6) + _rows("2022-06-30", "H1", old, [0.0] * 6)
     out = adj.verdict(adj.compare(pd.DataFrame(rows), names)).set_index("thay_doi")
     assert out.ket_luan.to_dict() == {"H1": "ĐẠT", "H2": "KHÔNG ĐẠT"}
