@@ -1,6 +1,6 @@
 # SPEC: Hiệu chỉnh bộ lọc theo bằng chứng ở Việt Nam
 
-Trạng thái: **BẢN NHÁP, CHỜ CHỦ DỰ ÁN DUYỆT.** Chưa có dòng code nào.
+Trạng thái: **ĐÃ DUYỆT 23/12/2026** (chủ dự án nhắn "ok chạy đi bro"). Đang làm vòng 1.
 Ngày: 23/12/2026. Gốc: nhánh `feat/kiem-chung-qua-khu` (PR #53). Hướng do chủ dự án chọn 23/12: đọc nghiên cứu Việt Nam, chạy lại
 định lượng, kết hợp với thông số của sách *Quantitative Value*.
 
@@ -56,6 +56,10 @@ Quy tắc: tiền mua mỗi mã không quá 10% giá trị giao dịch trung v�
   60% số lần chọn.
 - Vòng 2, trên khoảng 400 mã chưa xem: tốt hơn V3 gốc ở cả hai giai đoạn. Chỉ chạy một lần.
 - Riêng H3: kiểm thêm trên giá 2010–2019 đã lưu, giai đoạn chưa xem. Chỉ cần giá nên không vướng BCTC.
+- Cách đọc điều kiện, chốt trước khi chạy: so từng ngày chọn với V3 gốc cùng ngày (rổ thanh khoản tự triệt tiêu trong phép trừ). Danh sách
+  hoặc nửa danh sách dưới 3 mã thì bỏ qua ngày đó. Tỷ lệ 60% chỉ tính trên các ngày hai danh sách khác nhau. Mã thiếu F-Score hoặc
+  thiếu 200 phiên giá thì không bị H4, H3 loại. Phần giá 2010–2019 của H3 so rổ sau khi loại với cả rổ, cần dương ở cả 2010–2014 và
+  2015–2018 và thắng ít nhất 60% số lần.
 - Không đạt thì giữ thông số cũ. Không sửa phương án rồi thử lại.
 
 ### 2D. Các bước
