@@ -4,3 +4,4 @@ data/price_history/** -text
 data/price_history/** binary
 data/price_history/**/*.gz -text
 data/price_history/**/*.gz binary
+data/theo_doi/** -text

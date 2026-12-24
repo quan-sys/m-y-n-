@@ -1180,3 +1180,24 @@ Written by `scripts/hieu_chinh.py` in the same folder, each with `source`, `as_o
 Written by `scripts/kiem_chung_mo_rong.py` from a download folder holding `px/<ticker>.csv` (KBS adjusted sessions), `st/<ticker>_<statement>_<quarter|year>.csv`
 (Vietcap) and `raw_*.csv` (`ticker, day, date, raw_close`: published close on the last session at or before the pick date, thousand VND).
 Summary per period, `_tung_lan` per date, `_tung_ma` per ticker, each with `source`, `as_of`, `data_status`.
+
+
+## `data/theo_doi/` (forward ledger, committed, docs/SPEC_CHAM_DIEM_THAT.md)
+
+Append-only. Files are UTF-8 with BOM (CSV) and `\n` line ends; `.gitattributes` keeps them byte-identical on Windows.
+
+- `<as_of>[_N]/danh_sach.csv`, written by `scripts/screen.py` for a live run of the current Vietnam date only: `nhom` (`CHINH` = the
+  shortlist, `H1` = same six gates with the M-Score cut replaced by the `TRACK_H1_WORST_MSCORE_PCT` highest scores of the day, `RO` = every
+  name with `data_status` `OK`), `thu_hang` (blank for `RO`), `ticker`, `price_vnd`, `norm_pe`, `cheap_score` (blank for `RO`), `m_score`,
+  `m_score_pct` (0–1, over every name with a score that day), `icb3_name`, `quarter`, `source`, `as_of`, `data_status`.
+- `<as_of>[_N]/thong_tin.json`: `as_of`, `ghi_luc` (UTC), `quy_bctc`, `chinh_thuc` (first complete run of its statement quarter, not before
+  `TRACK_START`), `data_status` (`OK` or `KHONG_DU_DU_LIEU`), `ty_le_loi_tai`, `so_ma`, `code` (`commit`, `co_sua_chua_luu`), `cau_hinh`,
+  `sha256_danh_sach`, `dinh_chinh_cho` (folder this one corrects, else null). A list that no longer matches its hash stops scoring.
+- `ket_qua/<measured on>[_N]/tung_ma.csv`, written by `scripts/cham_diem.py`: `lan` (ledger folder), `nhom`, `ticker`, `evaluation_date`,
+  `horizon_months` (3/6/12), `entry_date`, `exit_date`, `status` (`OK`, `STOPPED_TRADING_BEFORE_EXIT`, `MISSING_DATA`), `return`,
+  `index_return`, `excess_return` (fractions, 0.10 = 10%), `gia_mua`, `gia_ban` (KBS adjusted closes of ONE download, thousand VND),
+  `source`, `as_of`, `data_status`.
+- `ket_qua/<measured on>[_N]/tong_hop.csv`: per run, horizon and list: `lan`, `quy_bctc`, `horizon_months`, `entry_date`, `exit_date`, `nhom`,
+  `so_ma`, `so_ma_co_gia`, `loi_nhuan`, `loi_nhuan_bo_ma_tot_nhat`, `vnindex`, `hon_vnindex`, `hon_ro`, `duoc_tinh`, `ly_do_khong_tinh`, `commit`,
+  `source`, `as_of`, `data_status`. `nhom` = `H1_TRU_CHINH` is H1 minus the main list; there `so_ma` counts names in only one of the two.
+  Only the first score of a run and horizon is ever used.

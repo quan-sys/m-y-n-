@@ -57,3 +57,14 @@ INDUSTRY_HOT_MULTIPLE: 1.2
 INDUSTRY_TABLE_SCOPE: ALL_IN_SCOPE
 # BCTC năm ít thay đổi: chỉ tải lại khi có năm tài chính mới hoặc bản lưu cũ hơn số ngày này
 FETCH_ANNUAL_MAX_AGE_DAYS: 120
+
+# Sổ chấm điểm (docs/SPEC_CHAM_DIEM_THAT.md). KHÔNG ảnh hưởng danh sách chính.
+# Bản H1: loại tỷ lệ này số mã có M-Score cao nhất trong ngày, thay cho ngưỡng cố định
+TRACK_H1_WORST_MSCORE_PCT: 0.10
+# Lần chạy trước ngày này vẫn được lưu nhưng không tính vào kết luận
+TRACK_START: 2027-01-30
+TRACK_MAX_API_ERROR_SHARE: 0.05
+TRACK_MAX_MISSING_SHARE: 0.10
+# Chỉ kết luận về H1 sau số lần chính thức này có đủ kết quả 12 tháng
+TRACK_MIN_RUNS: 8
+TRACK_MIN_WIN_RATE: 0.60
