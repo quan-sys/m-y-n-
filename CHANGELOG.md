@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 — Bỏ thu nhập tài chính ngoài tiền gửi khỏi lợi nhuận lõi (SPEC_LOI_NHUAN_LOI_TAI_CHINH)
+
+- Owner approved the spec on 2026-12-24. New `NORM_FINANCIAL_INCOME: TRAN_TIEN_GUI` and `NORM_CASH_YIELD_CAP: 0.05`: normalized earnings keep
+  financial income only up to 5% of year-end cash + short-term investments; normalized EBIT keeps none, since TEV already subtracts cash.
+- REASON: V3 removed only "other income", so TIG ranked near the top on income from lending and investments. This is a definition fix;
+  the 5% cap is an estimate and was not tuned on past returns.
+- `src/kiem_chung/replay.py` pins `GIU_NGUYEN` (the original formula) because the saved annual table lacks `financial_income`.
+  Earlier reports stay reproducible; the amended formula has not been tested on past returns.
+
 ## 2026-12-24 — Sổ chấm điểm bằng kết quả thật (SPEC_CHAM_DIEM_THAT)
 
 - Owner approved the spec on 2026-12-24. Every live run now also records the main list, the H1 list (M-Score: worst 10% of the day instead

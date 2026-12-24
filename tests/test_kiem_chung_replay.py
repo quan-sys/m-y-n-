@@ -55,7 +55,7 @@ def test_changing_everything_after_the_day_does_not_change_the_lists(frames, cho
 
 
 def test_full_gate_list_is_exactly_what_the_screener_itself_returns(frames, chosen):
-    config = {**CONFIG, "INDUSTRY_TABLE_SCOPE": "LIQUID"}
+    config = {**CONFIG, "INDUSTRY_TABLE_SCOPE": "LIQUID", "NORM_FINANCIAL_INCOME": "GIU_NGUYEN"}
     own = pipeline.run(RepoArchive(frames).at(DAY), as_of=DAY, config=config, manual=ManualInputs(), log=lambda *_: None)
     assert own.summary["shortlist_tickers"]
     assert chosen[chosen.phien_ban.eq("V3_6_CONG")].ticker.tolist() == own.summary["shortlist_tickers"]

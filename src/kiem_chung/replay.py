@@ -25,7 +25,10 @@ def gate_sets(gates: pd.DataFrame) -> dict[str, set[str]]:
 
 
 def run_on(source, day: str, config: dict[str, Any], log=lambda *_: None) -> pipeline.RunResult:
-    return pipeline.run(source, as_of=day, config={**config, "INDUSTRY_TABLE_SCOPE": "LIQUID"}, manual=ManualInputs(), log=log)
+    # The saved annual table has no financial_income, so past dates keep the original V3 core earnings
+    # (SPEC_LOI_NHUAN_LOI_TAI_CHINH 1C). The amended formula is therefore NOT tested on the past.
+    fixed = {"INDUSTRY_TABLE_SCOPE": "LIQUID", "NORM_FINANCIAL_INCOME": "GIU_NGUYEN"}
+    return pipeline.run(source, as_of=day, config={**config, **fixed}, manual=ManualInputs(), log=log)
 
 
 def lists_on(source, day: str, config: dict[str, Any], log=lambda *_: None) -> pd.DataFrame:

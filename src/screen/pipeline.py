@@ -326,6 +326,8 @@ def run(source, *, as_of: str, config: dict[str, Any], manual: ManualInputs | No
         "expected_latest_quarter": expected_q,
         "source_stopped": getattr(source, "stopped", None),
         "rank_mode": rank_mode,
+        "norm_financial_income": config["NORM_FINANCIAL_INCOME"],
+        "norm_cash_yield_cap": float(config["NORM_CASH_YIELD_CAP"]),
         "near_miss_tickers": near_miss.ticker.tolist() if not near_miss.empty else [],
         "industry_table_status": industry_status,
         "industry_groups": int(len(industry_frame)),

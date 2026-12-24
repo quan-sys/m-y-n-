@@ -37,6 +37,11 @@ NORM_YEARS: 5
 NORM_MIN_YEARS_FULL: 5
 NORM_MIN_YEARS: 3
 NORM_TAX_RATE: 0.20
+# Thu nhập tài chính trong lợi nhuận lõi (docs/SPEC_LOI_NHUAN_LOI_TAI_CHINH.md):
+# TRAN_TIEN_GUI = chỉ giữ phần lãi mà tiền và đầu tư ngắn hạn có thể sinh ra; GIU_NGUYEN = công thức V3 ban đầu.
+NORM_FINANCIAL_INCOME: TRAN_TIEN_GUI
+# Mức lãi tối đa mỗi năm tính trên tiền + đầu tư ngắn hạn cuối năm (ước lượng, không dò theo lợi nhuận quá khứ)
+NORM_CASH_YIELD_CAP: 0.05
 RANK_MAX_NORM_PE: 15
 # Tối đa số mã mỗi ngành (ICB cấp 3) trong danh sách chính; 0 = không giới hạn. Áp dụng như nhau cho mọi ngành.
 RANK_MAX_PER_INDUSTRY: 3
