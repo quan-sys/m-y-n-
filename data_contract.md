@@ -1166,3 +1166,11 @@ Written by `scripts/kiem_chung.py`. Every table carries `source` and `as_of` (la
 - `lan_chon.csv`: one row per date, list and horizon: `so_ma`, `loi_nhuan`, `vnindex`, `ro_thanh_khoan`, `hon_vnindex`,
   `hon_ro`, `giai_doan`. Returns are fractions (0.10 = 10%).
 - `bang_1_loi_the.csv`, `bang_2_toi_muon.csv`, `bang_3_tin_hieu.csv`: the three summary tables of the report.
+
+### `hieu_chinh*.csv` (round 1 of the Vietnam calibration, local output, not committed)
+
+Written by `scripts/hieu_chinh.py` in the same folder, each with `source`, `as_of` and `data_status`.
+- `hieu_chinh.csv`: one row per change with the four cells, win rate and verdict, failed changes included.
+- `hieu_chinh_tung_lan.csv`: one row per change, date and half of the tickers; `chenh` = trimmed 12-month return minus the V3 list.
+- `hieu_chinh_tung_ma.csv`: every listed ticker with its 12-month return. `bang_goc/*.pkl`: cached replay tables, safe to delete.
+- `hieu_chinh_h3_2010_2019.csv`: the 52-week-high rule alone on older prices.

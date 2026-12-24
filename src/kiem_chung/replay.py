@@ -24,10 +24,13 @@ def gate_sets(gates: pd.DataFrame) -> dict[str, set[str]]:
     }
 
 
+def run_on(source, day: str, config: dict[str, Any], log=lambda *_: None) -> pipeline.RunResult:
+    return pipeline.run(source, as_of=day, config={**config, "INDUSTRY_TABLE_SCOPE": "LIQUID"}, manual=ManualInputs(), log=log)
+
+
 def lists_on(source, day: str, config: dict[str, Any], log=lambda *_: None) -> pd.DataFrame:
     """One row per (variant, ticker) chosen on ``day``, plus the liquid basket the lists were drawn from."""
-    config = {**config, "INDUSTRY_TABLE_SCOPE": "LIQUID"}
-    result = pipeline.run(source, as_of=day, config=config, manual=ManualInputs(), log=log)
+    result = run_on(source, day, config, log)
     values, gates = result.valuations, result.gates
     eligibility = [
         {"ticker": r["ticker"], "eligible": bool(r["eligibility_pass"]), "reason": str(r["eligibility_reason"])}

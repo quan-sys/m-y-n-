@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Thử 4 thay đổi theo nghiên cứu Việt Nam, vòng 1 (SPEC_HIEU_CHINH_VIET_NAM)
+
+- Owner approved the spec on 2026-12-23. New `src/kiem_chung/adjustments.py` and `scripts/hieu_chinh.py` test four fixed changes
+  to V3 on the saved 243 tickers. No screener code, formula or threshold changed; `replay.lists_on` was split into `run_on` + lists.
+- RESULT: none of the four passed, so the current parameters stay and round 2 is not run. Report: `docs/BAO_CAO_HIEU_CHINH.md`.
+
 ## 2026-12-23 — Kiểm chứng quá khứ, lượt sơ bộ (SPEC_KIEM_CHUNG_QUA_KHU, bước 2)
 
 - New `scripts/kiem_chung.py` and `src/kiem_chung/{archive_source,replay,timing,tables}.py`: re-run the unchanged screener
