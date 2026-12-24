@@ -1174,3 +1174,9 @@ Written by `scripts/hieu_chinh.py` in the same folder, each with `source`, `as_o
 - `hieu_chinh_tung_lan.csv`: one row per change, date and half of the tickers; `chenh` = trimmed 12-month return minus the V3 list.
 - `hieu_chinh_tung_ma.csv`: every listed ticker with its 12-month return. `bang_goc/*.pkl`: cached replay tables, safe to delete.
 - `hieu_chinh_h3_2010_2019.csv`: the 52-week-high rule alone on older prices.
+
+### `mo_rong_<CU|MOI|TAT_CA>*.csv` (V3 on the wider pool, local output, not committed)
+
+Written by `scripts/kiem_chung_mo_rong.py` from a download folder holding `px/<ticker>.csv` (KBS adjusted sessions), `st/<ticker>_<statement>_<quarter|year>.csv`
+(Vietcap) and `raw_*.csv` (`ticker, day, date, raw_close`: published close on the last session at or before the pick date, thousand VND).
+Summary per period, `_tung_lan` per date, `_tung_ma` per ticker, each with `source`, `as_of`, `data_status`.

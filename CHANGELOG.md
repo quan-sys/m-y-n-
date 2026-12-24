@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — V3 trên ~640 mã, sửa giá gốc sai (SPEC_KIEM_CHUNG_QUA_KHU, SPEC_HIEU_CHINH_VIET_NAM 2E)
+
+- CORRECTION: the unadjusted closes in `data/price_history/2026-07-24` are off by more than 20% at 36% of the checked LOW-confidence points.
+  The replay now anchors on the published close (`src/kiem_chung/wide_archive.py`, `scripts/kiem_chung_mo_rong.py`). The saved file is unchanged.
+- RESULT: with right prices H1 (M-Score worst 10%) passes round 1, H2-H4 still fail. Round 2 on unseen tickers has too few names, so no
+  parameter changes. This replaces the "none passed" result below. Report: `docs/BAO_CAO_HIEU_CHINH.md`.
+
 ## 2026-12-23 — Thử 4 thay đổi theo nghiên cứu Việt Nam, vòng 1 (SPEC_HIEU_CHINH_VIET_NAM)
 
 - Owner approved the spec on 2026-12-23. New `src/kiem_chung/adjustments.py` and `scripts/hieu_chinh.py` test four fixed changes
