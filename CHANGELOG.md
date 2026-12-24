@@ -1,6 +1,26 @@
 # Changelog
 
 
+## 2026-12-13 — Bộ lọc V3: lợi nhuận bình quân 5 năm, so sánh ngành (SPEC_SCREENER_V3_CHU_KY)
+
+- Owner approved `docs/SPEC_SCREENER_V3_CHU_KY.md` on 2026-12-13 with the default values, adding: "do not
+  exclude or penalise a ticker just because it is cyclical". REASON: the first live run (26 names) was dominated
+  by cyclical names at a profit peak because cheapness used only trailing-four-quarter earnings.
+- New default `RANK_MODE: NORMALIZED_V3`: rank on 5-year average core earnings (other income removed after 20% tax)
+  and core EBIT, average percentile of normalized E/P and EBIT/TEV, normalized P/E <= 15, at most 3 names per ICB3
+  industry (same cap for every industry; 0 = no cap), 25 names, plus a 15-name near-miss list. `RANK_MODE: TTM_V2`
+  keeps the old ranking; `--replay` always uses it, so the 29/10 replay still gives the same 28 names.
+- The cyclical-industry label (`CYCLICAL_ICB_CODES`) is information only and never an input to the ranking
+  (tested). Cycle context is written in its own column `boi_canh_chu_ky`, separate from the red flags `co_do`.
+- New flags: `DINH_CHU_KY` (TTM gross margin > 1.3 x 5-year average and >= 3 points higher), `DAY_CHU_KY`,
+  `LN_HIEN_TAI_GAP_BINH_QUAN` (TTM earnings > 2 x average), `PHAT_HANH_NHIEU`, `LICH_SU_NGAN`, `NGANH_CHU_KY`.
+- `PHAT_HANH_NHIEU` also requires share-issue proceeds >= 10% of latest equity (`FLAG_DILUTION_MIN_PROCEEDS_TO_EQUITY`).
+  REASON: on the 29/10 data, "any proceeds > 0" flagged firms whose capital grew through stock dividends plus small
+  employee issues (e.g. FPT, REE). Implementation note added to the spec.
+- New outputs `suyt_lot.csv`, `nganh.csv`, `lich_su_ngan.csv`; new columns in `tom_tat.csv`.
+- `INDUSTRY_TABLE_SCOPE: ALL_IN_SCOPE` fetches annual statements for every in-scope HOSE/HNX name (first run about
+  2–3 extra hours). Annual statements are re-fetched only for a new fiscal year or after `FETCH_ANNUAL_MAX_AGE_DAYS` (120).
+
 ## 2026-12-13 — Bộ lọc gọn (SPEC_SCREENER_V2_LEAN, bước 1–4)
 
 - Owner approved `docs/SPEC_SCREENER_V2_LEAN.md` on 2026-12-13, including the repository clean-up. REASON:

@@ -29,3 +29,31 @@ FLAG_WEAK_CFO_TO_NPAT: 0.50
 FLAG_PRICE_DROP_12M: 0.50
 FLAG_PRICE_MIN_VND: 1000
 FLAG_PRICE_MAX_VND: 2000000
+
+# V3 (docs/SPEC_SCREENER_V3_CHU_KY.md): lợi nhuận bình quân nhiều năm, so sánh ngành
+# RANK_MODE: NORMALIZED_V3 (mới) hoặc TTM_V2 (cách cũ: 30% rẻ nhất theo 4 quý, top 20 mỗi chỉ số)
+RANK_MODE: NORMALIZED_V3
+NORM_YEARS: 5
+NORM_MIN_YEARS_FULL: 5
+NORM_MIN_YEARS: 3
+NORM_TAX_RATE: 0.20
+RANK_MAX_NORM_PE: 15
+# Tối đa số mã mỗi ngành (ICB cấp 3) trong danh sách chính; 0 = không giới hạn. Áp dụng như nhau cho mọi ngành.
+RANK_MAX_PER_INDUSTRY: 3
+RANK_SHORTLIST_SIZE: 25
+RANK_NEAR_MISS_SIZE: 15
+FLAG_PEAK_MARGIN_MULTIPLE: 1.3
+FLAG_PEAK_MARGIN_MIN_POINTS: 3
+FLAG_TTM_VS_NORM_MULTIPLE: 2.0
+FLAG_DILUTION_5Y: 0.30
+# Chỉ tính là phát hành lấy tiền khi tổng tiền thu từ phát hành trong 5 năm >= tỷ lệ này của vốn chủ năm gần nhất
+# (bỏ qua cổ phiếu thưởng/cổ tức bằng cổ phiếu và ESOP nhỏ)
+FLAG_DILUTION_MIN_PROCEEDS_TO_EQUITY: 0.10
+# Ngành chu kỳ: CHỈ LÀ NHÃN, không trừ điểm, không loại mã. Khớp tiền tố mã ICB của Vietcap.
+CYCLICAL_ICB_CODES: 0,1350,1730,1750,2350,2773,3573,8600
+INDUSTRY_MIN_NAMES: 4
+INDUSTRY_HOT_MULTIPLE: 1.2
+# Bảng ngành: ALL_IN_SCOPE (tải BCTC năm cho mọi mã HOSE/HNX trong phạm vi) hoặc LIQUID (chỉ mã đủ thanh khoản)
+INDUSTRY_TABLE_SCOPE: ALL_IN_SCOPE
+# BCTC năm ít thay đổi: chỉ tải lại khi có năm tài chính mới hoặc bản lưu cũ hơn số ngày này
+FETCH_ANNUAL_MAX_AGE_DAYS: 120
