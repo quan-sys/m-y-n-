@@ -49,6 +49,18 @@ Tính lại lần chạy 29/10/2026 mà không cần mạng (kết quả phải 
 python scripts/screen.py --replay archive/runs/2026-10-29 --as-of 2026-10-29
 ```
 
+## Chấm điểm bằng kết quả thật
+
+Mỗi lần chạy thật trong ngày, bộ lọc tự ghi danh sách chính và danh sách thử H1 vào `data/theo_doi/<ngày>/`. Không sửa các file này;
+đưa thư mục đó lên GitHub sau khi chạy. Sau 3, 6 và 12 tháng, chạy:
+
+```bash
+python scripts/cham_diem.py
+```
+
+Lệnh tự tìm kỳ đã đến hạn, tải giá và ghi kết quả vào `data/theo_doi/ket_qua/<ngày đo>/tong_hop.csv`. Mất khoảng 15 phút cho 150 mã.
+Cách tính và điều kiện kết luận: `docs/SPEC_CHAM_DIEM_THAT.md`.
+
 ## Các bước lọc
 
 1. Lấy danh sách mã; loại UPCoM, ngân hàng/bảo hiểm/chứng khoán và mã bạn tự loại (`EXCLUDED_BY_USER`).

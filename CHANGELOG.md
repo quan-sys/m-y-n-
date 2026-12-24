@@ -9,6 +9,15 @@
 - `src/kiem_chung/replay.py` pins `GIU_NGUYEN` (the original formula) because the saved annual table lacks `financial_income`.
   Earlier reports stay reproducible; the amended formula has not been tested on past returns.
 
+## 2026-12-24 — Sổ chấm điểm bằng kết quả thật (SPEC_CHAM_DIEM_THAT)
+
+- Owner approved the spec on 2026-12-24. Every live run now also records the main list, the H1 list (M-Score: worst 10% of the day instead
+  of -1.78) and the liquid basket in `data/theo_doi/`; new `scripts/cham_diem.py` scores them after 3, 6 and 12 months.
+- REASON: H1 passed only on data already looked at many times. Lists written before the result is known are the clean test. The rule for a
+  verdict (8 official runs with 12-month results) is fixed now, before any result exists.
+- The main list, its gates and thresholds are unchanged. New `TRACK_*` keys in `config/screen.yaml` only drive the ledger.
+- `scripts/screen.py` takes "today" in Vietnam time, and returns 3 when the run succeeded but the ledger could not be written.
+
 ## 2026-12-23 — V3 trên ~640 mã, sửa giá gốc sai (SPEC_KIEM_CHUNG_QUA_KHU, SPEC_HIEU_CHINH_VIET_NAM 2E)
 
 - CORRECTION: the unadjusted closes in `data/price_history/2026-07-24` are off by more than 20% at 36% of the checked LOW-confidence points.

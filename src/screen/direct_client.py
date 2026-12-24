@@ -133,13 +133,26 @@ class DirectClient:
             raise SourceSchemaError(f"KBS listing missing columns {sorted(missing)}")
         return frame
 
-    def price_history(self, ticker: str, start: str, end: str) -> pd.DataFrame:
+    def _day_rows(self, path: str, start: str, end: str) -> list[dict[str, Any]]:
         fmt = lambda iso: date.fromisoformat(iso).strftime("%d-%m-%Y")  # noqa: E731
-        payload = self.get_json(f"{KBS_IIS}/stocks/{ticker}/data_day", {"sdate": fmt(start), "edate": fmt(end)})
+        payload = self.get_json(f"{KBS_IIS}/{path}/data_day", {"sdate": fmt(start), "edate": fmt(end)})
         rows = payload.get("data_day") if isinstance(payload, dict) else None
         if not isinstance(rows, list):
-            raise SourceSchemaError(f"KBS data_day {ticker}: missing data_day list")
-        return price_frame(rows)
+            raise SourceSchemaError(f"KBS data_day {path}: missing data_day list")
+        return rows
+
+    def price_history(self, ticker: str, start: str, end: str) -> pd.DataFrame:
+        return price_frame(self._day_rows(f"stocks/{ticker}", start, end))
+
+    def closes(self, symbol: str, start: str, end: str, index: bool = False) -> pd.DataFrame:
+        """``time, close`` for scoring. An answered but empty list gives an empty frame: the provider has no price.
+
+        Stock closes are adjusted, in thousand VND; an index (``index=True``) stays in points.
+        """
+        rows = self._day_rows(f"{'index' if index else 'stocks'}/{symbol}", start, end)
+        if not rows:
+            return pd.DataFrame({"time": pd.Series(dtype=str), "close": pd.Series(dtype=float)})
+        return price_frame(rows, divisor=1 if index else 1000)[["time", "close"]]
 
     def profile_shares(self, ticker: str) -> pd.DataFrame:
         payload = self.get_json(f"{KBS_IIS}/stockinfo/profile/{ticker}", {"l": 1})
@@ -223,7 +236,7 @@ def statement_frame(rows: list[dict[str, Any]], titles: dict[str, dict[str, str]
     return out
 
 
-def price_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
+def price_frame(rows: list[dict[str, Any]], divisor: int = 1000) -> pd.DataFrame:
     frame = pd.DataFrame(rows).rename(columns={"t": "time", "o": "open", "h": "high", "l": "low", "c": "close", "v": "volume"})
     missing = {"time", "open", "high", "low", "close", "volume"} - set(frame.columns)
     if missing:
@@ -231,6 +244,6 @@ def price_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
     frame = frame[["time", "open", "high", "low", "close", "volume"]].copy()
     frame["time"] = pd.to_datetime(frame["time"]).dt.strftime("%Y-%m-%d %H:%M:%S")
     for column in ("open", "high", "low", "close"):
-        frame[column] = pd.to_numeric(frame[column], errors="coerce") / 1000  # KBS sends VND; project uses THOUSAND VND
+        frame[column] = pd.to_numeric(frame[column], errors="coerce") / divisor  # KBS sends VND; project uses THOUSAND VND
     frame["volume"] = pd.to_numeric(frame["volume"], errors="coerce")
     return frame.sort_values("time").reset_index(drop=True)
