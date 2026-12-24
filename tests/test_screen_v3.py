@@ -32,13 +32,18 @@ def _rows(ticker: str, years: dict[int, dict[str, float]], available: dict[int, 
     return pd.DataFrame(out)
 
 
-def _year(parent=100.0, npat=100.0, pbt=125.0, other=0.0, interest=-10.0, sales=1000.0, gross=200.0, paid_in=500.0, proceeds=0.0):
+def _year(parent=100.0, npat=100.0, pbt=125.0, other=0.0, interest=-10.0, sales=1000.0, gross=200.0, paid_in=500.0, proceeds=0.0,
+          fin_income=0.0, fin_expenses=-10.0, cash=0.0, st_invest=0.0):
     return {
         "attributable_to_parent_company": parent,
         "net_profit_loss_after_tax": npat,
         "net_accounting_profit_loss_before_tax": pbt,
         "net_other_income_expenses": other,
         "interest_expenses": interest,
+        "financial_income": fin_income,
+        "financial_expenses": fin_expenses,
+        "cash_and_cash_equivalents": cash,
+        "short_term_investments": st_invest,
         "net_sales": sales,
         "gross_profit": gross,
         "paid_in_capital": paid_in,
@@ -56,6 +61,73 @@ def test_core_earnings_remove_other_income_after_tax_and_minority_share():
     assert m["norm_earnings_avg"] == pytest.approx(48.0)
     # EBIT core = PBT - other + |interest| = 125 - 50 + 10 = 85
     assert m["norm_ebit_avg"] == pytest.approx(85.0)
+
+
+ONE_YEAR = {**CONFIG, "NORM_MIN_YEARS": 1, "NORM_MIN_YEARS_FULL": 1, "NORM_FINANCIAL_INCOME": "TRAN_TIEN_GUI", "NORM_CASH_YIELD_CAP": 0.05}
+
+
+def _one(config=ONE_YEAR, **items):
+    return norm.normalized_metrics(_rows("AAA", {2025: _year(**items)}), "2026-12-13", config)
+
+
+def test_financial_income_above_deposit_yield_is_removed():
+    # Net financial income 50, cash 200 + investments 200 may earn 5% = 20, so 30 is cut before tax.
+    # Earnings = 100 - 30 * 0.8 = 76. EBIT = 125 + 10 - 50 = 85 (no financial income at all).
+    m = _one(fin_income=50, cash=200, st_invest=200)
+    assert m["norm_earnings_avg"] == pytest.approx(76.0)
+    assert m["norm_ebit_avg"] == pytest.approx(85.0)
+    assert m["norm_financial_removed_avg"] == pytest.approx(30.0)
+    assert m["norm_financial_removed_share"] == pytest.approx(30 / 125)
+    assert "BO_TC=" in m["norm_detail"]
+
+
+def test_plausible_deposit_interest_stays_in_earnings_but_not_in_ebit():
+    m = _one(fin_income=20, cash=200, st_invest=200)
+    assert m["norm_earnings_avg"] == pytest.approx(100.0)
+    assert m["norm_ebit_avg"] == pytest.approx(115.0)
+    assert m["norm_financial_removed_avg"] == 0
+
+
+def test_net_financial_loss_is_never_added_back():
+    # Income 5, non-interest financial expenses 40 - 10 = 30: a net loss of 25 stays in both numbers.
+    m = _one(fin_income=5, fin_expenses=-40)
+    assert m["norm_earnings_avg"] == pytest.approx(100.0)
+    assert m["norm_ebit_avg"] == pytest.approx(135.0)
+
+
+def test_interest_larger_than_financial_expenses_does_not_raise_net_income():
+    # Interest 10 > financial expenses 6 (seen in real filings): other expenses count as 0, not -4.
+    m = _one(fin_income=50, fin_expenses=-6)
+    assert m["norm_earnings_avg"] == pytest.approx(100 - 50 * 0.8)
+    assert m["norm_ebit_avg"] == pytest.approx(85.0)
+
+
+@pytest.mark.parametrize("item", ["financial_income", "financial_expenses", "cash_and_cash_equivalents", "short_term_investments"])
+def test_year_missing_a_financial_input_is_not_used(item):
+    year = _year(fin_income=50)
+    del year[item]
+    rows = _rows("AAA", {2025: year, 2024: _year()})
+    assert norm.normalized_metrics(rows, "2026-12-13", ONE_YEAR)["norm_years"] == "2024"
+    old = norm.normalized_metrics(rows, "2026-12-13", {**ONE_YEAR, "NORM_FINANCIAL_INCOME": "GIU_NGUYEN"})
+    assert old["norm_years"] == "2024|2025"
+
+
+def test_original_formula_is_kept_by_the_old_mode():
+    m = _one({**ONE_YEAR, "NORM_FINANCIAL_INCOME": "GIU_NGUYEN"}, fin_income=50, cash=200)
+    assert m["norm_earnings_avg"] == pytest.approx(100.0)
+    assert m["norm_ebit_avg"] == pytest.approx(135.0)
+
+
+def test_core_year_matches_the_spec_example_tig_2022():
+    # Real figures, bn VND, rounded: Vietcap annual statements of TIG for 2022, fetched 2026-12-24.
+    m = _one(parent=227.2, npat=221.3, pbt=275.9, other=-0.8, interest=-8.0, fin_income=195.4, fin_expenses=-8.0, cash=441.7)
+    assert m["norm_earnings_avg"] == pytest.approx(85.5, abs=0.1)
+    assert m["norm_ebit_avg"] == pytest.approx(89.3, abs=0.1)
+
+
+def test_annual_rows_keep_the_financial_items():
+    needed = {"financial_income", "financial_expenses", "cash_and_cash_equivalents", "short_term_investments"}
+    assert needed <= {*norm.IS_ITEMS, *norm.BS_ITEMS}
 
 
 def test_average_uses_latest_five_published_years_only():
@@ -238,8 +310,8 @@ def test_industry_estimate_is_labelled_and_reference_only():
 
 # ---------- end-to-end V3 run on the saved 2026-10-29 folder ----------
 # Quarterly statements, prices and shares are the real saved 29/10 files. Annual statements come from the
-# archived annual point-in-time table, which does NOT contain net_other_income_expenses: the fixture adds it
-# as 0 (SYNTHETIC). This checks the wiring and the outputs, not real-world numbers.
+# archived annual point-in-time table, which does NOT contain net_other_income_expenses, financial_income
+# or financial_expenses: the fixture adds them as 0 (SYNTHETIC). This checks the wiring and the outputs, not real-world numbers.
 
 from pathlib import Path  # noqa: E402
 
@@ -265,8 +337,9 @@ class _AnnualReplay(ReplaySource):
         for statement_type, name in STATEMENT_NAMES.items():
             part = rows[rows.statement_type.eq(statement_type)].copy()
             if statement_type == "INCOME_STATEMENT" and not part.empty:
-                synthetic = part.drop_duplicates("fiscal_year").assign(item_id="net_other_income_expenses", value=0.0)
-                part = pd.concat([part, synthetic], ignore_index=True)
+                years = part.drop_duplicates("fiscal_year")
+                missing = ("net_other_income_expenses", "financial_income", "financial_expenses")
+                part = pd.concat([part, *(years.assign(item_id=item, value=0.0) for item in missing)], ignore_index=True)
             part["period_type"] = "ANNUAL"
             part["report_period"] = part["fiscal_year"]
             frames[name] = part

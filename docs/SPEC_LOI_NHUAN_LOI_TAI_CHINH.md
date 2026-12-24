@@ -1,6 +1,6 @@
 # SPEC: Bỏ thu nhập tài chính ngoài tiền gửi khỏi lợi nhuận lõi
 
-Trạng thái: **CHỜ CHỦ DỰ ÁN DUYỆT**. Chưa viết code. Ngày: 24/12/2026. Gốc: `main` @ `ddbff80`.
+Trạng thái: **ĐÃ DUYỆT 24/12/2026** (chủ dự án chọn "Giữ lãi tiền gửi, bỏ phần vượt"). Ngày: 24/12/2026. Gốc: `main` @ `ddbff80`.
 Sửa công thức mục 1A của `docs/SPEC_SCREENER_V3_CHU_KY.md`. Đây là sửa lỗi định nghĩa, không phải dò thông số theo lợi nhuận quá khứ.
 
 ## 0. Giải thích ngắn
@@ -97,5 +97,5 @@ trên máy chủ dự án. TIG đứng thứ 4 trong lần thử này.
 - Không viết luật riêng cho TIG. Không dò `NORM_CASH_YIELD_CAP` theo lợi nhuận quá khứ. Không thêm thư viện.
 - Không thêm phần lưu danh sách để chấm điểm sau (việc riêng).
 
-## 7. OPEN QUESTION
-Chọn "trần tiền gửi 5%" (đề xuất) hay "bỏ hết thu nhập tài chính"?
+## 7. Quyết định
+Chủ dự án chọn "trần tiền gửi 5%", không chọn "bỏ hết thu nhập tài chính" (24/12/2026).

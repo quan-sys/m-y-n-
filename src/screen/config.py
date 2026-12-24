@@ -33,6 +33,8 @@ REQUIRED_KEYS = (
     "NORM_MIN_YEARS_FULL",
     "NORM_MIN_YEARS",
     "NORM_TAX_RATE",
+    "NORM_FINANCIAL_INCOME",
+    "NORM_CASH_YIELD_CAP",
     "RANK_MAX_NORM_PE",
     "RANK_MAX_PER_INDUSTRY",
     "RANK_SHORTLIST_SIZE",
@@ -59,6 +61,8 @@ def load_screen_config(path: str | Path = SCREEN_CONFIG_PATH) -> dict[str, Any]:
         values[key] = [part.strip() for part in str(raw).split(",") if part.strip()]
     if values["RANK_MODE"] not in ("NORMALIZED_V3", "TTM_V2"):
         raise ValueError(f"RANK_MODE must be NORMALIZED_V3 or TTM_V2, got {values['RANK_MODE']!r}")
+    if values["NORM_FINANCIAL_INCOME"] not in ("TRAN_TIEN_GUI", "GIU_NGUYEN"):
+        raise ValueError(f"NORM_FINANCIAL_INCOME must be TRAN_TIEN_GUI or GIU_NGUYEN, got {values['NORM_FINANCIAL_INCOME']!r}")
     if values["INDUSTRY_TABLE_SCOPE"] not in ("ALL_IN_SCOPE", "LIQUID"):
         raise ValueError(f"INDUSTRY_TABLE_SCOPE must be ALL_IN_SCOPE or LIQUID, got {values['INDUSTRY_TABLE_SCOPE']!r}")
     return values

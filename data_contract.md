@@ -1142,7 +1142,9 @@ and `data/cache/screen/annual/` (FinanceClient layout). Both are git-ignored mac
   `data_status` (`ESTIMATED_FROM_INDUSTRY` or `MISSING_DATA`), `source`, `as_of`, `reject_reason`. Never ranked.
 - New columns in `chi_tiet.csv` / `dinh_gia_tat_ca.csv`: `ttm_net_sales`, `ttm_gross_profit`, `ttm_gross_margin`,
   `norm_status`, `norm_years_used`, `norm_years`, `norm_earnings_avg`, `norm_ebit_avg`, `norm_gross_margin_avg`,
-  `norm_net_margin_avg`, `norm_detail` (per-year core earnings / EBIT, bn VND), `norm_e_p`, `norm_pe`, `norm_ebit_tev`,
+  `norm_net_margin_avg`, `norm_detail` (per-year core earnings / EBIT / financial income removed `BO_TC`, bn VND),
+  `norm_financial_removed_avg` (VND, mean yearly pre-tax financial income removed from core earnings),
+  `norm_financial_removed_share` (its 5-year sum / profit before tax of the same years; blank when that is not positive), `norm_e_p`, `norm_pe`, `norm_ebit_tev`,
   `ttm_to_norm_earnings`, `latest_fy_roe`, `latest_fy_debt_to_equity`, `paid_in_growth_window`,
   `share_issue_proceeds_window`, `share_issue_proceeds_to_equity`, `icb2_code`…`icb4_name`, `cyclical_industry`,
   `nhom_nganh`, `norm_pe_industry_median`, `industry_peer_count`, `cheaper_than_industry_pct`; shortlist also has
@@ -1150,7 +1152,7 @@ and `data/cache/screen/annual/` (FinanceClient layout). Both are git-ignored mac
 - New `coverage.csv` reasons: `THIEU_DU_LIEU_NAM`, `THIEU_LICH_SU_CHUAN_HOA`, `LN_BINH_QUAN_AM`,
   `INVALID_NORMALIZED_VALUATION`, `TRUOT_CONG:<gates>`, `VUOT_SAN_PE_CHUAN_HOA`, `GIOI_HAN_SO_MA_MOI_NGANH`,
   `NGOAI_TOP_DANH_SACH`.
-- `run_summary.json` adds `rank_mode`, `near_miss_tickers`, `industry_table_status` (`ALL_IN_SCOPE`,
+- `run_summary.json` adds `rank_mode`, `norm_financial_income`, `norm_cash_yield_cap`, `near_miss_tickers`, `industry_table_status` (`ALL_IN_SCOPE`,
   `ALL_IN_SCOPE_WITH_<n>_ERRORS`, `PARTIAL_SOURCE_STOPPED`, `LIQUID_ONLY`), `industry_groups`, `short_history_tickers`.
 
 

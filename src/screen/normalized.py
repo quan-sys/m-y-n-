@@ -1,7 +1,7 @@
 """Normalized (multi-year) earnings, cycle labels, industry groups and the V3 ranking.
 
-docs/SPEC_SCREENER_V3_CHU_KY.md. Nothing here changes a TTM number from V2; it only adds columns,
-a different ranking (RANK_MODE: NORMALIZED_V3) and an industry table. The "cyclical industry" label never
+docs/SPEC_SCREENER_V3_CHU_KY.md; core earnings amended by docs/SPEC_LOI_NHUAN_LOI_TAI_CHINH.md.
+Nothing here changes a TTM number from V2; it only adds columns, a different ranking (RANK_MODE: NORMALIZED_V3) and an industry table. The "cyclical industry" label never
 changes a score: it is information for the owner only.
 """
 from __future__ import annotations
@@ -17,10 +17,19 @@ IS_ITEMS = (
     "net_accounting_profit_loss_before_tax",
     "net_other_income_expenses",
     "interest_expenses",
+    "financial_income",
+    "financial_expenses",
     "net_sales",
     "gross_profit",
 )
-BS_ITEMS = ("paid_in_capital", "owners_equity", "short_term_borrowings", "long_term_borrowings")
+BS_ITEMS = (
+    "paid_in_capital",
+    "owners_equity",
+    "short_term_borrowings",
+    "long_term_borrowings",
+    "cash_and_cash_equivalents",
+    "short_term_investments",
+)
 CF_ITEMS = ("proceeds_from_issue_of_shares",)
 ITEMS_BY_STATEMENT = {"income_statement": IS_ITEMS, "balance_sheet": BS_ITEMS, "cash_flow": CF_ITEMS}
 ROW_COLUMNS = ["ticker", "fiscal_year", "period_end", "available_from", "item_id", "value"]
@@ -76,25 +85,43 @@ def _year_table(rows: pd.DataFrame, as_of: str) -> pd.DataFrame:
     return table.sort_index()
 
 
-def _core_year(year: pd.Series, tax_rate: float) -> tuple[float | None, float | None]:
-    """(core parent earnings, core EBIT) of one fiscal year; None when an input is missing."""
+def _financial_cuts(year: pd.Series, config: dict[str, Any]) -> tuple[float | None, float | None]:
+    """(pre-tax cut from earnings, cut from EBIT) for net financial income; (None, None) when an input is missing.
+
+    Earnings keep what cash and short-term investments could plausibly earn (NORM_CASH_YIELD_CAP). EBIT keeps none
+    of it, because TEV already subtracts cash. A net financial LOSS is left in both: the cuts are never negative.
+    """
+    if config["NORM_FINANCIAL_INCOME"] == "GIU_NGUYEN":
+        return 0.0, 0.0
+    keys = ("financial_income", "financial_expenses", "interest_expenses", "cash_and_cash_equivalents", "short_term_investments")
+    income, expenses, interest, cash, investments = (_num(year.get(key)) for key in keys)
+    if None in (income, expenses, interest, cash, investments):
+        return None, None
+    net = income - max(abs(expenses) - abs(interest), 0.0)
+    allowed = float(config["NORM_CASH_YIELD_CAP"]) * (cash + investments)
+    return max(net - allowed, 0.0), max(net, 0.0)
+
+
+def _core_year(year: pd.Series, config: dict[str, Any]) -> tuple[float | None, float | None, float | None]:
+    """(core parent earnings, core EBIT, financial income removed before tax) of one fiscal year; None when an input is missing."""
+    tax_rate = float(config["NORM_TAX_RATE"])
+    cut, ebit_cut = _financial_cuts(year, config)
     get = lambda key: _num(year.get(key))  # noqa: E731
     parent, npat, pbt = get("attributable_to_parent_company"), get("net_profit_loss_after_tax"), get("net_accounting_profit_loss_before_tax")
     other, interest = get("net_other_income_expenses"), get("interest_expenses")
     earnings = None
-    if parent is not None and npat is not None and other is not None:
+    if parent is not None and npat is not None and other is not None and cut is not None:
         share = parent / npat if npat > 0 else 1.0
-        earnings = parent - other * (1 - tax_rate) * share
+        earnings = parent - (other + cut) * (1 - tax_rate) * share
     ebit = None
-    if pbt is not None and other is not None and interest is not None:
-        ebit = pbt - other + abs(interest)
-    return earnings, ebit
+    if pbt is not None and other is not None and interest is not None and ebit_cut is not None:
+        ebit = pbt - other + abs(interest) - ebit_cut
+    return earnings, ebit, cut
 
 
 def normalized_metrics(rows: pd.DataFrame, as_of: str, config: dict[str, Any]) -> dict[str, Any]:
     """Average core earnings / core EBIT over the latest NORM_YEARS published fiscal years."""
     years_wanted = int(config["NORM_YEARS"])
-    tax = float(config["NORM_TAX_RATE"])
     out: dict[str, Any] = {
         "norm_status": "THIEU_DU_LIEU_NAM",
         "norm_years_used": 0,
@@ -104,6 +131,8 @@ def normalized_metrics(rows: pd.DataFrame, as_of: str, config: dict[str, Any]) -
         "norm_gross_margin_avg": None,
         "norm_net_margin_avg": None,
         "norm_detail": "",
+        "norm_financial_removed_avg": None,
+        "norm_financial_removed_share": None,
         "latest_fy_roe": None,
         "latest_fy_debt_to_equity": None,
         "paid_in_growth_window": None,
@@ -114,19 +143,24 @@ def normalized_metrics(rows: pd.DataFrame, as_of: str, config: dict[str, Any]) -
     if table.empty:
         return out
     window = table.iloc[-years_wanted:]
-    earnings, ebits, margins, net_margins, used, detail = [], [], [], [], [], []
+    earnings, ebits, margins, net_margins, used, detail, cuts, pbts = [], [], [], [], [], [], [], []
     for fy, year in window.iterrows():
-        e, b = _core_year(year, tax)
+        e, b, cut = _core_year(year, config)
         sales, gross = _num(year.get("net_sales")), _num(year.get("gross_profit"))
         if e is not None and b is not None:
             earnings.append(e)
             ebits.append(b)
+            cuts.append(cut)
+            pbts.append(_num(year.get("net_accounting_profit_loss_before_tax")))
             used.append(fy)
             if sales and sales > 0:
                 net_margins.append(e / sales)
         if sales and sales > 0 and gross is not None:
             margins.append(gross / sales)
-        detail.append(f"{fy}:LN={'' if e is None else round(e / 1e9, 1)};EBIT={'' if b is None else round(b / 1e9, 1)}")
+        detail.append(
+            f"{fy}:LN={'' if e is None else round(e / 1e9, 1)};EBIT={'' if b is None else round(b / 1e9, 1)}"
+            f";BO_TC={'' if cut is None else round(cut / 1e9, 1)}"
+        )
     n = len(used)
     out.update(
         norm_years_used=n,
@@ -144,6 +178,9 @@ def normalized_metrics(rows: pd.DataFrame, as_of: str, config: dict[str, Any]) -
     if n:
         out["norm_earnings_avg"] = sum(earnings) / n
         out["norm_ebit_avg"] = sum(ebits) / n
+        out["norm_financial_removed_avg"] = sum(cuts) / n
+        if sum(pbts) > 0:
+            out["norm_financial_removed_share"] = sum(cuts) / sum(pbts)
     latest = window.iloc[-1]
     equity, parent = _num(latest.get("owners_equity")), _num(latest.get("attributable_to_parent_company"))
     if equity and equity > 0 and parent is not None:
@@ -339,7 +376,7 @@ def market_row(ticker: str, rows: pd.DataFrame, as_of: str, config: dict[str, An
         sales, gross = _num(latest.get("net_sales")), _num(latest.get("gross_profit"))
         if sales and sales > 0 and gross is not None:
             out["latest_fy_gross_margin"] = gross / sales
-        e, _ = _core_year(latest, float(config["NORM_TAX_RATE"]))
+        e, _, _ = _core_year(latest, config)
         avg = _num(metrics["norm_earnings_avg"])
         if e is not None and avg and avg > 0:
             out["latest_fy_to_norm_earnings"] = e / avg
