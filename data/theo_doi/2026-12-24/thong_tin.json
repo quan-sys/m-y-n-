@@ -1,0 +1,85 @@
+{
+  "as_of": "2026-12-24",
+  "ghi_luc": "2026-12-24T13:49:08+00:00",
+  "quy_bctc": "2026Q3",
+  "chinh_thuc": false,
+  "data_status": "OK",
+  "ty_le_loi_tai": 0.0031,
+  "so_ma": {
+    "CHINH": 25,
+    "H1": 25,
+    "RO": 112
+  },
+  "code": {
+    "commit": "28a4a24cb3abdb084b11e872b968f811550776bd",
+    "co_sua_chua_luu": false
+  },
+  "cau_hinh": {
+    "EXCHANGES": [
+      "HOSE",
+      "HNX"
+    ],
+    "FINANCIAL_ICB2_EXCLUDED": [
+      "NGÂN HÀNG",
+      "BẢO HIỂM",
+      "DỊCH VỤ TÀI CHÍNH"
+    ],
+    "EXCLUDED_BY_USER": [
+      "IDC"
+    ],
+    "LIQ_WINDOW_SESSIONS": 20.0,
+    "LIQ_MIN_MEDIAN_VALUE_VND": 3000000000.0,
+    "LIQ_MIN_ACTIVE_SESSIONS": 15.0,
+    "LIQ_MAX_QUOTE_STALENESS_DAYS": 7.0,
+    "FETCH_PACING_SECONDS": 6.0,
+    "FETCH_STATEMENT_MAX_AGE_DAYS": 30.0,
+    "FETCH_PRICE_HISTORY_DAYS": 380.0,
+    "FLAG_PE_TOO_LOW_EP": 0.25,
+    "FLAG_SHARE_VS_PAID_IN_TOLERANCE": 0.1,
+    "FLAG_PAR_VALUE_VND": 10000.0,
+    "FLAG_EARNINGS_SPIKE_MULTIPLE": 2.0,
+    "FLAG_NON_CORE_SHARE_OF_PBT": 0.5,
+    "FLAG_WEAK_CFO_TO_NPAT": 0.5,
+    "FLAG_PRICE_DROP_12M": 0.5,
+    "FLAG_PRICE_MIN_VND": 1000.0,
+    "FLAG_PRICE_MAX_VND": 2000000.0,
+    "RANK_MODE": "NORMALIZED_V3",
+    "NORM_YEARS": 5.0,
+    "NORM_MIN_YEARS_FULL": 5.0,
+    "NORM_MIN_YEARS": 3.0,
+    "NORM_TAX_RATE": 0.2,
+    "NORM_FINANCIAL_INCOME": "TRAN_TIEN_GUI",
+    "NORM_CASH_YIELD_CAP": 0.05,
+    "RANK_MAX_NORM_PE": 15.0,
+    "RANK_MAX_PER_INDUSTRY": 3.0,
+    "RANK_SHORTLIST_SIZE": 25.0,
+    "RANK_NEAR_MISS_SIZE": 15.0,
+    "FLAG_PEAK_MARGIN_MULTIPLE": 1.3,
+    "FLAG_PEAK_MARGIN_MIN_POINTS": 3.0,
+    "FLAG_TTM_VS_NORM_MULTIPLE": 2.0,
+    "FLAG_DILUTION_5Y": 0.3,
+    "FLAG_DILUTION_MIN_PROCEEDS_TO_EQUITY": 0.1,
+    "CYCLICAL_ICB_CODES": [
+      "0",
+      "1350",
+      "1730",
+      "1750",
+      "2350",
+      "2773",
+      "3573",
+      "8600"
+    ],
+    "INDUSTRY_MIN_NAMES": 4.0,
+    "INDUSTRY_HOT_MULTIPLE": 1.2,
+    "INDUSTRY_TABLE_SCOPE": "LIQUID",
+    "FETCH_ANNUAL_MAX_AGE_DAYS": 120.0,
+    "TRACK_H1_WORST_MSCORE_PCT": 0.1,
+    "TRACK_START": "2027-01-30",
+    "TRACK_MAX_API_ERROR_SHARE": 0.05,
+    "TRACK_MAX_MISSING_SHARE": 0.1,
+    "TRACK_MIN_RUNS": 8.0,
+    "TRACK_MIN_WIN_RATE": 0.6
+  },
+  "sha256_danh_sach": "dfe0d8977b1e75ff8d6652a85f46b05eb6635492db4fdbabaf472ffc069a51ac",
+  "dinh_chinh_cho": null
+}
