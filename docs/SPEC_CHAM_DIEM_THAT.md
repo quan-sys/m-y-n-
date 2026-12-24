@@ -1,6 +1,6 @@
 # SPEC: Chấm điểm danh sách bằng kết quả thật
 
-Trạng thái: **BẢN NHÁP, CHỜ CHỦ DỰ ÁN DUYỆT**. Chưa có dòng code nào.
+Trạng thái: **ĐÃ DUYỆT 24/12/2026** (chủ dự án chọn "Duyệt, viết code").
 Ngày: 24/12/2026. Gốc: `main` (PR #52–#55 đã gộp 24/12). Hướng do chủ dự án chọn 24/12.
 
 ## 0. Giải thích ngắn
@@ -96,5 +96,7 @@ Lưu trong repo, không nằm ở `runs/` vì thư mục đó không được đ
 - Không đưa lần chạy 13/12/2026 vào sổ: đã biết giá sau đó, còn lỗi lợi nhuận ảo, và chưa có bản H1.
 - Không quản lý danh mục, không tín hiệu mua bán, không bảng điều khiển, không thêm thư viện.
 
-## 7. OPEN QUESTION cho chủ dự án
-1. Duyệt cách ghi, cách đo và điều kiện kết luận ở mục 1D?
+## 7. Ghi chú khi viết code
+- Lỗi tải giá khi đo (mạng hỏng, nguồn từ chối) khác với "không có giá": kỳ đó được **hoãn**, chạy lại sau, không ghi thành thiếu dữ liệu.
+- Tỷ lệ lỗi tải là số lớn hơn trong hai số: mã không tải được giá trên mọi mã trong phạm vi, và mã thiếu BCTC do lỗi tải trên các mã được định giá.
+- Phiên của chính ngày đo không được dùng, vì trong giờ giao dịch đó chưa phải giá đóng cửa.
