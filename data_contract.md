@@ -1153,3 +1153,16 @@ and `data/cache/screen/annual/` (FinanceClient layout). Both are git-ignored mac
 - `run_summary.json` adds `rank_mode`, `near_miss_tickers`, `industry_table_status` (`ALL_IN_SCOPE`,
   `ALL_IN_SCOPE_WITH_<n>_ERRORS`, `PARTIAL_SOURCE_STOPPED`, `LIQUID_ONLY`), `industry_groups`, `short_history_tickers`.
 
+
+## `kiem_chung/<run date>/` (historical check, local output, not committed)
+
+Written by `scripts/kiem_chung.py`. Every table carries `source` and `as_of` (last price session used).
+
+- `danh_sach/<evaluation date>.csv`: the lists chosen on that date (`phien_ban`, `ticker`, valuation columns). `phien_ban` is
+  `V3_4_CONG`, `V2_4_CONG`, `V3_6_CONG`, `V2_6_CONG` or `RO_THANH_KHOAN` (every liquid, valued name that day).
+- `tung_ma.csv`: one row per date, list, ticker and horizon (3/6/12 months): the columns above, `quy_den_day_ln`, `nhom_day`,
+  `thang_tu_day_gia`, `giam_them_12t`, signals `A`/`B`/`C`, `entry_date`, `exit_date`, `return`, `index_return`,
+  `excess_return`, `status` (`OK`, `HORIZON_NOT_REACHED`, `STOPPED_TRADING_BEFORE_EXIT`, `MISSING_DATA`), `data_status`.
+- `lan_chon.csv`: one row per date, list and horizon: `so_ma`, `loi_nhuan`, `vnindex`, `ro_thanh_khoan`, `hon_vnindex`,
+  `hon_ro`, `giai_doan`. Returns are fractions (0.10 = 10%).
+- `bang_1_loi_the.csv`, `bang_2_toi_muon.csv`, `bang_3_tin_hieu.csv`: the three summary tables of the report.

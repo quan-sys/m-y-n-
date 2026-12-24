@@ -21,3 +21,4 @@ data/screener/archive/
 # Screener v2: dữ liệu tải về và kết quả chạy là dữ liệu máy cục bộ
 /data/cache/
 /runs/
+/kiem_chung/
