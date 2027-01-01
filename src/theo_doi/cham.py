@@ -11,6 +11,7 @@ import pandas as pd
 
 from src.kiem_chung.adjustments import trimmed_mean
 from src.kiem_chung.returns import HORIZON_MONTHS, entry_exit, pick_returns
+from src.theo_doi.dividends import EVENTS, adjustment
 from src.theo_doi.so import BASKET, H1, MAIN, RESULT_DIRNAME
 
 DIFF = "H1_TRU_CHINH"
@@ -63,9 +64,21 @@ def score_run(entry: dict[str, Any], picks: pd.DataFrame, months: int, prices: d
 
     used = [closes(row) for _, row in rows.iterrows()]
     rows["gia_mua"], rows["gia_ban"] = [u[0] for u in used], [u[1] for u in used]
+    sources = {}
+    for i, row in rows[rows.ticker.isin(EVENTS) & rows["return"].notna()].iterrows():
+        history = prices[row.ticker]
+        last = history.loc[history.close.notna(), "time"].astype(str).str[:10]
+        actual_exit = last[last <= row.exit_date].max()
+        factor, evidence = adjustment(row.ticker, history, row.entry_date, actual_exit)
+        if evidence:
+            cost = row.gia_mua * factor
+            gain = row.gia_ban / cost - 1
+            rows.loc[i, ["gia_mua", "return", "excess_return"]] = [cost, gain, gain - row.index_return]
+            sources[row.ticker] = f"{SOURCE}|{evidence}"
     rows = picks[["nhom", "ticker"]].merge(rows, on="ticker", validate="many_to_one")
     rows.insert(0, "lan", entry["lan"])
-    rows["source"], rows["as_of"] = SOURCE, today
+    rows["source"] = rows.ticker.map(lambda ticker: sources.get(ticker, SOURCE))
+    rows["as_of"] = today
     rows["data_status"] = rows["return"].isna().map({True: "MISSING_DATA", False: "OK"})
     return rows
 
@@ -105,7 +118,7 @@ def summarize(entry: dict[str, Any], rows: pd.DataFrame, config: dict[str, Any])
         frame.insert(position, column, value)
     frame["duoc_tinh"], frame["ly_do_khong_tinh"] = not reasons, "|".join(reasons)
     frame["commit"] = entry["code"]["commit"]
-    frame["source"], frame["as_of"] = SOURCE, first.as_of
+    frame["source"], frame["as_of"] = "|".join(dict.fromkeys("|".join(rows.source).split("|"))), first.as_of
     frame["data_status"] = "OK" if "THIEU_GIA_QUA_NHIEU" not in reasons else "MISSING_DATA"
     return frame
 

@@ -20,6 +20,9 @@ if str(ROOT) not in sys.path:
 import pandas as pd  # noqa: E402
 
 from src.screen.direct_client import DirectClient  # noqa: E402
+from src.screen.freshness import expected_latest_fiscal_year  # noqa: E402
+from src.screen.source_checks import check_interest_sample, check_listing  # noqa: E402
+from src.theo_doi.so import today_vn  # noqa: E402
 
 SAVED = ROOT / "archive" / "runs" / "2026-10-29" / "raw"
 OUT = ROOT / "smoke_output" / "direct_sources"
@@ -45,18 +48,45 @@ def main() -> int:
     client = DirectClient()
     pause = lambda: time.sleep(6)  # noqa: E731
 
-    listing = client.listing(); pause()
-    listing.to_csv(OUT / "listing.csv", index=False)
-    counts = listing[listing.type.eq("stock")].exchange.value_counts().to_dict()
-    check("KBS listing has HOSE/HNX/UPCOM stocks", all(counts.get(x, 0) > 200 for x in ("HOSE", "HNX", "UPCOM")), str(counts))
-    industries = client.industries(); pause()
-    industries.to_csv(OUT / "industries.csv", index=False)
+    failures.clear()
+    end = today_vn()
+    start = (date.fromisoformat(end) - timedelta(days=60)).isoformat()
+    try:
+        listing = client.listing()
+        listing.to_csv(OUT / "listing.csv", index=False)
+        counts = check_listing(listing, end)
+        check("KBS stock listing and dated exchange checks", True, str(counts))
+    except Exception as error:
+        check("KBS listing", False, f"{type(error).__name__}: {error}")
+    pause()
+    try:
+        index = client.closes("VNINDEX", start, end, index=True)
+        check("KBS VNINDEX", len(index) > 20 and index.close.iloc[-1] > 0, f"{len(index)} sessions")
+    except Exception as error:
+        check("KBS VNINDEX", False, f"{type(error).__name__}: {error}")
+    pause()
+    try:
+        industries = client.industries()
+        industries.to_csv(OUT / "industries.csv", index=False)
+    except Exception as error:
+        check("VCI industries", False, f"{type(error).__name__}: {error}")
+        return 1
+    pause()
     level2 = industries[industries.icb_level.eq(2)]
     check("VCI industries has ICB level 2", level2.symbol.nunique() > 1000, f"{level2.symbol.nunique()} symbols")
 
     for ticker in TICKERS:
         folder = OUT / ticker
         folder.mkdir(exist_ok=True)
+        try:
+            income = client.statement(ticker, "income_statement", "year")
+            income.to_csv(folder / "income_statement_year.csv", index=False)
+            year = str(expected_latest_fiscal_year(end))
+            check_interest_sample(income, ticker, year)
+            check(f"{ticker} annual interest_expenses", True, year)
+        except Exception as error:
+            check(f"{ticker} annual interest_expenses", False, f"{type(error).__name__}: {error}")
+        pause()
         for op, items in CHECK_ITEMS.items():
             try:
                 fresh = client.statement(ticker, op, "quarter"); pause()
@@ -92,8 +122,6 @@ def main() -> int:
         except Exception as error:
             check(f"{ticker} annual cash flow", False, f"{type(error).__name__}: {error}")
         try:
-            end = date.today().isoformat()
-            start = (date.today() - timedelta(days=60)).isoformat()
             prices = client.price_history(ticker, start, end); pause()
             prices.to_csv(folder / "ohlcv.csv", index=False)
             close = prices.close.iloc[-1]

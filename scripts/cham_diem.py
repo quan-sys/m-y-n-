@@ -21,6 +21,7 @@ from src.screen.config import load_screen_config  # noqa: E402
 from src.screen.direct_client import DirectClient  # noqa: E402
 from src.screen.report import unique_run_dir  # noqa: E402
 from src.theo_doi import cham, so  # noqa: E402
+from src.theo_doi.dividends import UnverifiedDividend  # noqa: E402
 
 ATTEMPTS = 3
 LEAD_DAYS = 14  # start the download before the run date, long enough to cover the Tet closure
@@ -83,7 +84,12 @@ def main(argv: list[str] | None = None, client=None, today: str | None = None) -
             postponed += 1
             print(f"HOÃN lần {entry['lan']}, {months} tháng: lỗi tải {len(failed)} mã, ví dụ {failed[0]}: {errors[failed[0]]}")
             continue
-        rows = cham.score_run(entry, lists[entry["lan"]], months, prices, index, today)
+        try:
+            rows = cham.score_run(entry, lists[entry["lan"]], months, prices, index, today)
+        except UnverifiedDividend as error:
+            postponed += 1
+            print(f"HOÃN lần {entry['lan']}, {months} tháng: {error}")
+            continue
         details.append(rows)
         totals.append(cham.summarize(entry, rows, config))
     if totals:

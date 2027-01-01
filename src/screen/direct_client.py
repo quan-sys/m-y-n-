@@ -8,7 +8,7 @@ without notice. Every response is checked for the expected shape and a mismatch 
 
 Output frames keep the shape the rest of the project already uses:
 - statements: ``item, item_en, item_id, <period columns newest first>`` in raw VND, item_id is the
-  snake_case of the English title (identical to the vnstock 4.x item_id).
+  snake_case of the English title, with the verified isa8 alias mapped to the legacy ID.
 - price history: ``time, open, high, low, close, volume`` with prices in THOUSAND VND.
 Standard library only (no new dependency).
 """
@@ -23,6 +23,8 @@ from datetime import date
 from typing import Any
 
 import pandas as pd
+
+from src.screen.source_checks import INTEREST_IDS, interest_frame
 
 VCI_IQ = "https://iq.vietcap.com.vn/api/iq-insight-service"
 VCI_HANDSHAKE = "https://trading.vietcap.com.vn/priceboard"
@@ -119,7 +121,16 @@ class DirectClient:
         rows = data.get("quarters" if period == "quarter" else "years")
         if not isinstance(rows, list):
             raise SourceSchemaError(f"VCI statement {ticker}/{op}: missing {period} list")
-        return statement_frame(rows, titles, period)
+        if op == "income_statement":
+            if any("isa8" in row for row in rows):
+                title = titles.get("isa8", {}).get("item_en", "")
+                if snake_item_id(title) not in INTEREST_IDS:
+                    raise SourceSchemaError(f"VCI {ticker} {period}: unknown isa8 title {title!r}")
+            elif any(snake_item_id(titles[f]["item_en"]) in INTEREST_IDS
+                     for f in titles if any(f in row for row in rows)):
+                raise SourceSchemaError(f"VCI {ticker} {period}: interest title without isa8")
+        frame = statement_frame(rows, titles, period)
+        return interest_frame(frame, ticker) if op == "income_statement" else frame
 
     # ---------- KBS ----------
     def listing(self) -> pd.DataFrame:
