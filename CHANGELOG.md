@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01 — Kiểm tra nguồn V3 và cổ tức tiền mặt
+
+- Nhận cả hai nhãn Vietcap của chi phí lãi vay trên báo cáo năm, quý và bộ đệm. Trước lần chạy có thể ghi sổ, kiểm tra trực tiếp báo cáo năm của PNJ và PVT vì bộ đệm có thể che lỗi thay đổi tiêu đề.
+- Sau khi cổ phiếu HNX chuyển sàn ngày 28/12/2026, kiểm tra từng mã trong danh sách chốt 24/12 thay cho yêu cầu HNX vẫn có trên 200 cổ phiếu. Lệnh kiểm tra nguồn thử riêng VN-Index.
+- Chấm điểm có kiểm tra hai kỳ cổ tức SIP và TV2 đã xác minh. Giữ nguyên giá nguồn và sổ cũ, hoãn đo khi giá tại sự kiện không đủ căn cứ. Lệnh đối chiếu riêng so sánh KBS với CafeF theo hai đầu kỳ.
+- [Phạm vi và cách kiểm tra](docs/SPEC_NGUON_V3_2027.md). Không đổi tiêu chí xếp hạng V3 hay H1.
+
 ## 2026-12-24 — Bỏ thu nhập tài chính ngoài tiền gửi khỏi lợi nhuận lõi (SPEC_LOI_NHUAN_LOI_TAI_CHINH)
 
 - Owner approved the spec on 2026-12-24. New `NORM_FINANCIAL_INCOME: TRAN_TIEN_GUI` and `NORM_CASH_YIELD_CAP: 0.05`: normalized earnings keep

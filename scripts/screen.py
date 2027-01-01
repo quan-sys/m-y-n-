@@ -52,10 +52,19 @@ def main(argv: list[str] | None = None) -> int:
     else:
         source = LiveSource(cache_dir=args.cache_dir, as_of=args.as_of, config=config)
         manual = load_manual_inputs()
+    if not so.skip_reason(args.as_of, today, bool(args.replay), config):
+        try:
+            source.verify_annual_source()
+        except Exception as error:
+            print(f"DỪNG trước khi ghi sổ, không xác nhận được chi phí lãi vay: {type(error).__name__}: {error}")
+            return 2
     try:
         result = run(source, as_of=args.as_of, config=config, manual=manual)
     except SourceStopped as stop:
         print(f"DỪNG: nguồn dữ liệu yêu cầu dừng ({stop}). Dữ liệu đã tải nằm trong bộ nhớ đệm; chạy lại sau sẽ tiếp tục.")
+        return 2
+    except ValueError as error:
+        print(f"DỪNG do dữ liệu không hợp lệ: {error}")
         return 2
     folder = write_run(result, args.runs_dir)
     s = result.summary

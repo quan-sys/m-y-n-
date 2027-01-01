@@ -19,6 +19,7 @@ import pandas as pd
 
 from src.data.finance_client import normalize_financial_statement
 from src.screen.direct_client import DirectClient
+from src.screen.source_checks import INTEREST, check_interest_sample, check_listing, interest_frame
 from src.screen.freshness import expected_latest_fiscal_year, expected_latest_quarter, needs_refetch
 
 QUARTERLY_OPS = ("income_statement", "balance_sheet")
@@ -98,7 +99,20 @@ class LiveSource:
 
     # ---------- market-wide ----------
     def listing(self) -> pd.DataFrame:
-        return self._daily("_MARKET", "listing", self.client.listing)
+        def download():
+            fresh = self.client.listing()
+            check_listing(fresh, self.as_of)
+            return fresh
+
+        frame = self._daily("_MARKET", "listing", download)
+        check_listing(frame, self.as_of)
+        return frame
+
+    def verify_annual_source(self) -> None:
+        """Use fresh controls even when the entire run could be served from cache."""
+        for ticker in ("PNJ", "PVT"):
+            frame = self._call(f"{ticker}:check_isa8", self.client.statement, ticker, "income_statement", "year")
+            check_interest_sample(frame, ticker, str(self.expected_fiscal_year()))
 
     def industries(self) -> pd.DataFrame:
         return self._daily("_MARKET", "industries", self.client.industries)
@@ -147,6 +161,18 @@ class LiveSource:
         return self._statement(ticker, op, "quarter")
 
     def _statement(self, ticker: str, op: str, period: str) -> pd.DataFrame:
+        raw = self._raw_statement(ticker, op, period)
+        if op != "income_statement":
+            return raw
+        frame = interest_frame(raw, ticker)
+        rows = frame.loc[frame.item_id.eq(INTEREST)]
+        missing = [c for c in frame.columns if str(c).startswith("20") and
+                   (rows.empty or pd.isna(pd.to_numeric(rows[c], errors="coerce").iloc[0]))]
+        if missing:
+            self._record(ticker, op, "MISSING_DATA", f"{INTEREST}: {','.join(missing)}")
+        return frame
+
+    def _raw_statement(self, ticker: str, op: str, period: str) -> pd.DataFrame:
         key = op if period == "quarter" else f"annual_{op}"
         cached, meta = self._read_cache(ticker, key)
         expected = expected_latest_quarter(self.as_of) if period == "quarter" else expected_latest_fiscal_year(self.as_of)
@@ -236,7 +262,8 @@ class ReplaySource:
         return float(record["outstanding_shares"]), str(record.get("provider_profile_as_of", ""))
 
     def quarterly(self, ticker: str, op: str) -> pd.DataFrame:
-        return self._raw(ticker, op)
+        raw = self._raw(ticker, op)
+        return interest_frame(raw, ticker) if op == "income_statement" else raw
 
     def annual(self, ticker: str) -> dict[str, pd.DataFrame]:
         return {}
